@@ -17,3 +17,6 @@ stress/*.log
 .DS_Store
 .vscode/
 .idea/
+
+# Fichier de PID laissé par les scripts Firefox du stress test
+stress/firefox.pid

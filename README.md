@@ -1,20 +1,121 @@
-# Relis — correcteur orthographique, grammatical, typographique et stylistique
+# Relis
 
-Monorepo complet inspiré de l'expérience d'un correcteur en ligne type LanguageTool :
+**Correcteur d'orthographe, de grammaire, de typographie et de style, avec reformulation par IA.**
+Un seul moteur en TypeScript, utilisé à trois endroits : une API compatible avec le format `/v2/check` de LanguageTool, un éditeur web avec tableau de bord, et une extension Firefox qui corrige les champs de texte de n'importe quel site.
 
-| Dossier | Contenu |
+Fonctionne **sans serveur et hors ligne** : l'éditeur et l'extension embarquent le moteur et les dictionnaires.
+
+![L'éditeur Relis : texte souligné par catégorie, note de relecture, Tout corriger et liste des alertes](docs/captures/editeur-clair.png)
+
+| Thème sombre | Reformuler (IA) |
 |---|---|
-| `packages/engine` | **Moteur d'analyse partagé** (TypeScript) : tokenisation, phrases, orthographe (dictionnaires Hunspell compilés + Levenshtein pondérée), règles grammaticales/typographiques/stylistiques, cache, détection de langue, adaptateur LLM optionnel. Tests unitaires. |
-| `services/api` | **API HTTP** Fastify + TypeScript : `POST/GET /v2/check`, `GET /v2/languages`, `GET /v2/rules`, `/v2/words` (dictionnaire personnel). CORS, cache mémoire/Redis, journaux sans contenu. Tests. |
-| `apps/web` | **Éditeur web** React + TypeScript + Vite + Tailwind CSS v4 : surlignage par catégorie, panneau d'alertes, temps réel (anti-rebond + annulation), mode dégradé hors ligne. |
-| `apps/firefox-extension` | **Extension Firefox** (Manifest V3) : champs `textarea`, `input[type=text]`, `contenteditable`, `MutationObserver`, soulignements + pastille + bulle, popup, page d'options. |
-| `docker-compose.yml`, `scripts/dev.mjs` | Démarrage local en une commande. |
+| ![Thème sombre](docs/captures/editeur-sombre.png) | ![Onglet Reformuler](docs/captures/reformuler.png) |
 
-> « LanguageTool » est une marque de ses détenteurs ; ce projet est une réalisation indépendante qui reprend le **format** de l'API publique `/v2/check` pour être compatible avec ses clients, sans code ni ressources du projet d'origine.
+| Extension Firefox dans un champ de texte | Après « Tout corriger » |
+|---|---|
+| ![Soulignements et pastille dans un champ](docs/captures/extension-champ.png) | ![Message « 5 corrections appliquées » avec Annuler](docs/captures/extension-tout-corriger.png) |
+
+> « LanguageTool » est une marque de ses détenteurs. Relis est une réalisation indépendante : elle reprend le **format** de l'API publique `/v2/check` pour rester compatible avec ses clients, sans code ni ressources du projet d'origine.
 
 ---
 
-## 1. Architecture et flux de données
+## Sommaire
+
+1. [Fonctionnalités](#1-fonctionnalités)
+2. [Démarrage rapide](#2-démarrage-rapide)
+3. [Organisation du dépôt](#3-organisation-du-dépôt)
+4. [Architecture](#4-architecture)
+5. [Le moteur](#5-le-moteur-packagesengine)
+6. [L'API](#6-lapi-servicesapi)
+7. [L'éditeur web](#7-léditeur-web-appsweb)
+8. [La reformulation par IA](#8-la-reformulation-par-ia)
+9. [L'extension Firefox](#9-lextension-firefox-appsfirefox-extension)
+10. [Commandes](#10-commandes)
+11. [Tests et qualité](#11-tests-et-qualité)
+12. [Déploiement](#12-déploiement)
+13. [Contribuer : ajouter une règle](#13-contribuer--ajouter-une-règle)
+14. [Limites connues](#14-limites-connues)
+15. [Licences](#15-licences)
+
+---
+
+## 1. Fonctionnalités
+
+**Correction**
+- Orthographe (dictionnaires Hunspell compilés, suggestions classées : « chevals » → « chevaux », « erreure » → « erreur »).
+- Grammaire : participe passé après auxiliaire, subjonctif après « il faut que », « a » / « à », « si j'aurais », « plus meilleur », accords simples, confusions courantes (sa/ça, on/ont, ou/où…).
+- Typographie et ponctuation : espaces avant `; : ! ?`, espaces en trop, élision, majuscules. Le **mode exigeant** ajoute apostrophe ’, guillemets « », tirets, espaces insécables.
+- Style : pléonasmes, répétitions (« c'est c'est »), tournures familières (« malgré que », « au niveau de »).
+- Langues : **français**, **anglais** (US, GB…), **espagnol**, **allemand** (DE, AT, CH), détection automatique.
+
+**Éditeur web**
+- Soulignements colorés par catégorie, bulle de correction au clic, liste d'alertes filtrable.
+- Tableau de bord : note de relecture sur 100, alertes par catégorie, **Tout corriger** (corrections sûres seulement, annulable), statistiques (mots, temps de lecture, lisibilité).
+- Onglet **Reformuler** : 3 propositions dans le ton choisi, avec un modèle local (Ollama, par défaut) ou Claude.
+- Thème clair et sombre, dictionnaire personnel, règles désactivables, brouillon conservé si vous l'activez.
+
+**Extension Firefox**
+- Corrige les `textarea`, champs texte et éditeurs riches (`contenteditable`) de tous les sites : webmails, réseaux sociaux, forums.
+- Pastille en bas du champ, bulle de correction, **Tout corriger** avec **Annuler**, Ctrl+Z conservé.
+- Éditeur et tableau de bord embarqués : le texte d'un champ s'ouvre dans l'éditeur en un clic.
+
+**API**
+- `POST /v2/check` compatible avec les clients LanguageTool, plus `/v2/languages`, `/v2/rules`, `/v2/words`.
+- Cache mémoire ou Redis, clés d'API facultatives, journaux qui ne contiennent jamais le texte.
+
+## 2. Démarrage rapide
+
+Prérequis : **Node.js ≥ 20** (testé avec 24) et npm ≥ 10. Docker est facultatif.
+
+> Toutes les commandes se lancent **dans ce dossier** (celui qui contient ce `README.md` et `package.json`). Depuis un autre dossier, npm répond `Could not read package.json`.
+
+```bash
+npm install          # installe tous les espaces de travail
+npm run dicts        # compile les dictionnaires (≈ 6 s, une seule fois)
+npm run dev          # API → http://localhost:8010, éditeur → http://localhost:5173
+```
+
+Ouvrez <http://localhost:5173>, cliquez sur **Exemple** : le texte se souligne.
+
+Autres points d'entrée :
+
+```bash
+npm run firefox      # Firefox s'ouvre avec l'extension chargée, sur une page de test
+docker compose up --build   # API → :8010, éditeur → http://localhost:8080
+```
+
+Essayer l'API :
+
+```bash
+npm run api
+curl -s -X POST http://localhost:8010/v2/check \
+  --data-urlencode "text=Je suis aller a l'ecole!" -d language=fr-FR
+```
+
+## 3. Organisation du dépôt
+
+```
+app/
+├── packages/engine/          Moteur partagé (TypeScript) : règles, orthographe, détection de langue, cache
+│   ├── src/rules/            Règles par langue : fr.ts, fr-grammar.ts, en.ts, es-de.ts, generic.ts
+│   ├── src/spell/            Correcteur orthographique (liste compacte + distance d'édition pondérée)
+│   ├── src/client/           Fonctions pour les interfaces (appliquer des corrections, catégories…)
+│   ├── scripts/              Compilation des dictionnaires Hunspell (npm run dicts)
+│   ├── dictionaries/         Dictionnaires compilés (générés, non versionnés) et leurs licences
+│   └── test/                 Tests unitaires du moteur
+├── services/api/             API HTTP (Fastify) : /v2/check, /v2/languages, /v2/rules, /v2/words
+├── apps/web/                 Éditeur web (React 19, Vite, Tailwind CSS v4)
+│   └── src/lib/rephrase.ts   Reformulation : Ollama, Claude, API compatible OpenAI
+├── apps/firefox-extension/   Extension Firefox (Manifest V3, esbuild)
+│   ├── FIREFOX.md            Audit Gecko, positionnement, checklist de test manuel
+│   └── test-pages/           Page de test des champs difficiles
+├── scripts/                  dev.mjs, firefox.mjs (lanceur), firefox-check.mjs (tests dans le vrai Firefox)
+├── stress/                   Stress test : scripts, pages pièges, résultats et RAPPORT.md
+├── docs/captures/            Captures d'écran de ce README
+└── docker-compose.yml        API + éditeur (+ Redis en option)
+```
+
+## 4. Architecture
 
 ```
                        ┌──────────────────────────────── packages/engine (TypeScript, partagé) ───────────────────────────────┐
@@ -33,32 +134,57 @@ Monorepo complet inspiré de l'expérience d'un correcteur en ligne type Languag
  services/api (Node)              apps/web (navigateur)                    apps/firefox-extension
  POST /v2/check ◄──── HTTP ─────  CheckerService                           background.js ◄── runtime.sendMessage ── content.js
  GET  /v2/languages               ├─ serveur /v2/check (fetch + Abort)      ├─ serveur /v2/check (hors CSP de la page)   (champs de la page,
- GET  /v2/rules, /v2/words        └─ secours : Web Worker (même moteur)    └─ secours : moteur intégré (même moteur)     MutationObserver,
+ GET  /v2/rules, /v2/words        └─ secours : Web Worker (même moteur)    └─ secours : moteur intégré (Web Worker)      MutationObserver,
  cache mémoire ou Redis           dictionnaires téléchargés à la demande    dictionnaires embarqués dans le paquet       soulignements)
 ```
 
-**Choix d'architecture (et arbitrages)**
+**Choix d'architecture et arbitrages**
 
-- **Un seul moteur en TypeScript, exécuté partout.** L'API Node, l'éditeur (Web Worker) et l'extension utilisent le même code. Avantages : résultats identiques, mode hors ligne réel, et **offsets UTF-16 natifs** (les chaînes JavaScript *sont* en UTF-16 : `text.slice(offset, offset + length)` est exact par construction). Un backend Python aurait obligé à convertir les offsets (Python compte en points de code) : `packages/engine/src/text/utf16.ts` fournit ces conversions pour les clients d'autres langages.
-- **Dictionnaires pré-compilés.** Charger un `.aff/.dic` Hunspell avec nspell coûte ~2,5 s et ~300 Mo pour le français. `npm run dicts` développe une fois les affixes et produit une liste triée « front-codée » (français : 451 000 formes, 1,9 Mo, ~330 Ko gzip) chargée en une structure compacte (une chaîne + offsets, recherche binaire). *Coût* : pas de morphologie Hunspell (genre, nombre) et composés allemands approximés par une heuristique.
-- **Règles déterministes d'abord, LLM en option.** Les règles sont rapides (< 5 ms par paragraphe), reproductibles et testées ; un LLM (API compatible OpenAI : Ollama, LM Studio, vLLM…) peut ajouter des suggestions de style (`useStyleAdapter` ou `level=picky`) mais est **désactivé par défaut** : lent, non déterministe, et il envoie le texte à un tiers. Ses positions sont recalculées par recherche du passage cité, jamais prises telles quelles.
+- **Un seul moteur, exécuté partout.** L'API, l'éditeur (dans un Web Worker) et l'extension utilisent le même code : résultats identiques, mode hors ligne réel, et **offsets UTF-16 natifs** (les chaînes JavaScript sont en UTF-16, donc `text.slice(offset, offset + length)` est exact). `packages/engine/src/text/utf16.ts` fournit les conversions pour les clients d'autres langages (Python compte en points de code).
+- **Dictionnaires précompilés.** Charger un `.aff/.dic` Hunspell avec nspell coûte environ 2,5 s et 300 Mo pour le français. `npm run dicts` développe les affixes une fois et produit une liste triée « front-codée » (français : 451 000 formes, 1,9 Mo, environ 330 Ko compressé), chargée en une chaîne et des offsets avec recherche binaire. Contrepartie : pas de morphologie Hunspell (genre, nombre), composés allemands acceptés par une heuristique.
+- **Règles déterministes d'abord, IA en option.** Les règles sont rapides (moins de 5 ms par paragraphe), reproductibles et testées. L'IA ne sert qu'à la reformulation (côté éditeur) et à un adaptateur de style facultatif côté API, désactivé par défaut.
 - **Cache par paragraphe.** Modifier une ligne ne réanalyse qu'elle. Les clés sont des empreintes (aucun texte en clair) et les valeurs ne contiennent ni contexte ni phrase.
-- **Précision plutôt que rappel** pour les règles grammaticales heuristiques (ex. « les + nom singulier » s'abstient si « les » peut être un pronom : « Marie les trouve »).
+- **Précision plutôt que rappel** pour les règles grammaticales : une règle s'abstient en cas de doute (« Marie les trouve » n'est pas pris pour « les + nom »).
 
-## 2. API (`services/api`)
+## 5. Le moteur (`packages/engine`)
+
+**Règles par langue** (règles communes comprises) : français 29, anglais 19, espagnol 16, allemand 15. Liste complète : `GET /v2/rules?language=fr-FR`.
+
+**Confiance des suggestions.** Chaque alerte peut porter deux drapeaux, extensions ignorées par les clients LanguageTool :
+
+| Drapeau | Sens | Usage |
+|---|---|---|
+| `safe` | Une seule correction possible, sans ambiguïté (espace en trop, élision). | Correction automatique sans risque. |
+| `confident` | La première suggestion est nettement la meilleure (« chevals » → « chevaux »), mais d'autres existent. | **Tout corriger** n'applique que les alertes `confident` ; les autres restent « à vérifier une par une ». |
+
+**Limites de sécurité** (ajoutées après le stress test, voir `stress/RAPPORT.md`) :
+
+| Limite | Valeur | Effet |
+|---|---|---|
+| Longueur d'un mot analysé | 45 caractères | Au-delà, le mot est ignoré (URL, chaînes collées). |
+| Longueur d'un mot pour les suggestions | 30 caractères | Pas de calcul de suggestions coûteux. |
+| Phrase recopiée dans une alerte | 600 caractères | Borne la taille de la réponse. |
+| Alertes par réponse | 2 000 | Au-delà : `warnings.incompleteResults = true`. |
+
+Langue détectée mais non prise en charge (portugais, italien) : l'orthographe est désactivée plutôt que de signaler chaque mot, et le résultat est marqué incomplet.
+
+## 6. L'API (`services/api`)
 
 ### `POST /v2/check`
+
 Accepte `application/x-www-form-urlencoded` (format des clients LanguageTool) **ou** JSON. Aussi disponible en `GET`.
 
 | Paramètre | Description |
 |---|---|
 | `text` ou `data` | Texte brut, ou texte annoté JSON `{"annotation":[{"text":"…"},{"markup":"<b>","interpretAs":""}]}` (offsets renvoyés dans le texte d'origine, balisage compris). |
 | `language` | `fr-FR`, `fr`, `en-US`, `en-GB`, `es`, `de-DE`, `de-AT`, `de-CH`… ou `auto`. Repli générique : `fr-LU` → `fr`. Langue inconnue → 400. |
-| `preferredVariants` | Ex. `en-GB,de-AT` (utilisé avec `auto` ou un code court). |
+| `preferredVariants` | Par exemple `en-GB,de-AT` (avec `auto` ou un code court). |
 | `enabledRules`, `disabledRules`, `enabledCategories`, `disabledCategories` | Listes séparées par des virgules. |
-| `enabledOnly` | `true` : seules les règles/catégories activées explicitement. |
-| `level` | `default` ou `picky` (typographie fine : apostrophe ’, guillemets « », tiret –, espace insécable au lieu d'une espace normale). |
-| `username` / `apiKey` | Dictionnaire personnel côté serveur (`/v2/words`) ; `apiKey` obligatoire si `API_KEYS` est défini. |
+| `enabledOnly` | `true` : seules les règles et catégories activées explicitement. |
+| `level` | `default` ou `picky` (typographie fine). |
+| `username` / `apiKey` | Dictionnaire personnel côté serveur ; `apiKey` obligatoire si `API_KEYS` est défini. |
+
+Chaque paramètre doit être une chaîne : un tableau ou un nombre est refusé (400).
 
 Réponse (extrait) :
 
@@ -73,109 +199,164 @@ Réponse (extrait) :
     "context": { "text": "Je suis aller a l'ecole!", "offset": 8, "length": 5 },
     "sentence": "Je suis aller a l'ecole!",
     "type": { "typeName": "Other" },
-    "rule": { "id": "FR_AUX_INFINITIF", "description": "…", "issueType": "grammar", "category": { "id": "GRAMMAR", "name": "Grammaire" } },
-    "safe": false
-  }]
+    "rule": { "id": "FR_AUX_INFINITIF", "description": "…", "issueType": "grammar", "category": { "id": "GRAMMAR", "name": "Grammaire" } }
+  }],
+  "warnings": { "incompleteResults": false }
 }
 ```
 
-`safe` est une **extension** (ignorée par les clients LanguageTool) : correction sans ambiguïté, utilisée par « Tout corriger ».
-
 ### Autres routes
-- `GET /v2/languages` — langues prises en charge (`name`, `code`, `longCode`).
-- `GET /v2/rules?language=fr-FR` — règles disponibles (extension).
-- `GET /v2/words?username=…`, `POST /v2/words/add`, `POST /v2/words/delete` (`word`, `username` ou `apiKey`).
-- `GET /health`.
+
+| Route | Rôle |
+|---|---|
+| `GET /v2/languages` | Langues prises en charge (`name`, `code`, `longCode`). |
+| `GET /v2/rules?language=fr-FR` | Règles disponibles (extension). |
+| `GET /v2/words?username=…` | Dictionnaire personnel. |
+| `POST /v2/words/add`, `POST /v2/words/delete` | `word` et `username` ou `apiKey`. 400 si le mot est invalide, 429 si une limite est atteinte (10 000 utilisateurs, 5 000 mots chacun, mots de 100 caractères au plus). |
+| `GET /health` | Santé du service. |
+
+Une requête venant d'une origine non autorisée est refusée avec **403** (`origin_not_allowed`).
 
 ### Variables d'environnement
-`PORT` (8010), `HOST`, `CORS_ORIGINS` (en plus de localhost et `moz-extension://` ; `*` pour tout), `MAX_TEXT_LENGTH` (100000), `CACHE` (`memory`/`redis`/`none`), `REDIS_URL`, `CACHE_TTL_SECONDS`, `PRELOAD_LANGUAGES`, `API_KEYS`, `WORDS_FILE` (persistance JSON des dictionnaires personnels, désactivée par défaut), `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LOG_LEVEL`.
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `PORT`, `HOST` | `8010`, `0.0.0.0` | Adresse d'écoute. |
+| `CORS_ORIGINS` | *(vide)* | Origines autorisées en plus de localhost et des extensions (`moz-extension://`, `chrome-extension://`). `*` autorise tout. |
+| `MAX_TEXT_LENGTH` | `100000` | Longueur maximale d'un texte (caractères). |
+| `CACHE` | `memory` (`redis` si `REDIS_URL` est défini) | `memory`, `redis` ou `none`. |
+| `REDIS_URL` | — | Par exemple `redis://redis:6379`. |
+| `CACHE_TTL_SECONDS`, `CACHE_MAX_ENTRIES` | `600`, `5000` | Durée de vie et taille du cache. |
+| `PRELOAD_LANGUAGES` | `fr-FR,en-US` | Dictionnaires chargés au démarrage. |
+| `DICTIONARY_DIR` | dictionnaires du moteur | Autre dossier de dictionnaires compilés. |
+| `API_KEYS` | — | Liste de clés : si elle est définie, chaque requête doit fournir `apiKey`. |
+| `WORDS_FILE` | — | Fichier JSON où persister les dictionnaires personnels (sinon en mémoire). Écriture différée de 500 ms, vidée à l'arrêt. |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | — | Adaptateur de style facultatif (API compatible OpenAI). |
+| `LOG_LEVEL` | `info` | Niveau des journaux. |
 
 ### Confidentialité
-Aucun texte n'est stocké ; les journaux contiennent méthode, chemin (sans query string), statut, durée — jamais le contenu (test automatisé à l'appui). Redis (désactivé par défaut) ne reçoit que des empreintes et des positions ; dans `docker-compose.yml` il tourne sans persistance disque.
 
-## 3. Éditeur web (`apps/web`)
-- Zone de saisie superposée à un calque qui reproduit le texte et dessine les surlignages : rouge (orthographe), orange (grammaire), bleu (ponctuation/typographie), violet (style).
-- Clic sur un passage → bulle de correction ; panneau latéral filtrable avec suggestions en un clic, **Ignorer**, **Ajouter au dictionnaire**, **Désactiver la règle**.
-- Tableau de bord : **note de relecture** (0–100), alertes par catégorie avec correction par catégorie, **Tout corriger** (première suggestion de chaque alerte, une étape, bouton **Annuler** et Ctrl+Z), statistiques (mots, phrases, temps de lecture, lisibilité Kandel-Moles / Flesch), thème clair/sombre.
-- Onglet **Reformuler (IA)** : la phrase sous le curseur, la sélection ou tout le texte, 5 tons, 3 propositions avec les changements surlignés, **Remplacer** (Ctrl+Z pour revenir). Moteur au choix dans Réglages → Reformulation :
-  - **Local (Ollama)**, par défaut : rien ne quitte l'ordinateur. Installer Ollama (ollama.com) puis `ollama pull qwen2.5:7b` ; les modèles installés sont détectés.
-  - **Claude** : clé API Anthropic (stockée dans le navigateur, envoyée seulement à Anthropic), modèle `claude-opus-5-5` par défaut (Sonnet 5.5 ou Haiku 5.5 au choix), effort `low`, sortie JSON structurée, repli automatique si un filtre de sécurité décline. SDK officiel `@anthropic-ai/sdk`, chargé à la demande.
-  - **Autre API compatible OpenAI** (LM Studio, vLLM…).
-- Barre d'état : état du moteur (serveur connecté / moteur local / serveur injoignable), **Copier le texte**.
-- Temps réel : anti-rebond de 350 ms, `AbortController` pour annuler les requêtes obsolètes, recalage immédiat des soulignements pendant la frappe, réponses périmées ignorées.
-- Mode **Automatique** (serveur puis moteur local, nouvel essai du serveur toutes les 30 s), **Serveur uniquement**, **Moteur local**. Les corrections passent par `execCommand('insertText')` : Ctrl+Z fonctionne.
-- Réglages, dictionnaire personnel et règles désactivées dans `localStorage` ; le brouillon n'est conservé que si vous l'activez.
+Aucun texte n'est stocké. Les journaux contiennent méthode, chemin (sans query string), statut et durée, jamais le contenu (un test automatisé le vérifie). Redis, désactivé par défaut, ne reçoit que des empreintes et des positions ; dans `docker-compose.yml` il tourne sans persistance disque.
 
-## 4. Extension Firefox (`apps/firefox-extension`)
-- `manifest.json` MV3 avec `browser_specific_settings.gecko.id` = `relis-correcteur@relis.local`, script d'arrière-plan, content script, popup et page d'options.
-- Champs pris en charge : `textarea`, `input` de type texte (jamais `password`), éditeurs `contenteditable` (Gmail, messageries, forums). Champs ignorés : `spellcheck="false"` (éditeurs de code), `data-relis="off"`, lecture seule, trop petits.
-- `MutationObserver` + `focusin` pour les applications monopage ; nettoyage des champs retirés.
-- Interface hors du flux de la page (conteneur `position: fixed`, aucun impact sur la mise en page), styles injectés par le manifeste (non soumis à la CSP du site), positions via CSSOM, contenu via `textContent` uniquement.
-- Correction appliquée par `execCommand('insertText')` (historique Ctrl+Z, événements natifs), sinon setter natif de `value` + événements `input`/`change` — React, Vue, Angular détectent la modification.
-- Réseau uniquement depuis l'arrière-plan (évite la CSP `connect-src` des sites) ; secours sur le moteur intégré si le serveur est injoignable.
-- Options : URL de l'API (`http://localhost:8010` par défaut, ou toute API compatible), identifiant/clé API, langue, niveau, domaines exclus, dictionnaire personnel, règles désactivées (`browser.storage.local`).
+## 7. L'éditeur web (`apps/web`)
 
-## 5. Démarrage et vérification
+- **Zone de texte** superposée à un calque qui reproduit le texte et dessine les surlignages : rouge (orthographe), orange (grammaire), bleu (ponctuation et typographie), violet (style). Un clic sur un passage ouvre la bulle de correction.
+- **Tableau de bord** (colonne de gauche) : note de relecture sur 100, nombre d'alertes par catégorie avec un bouton pour corriger une catégorie, **Tout corriger** (une seule étape, bouton **Annuler** et Ctrl+Z), statistiques : mots, caractères, phrases, paragraphes, temps de lecture et à voix haute, lisibilité (Kandel-Moles en français, Flesch sinon).
+- **Panneau d'alertes** filtrable par catégorie, suggestions en un clic, **Ignorer**, **Ajouter au dictionnaire**, **Désactiver la règle**. Les cartes s'affichent par 100 (« Afficher plus »).
+- **Temps réel** : analyse 350 ms après la dernière frappe, requêtes obsolètes annulées, soulignements recalés immédiatement pendant la frappe. Reste fluide jusqu'à 100 000 caractères (36 ms par touche à 99 000 caractères).
+- **Moteur** : *Automatique* (serveur, puis moteur local si le serveur ne répond pas, avec un nouvel essai espacé de 30 s à 10 min), *Serveur uniquement* ou *Moteur local*. La pastille en bas indique lequel est utilisé.
+- **Réglages** (icône d'engrenage) : langue, mode exigeant, moteur, URL de l'API, dictionnaire personnel, règles désactivées, conservation du brouillon, reformulation. Tout est stocké dans le navigateur (`localStorage`) ; le brouillon n'est conservé que si vous l'activez.
 
-### Prérequis
-Node.js ≥ 20 (testé avec 24) et npm ≥ 10. Docker facultatif.
+## 8. La reformulation par IA
 
-### Installation
-> Toutes les commandes ci-dessous se lancent **dans ce dossier** (celui qui contient ce `README.md` et `package.json`). Depuis le dossier parent, npm répond `Could not read package.json`.
+Onglet **Reformuler** : choisissez la phrase sous le curseur, une sélection ou tout le texte (6 000 caractères au plus), puis un ton : *Plus fluide*, *Plus formel*, *Décontracté*, *Plus concis*, *Plus simple*. Trois propositions s'affichent, les mots modifiés surlignés en vert. **Remplacer** insère la proposition (Ctrl+Z pour revenir) ; si le texte a changé entre-temps, le bouton est désactivé.
 
-```bash
-npm install          # installe tous les espaces de travail
-npm run dicts        # compile les dictionnaires (≈ 6 s, une seule fois)
-npm test             # 99 tests : moteur, offsets UTF-16, règles, API
-```
+Trois moteurs au choix, dans **Réglages → Reformulation** :
 
-### Tout lancer en une commande
-```bash
-docker compose up --build        # API → http://localhost:8010, éditeur → http://localhost:8080
-# ou, sans Docker :
-npm run dev                      # API → :8010, éditeur (Vite) → http://localhost:5173
-```
+| Moteur | Où va le texte | Mise en place |
+|---|---|---|
+| **Local (Ollama)**, par défaut | Nulle part : tout reste sur l'ordinateur. | Installer [Ollama](https://ollama.com), puis `ollama pull qwen2.5:7b`. Les modèles installés sont détectés et proposés. Le premier appel charge le modèle en mémoire (quelques secondes). |
+| **Claude** | Envoyé à Anthropic. | Clé API Anthropic (stockée dans le navigateur, envoyée seulement à Anthropic). Modèle `claude-opus-5-5` par défaut, ou Sonnet 5.5, Haiku 5.5. SDK officiel `@anthropic-ai/sdk`, chargé à la demande, sortie JSON structurée. |
+| **Autre API compatible OpenAI** | Envoyé au serveur indiqué. | URL, clé et modèle : LM Studio, vLLM, etc. |
 
-### Lancer l'API seule
-```bash
-npm run api                      # http://localhost:8010
-curl -s -X POST http://localhost:8010/v2/check \
-  --data-urlencode "text=Je suis aller a l'ecole!" -d language=fr-FR
-curl -s http://localhost:8010/v2/languages
-```
+Depuis l'extension, si Ollama refuse la requête (erreur CORS), lancez-le avec `OLLAMA_ORIGINS="moz-extension://*" ollama serve`.
 
-### Construire l'éditeur web (statique)
-```bash
-npm run build                    # produit dist/ (à servir tel quel, dictionnaires inclus dans dist/dicts)
-```
+## 9. L'extension Firefox (`apps/firefox-extension`)
 
-### Tester l'extension dans Firefox en une commande
-```bash
-npm run firefox                  # Firefox s'ouvre avec l'extension chargée, sur la page de test
-npm run test:firefox             # vérification automatique dans le vrai Firefox, sans fenêtre (✅/❌)
-```
-(voir `apps/firefox-extension/FIREFOX.md` § 0 pour la méthode manuelle via `about:debugging`)
+- **Champs pris en charge** : `textarea`, `input` de type texte (jamais `password`), éditeurs `contenteditable` (Gmail, messageries, forums), Shadow DOM, iframes `srcdoc` et `designMode`. **Ignorés** : `spellcheck="false"` (éditeurs de code), `data-relis="off"`, lecture seule, champs trop petits.
+- **Interface** : soulignements, pastille en bas à droite du champ (nombre d'alertes), bulle de correction, **Tout corriger (N)** puis **Annuler** pendant 6 secondes, lien **Ouvrir dans l'éditeur Relis ↗** qui transmet le texte du champ à l'éditeur embarqué.
+- **Corrections** appliquées par `execCommand('insertText')` : l'historique Ctrl+Z est conservé et React, Vue ou Angular voient la modification. Dans un éditeur riche, seuls les caractères modifiés sont remplacés (la mise en forme est préservée).
+- **Réseau** uniquement depuis l'arrière-plan (la CSP des sites ne bloque pas l'API). Sans serveur, le moteur intégré prend le relais dans un Web Worker : tout fonctionne hors ligne.
+- **Performances** : champs instrumentés seulement au premier focus, un rendu par image, mesures groupées, champs hors écran ignorés. Redimensionner une page de 500 champs : 36 ms.
+- Texte de plus de 20 000 caractères : signalé par une pastille « … » au lieu d'un faux « aucune erreur ».
+- **Options** : URL de l'API (`http://localhost:8010` par défaut), identifiant et clé d'API, langue, niveau, domaines exclus, dictionnaire personnel, règles désactivées (`browser.storage.local`).
 
-### Construire et charger l'extension
+### Installer l'extension
+
+Le plus simple : `npm run firefox` ouvre un Firefox jetable avec l'extension déjà chargée.
+
+Dans votre Firefox habituel :
+
 ```bash
 npm run build:extension          # produit apps/firefox-extension/dist/
 ```
-1. Ouvrir `about:debugging` dans Firefox → **Ce Firefox** → **Charger un module complémentaire temporaire…**
-2. Sélectionner `apps/firefox-extension/dist/manifest.json`.
-3. Si la popup affiche « Relis n'a pas encore accès aux pages web », cliquer **Autoriser l'accès** (en Manifest V3, Firefox peut laisser l'accès aux sites optionnel).
-4. Ouvrir une page avec un champ de texte, écrire « Je suis aller a l'ecole » : soulignements + pastille en bas à droite du champ.
 
-**Validation Firefox** : audit des divergences Gecko, détails du positionnement et checklist de test pas à pas dans `apps/firefox-extension/FIREFOX.md` ; page de test des champs complexes (Shadow DOM, iframes, designMode, React simulé, conteneurs fixes/défilants, zoom) dans `apps/firefox-extension/test-pages/`.
+1. Ouvrir `about:debugging#/runtime/this-firefox` → **Charger un module complémentaire temporaire…**
+2. Choisir `apps/firefox-extension/dist/manifest.json`.
+3. Si la popup affiche « Relis n'a pas encore accès aux pages web », cliquer **Autoriser l'accès**.
+4. Recharger les onglets ouverts, puis écrire « Je suis aller a l'ecole » dans un champ.
 
-Contrôle qualité du paquet : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur, 0 avertissement lors de nos essais). Archive installable : `npm run package -w @relis/firefox-extension` (nécessite `zip`).
+L'extension temporaire disparaît à la fermeture de Firefox. Pour une installation durable, elle doit être signée par Mozilla (addons.mozilla.org, distribution publique ou non listée). Archive à envoyer : `npm run package -w @relis/firefox-extension` (nécessite `zip`).
 
-### Ajouter une règle
-Créer un objet `Rule` (`packages/engine/src/rules/types.ts`), l'ajouter à la liste de sa langue (`fr.ts`, `en.ts`, `es-de.ts` ou `generic.ts`), incrémenter `RULES_VERSION` (invalide le cache) et ajouter un cas dans `packages/engine/test/rules.test.ts`. Les assistants `wordPatternRule` (suite de mots) et `regexRule` (expressions) couvrent la plupart des besoins.
+Détails techniques (divergences Gecko, positionnement, latence) et checklist de test manuel : [`apps/firefox-extension/FIREFOX.md`](apps/firefox-extension/FIREFOX.md).
 
-## 6. Limites connues et points de vigilance
-- **Couverture grammaticale** : ~40 règles ciblées (élision, espaces insécables, accords simples déterminant/nom, participe après auxiliaire, confusions a/à, sa/ça, on/ont, ou/où…, pléonasmes, répétitions, majuscules). Sans analyse morphosyntaxique complète, beaucoup d'accords (sujet/verbe, genre, participe avec avoir) ne sont pas détectés — très en deçà d'un moteur de plusieurs milliers de règles.
-- **Allemand** : le dictionnaire développé ne contient pas les mots composés ; une heuristique de découpage les accepte (« Fußball », « Hausgarten »), mais des fautes dans des composés peuvent passer. Espagnol et allemand n'ont que quelques règles spécifiques.
-- **Langues** : français, anglais, espagnol, allemand (et variantes). Autres langues → 400.
-- **Extension** : testée sur une page de démonstration (textarea, input, contenteditable) ; les éditeurs très spécifiques (Google Docs en canvas, éditeurs dans des iframes cross-origin sans accès, CodeMirror/Monaco) ne sont pas pris en charge. Le texte des éditeurs riches est reconstruit à partir des nœuds (sauts de ligne virtuels aux blocs). `data_collection_permissions` est déclaré `none` : si vous pointez l'extension vers un serveur distant, vos textes y sont envoyés — à déclarer avant toute publication sur addons.mozilla.org.
-- **Moteur local du navigateur** : ~1,9 Mo à télécharger pour le français (≈ 330 Ko compressé) au premier usage, ~15 Mo de mémoire.
-- **Licences des dictionnaires** : français MPL-2.0, anglais (SCOWL, permissive), espagnol LGPL/MPL, allemand GPL-2.0/3.0 — copiées dans `dicts/LICENSE-*.txt`. Vérifiez-les avant redistribution.
+## 10. Commandes
+
+| Commande | Effet |
+|---|---|
+| `npm run dicts` | Compile les dictionnaires (nécessaire une fois ; les autres commandes le font au besoin). |
+| `npm run dev` | API (:8010) + éditeur en développement (:5173). |
+| `npm run dev:api`, `npm run dev:web` | L'un ou l'autre, avec rechargement. |
+| `npm run api` | API seule (:8010). |
+| `npm run build` | Éditeur web statique dans `dist/` (dictionnaires inclus dans `dist/dicts`). |
+| `npm run build:extension` | Extension dans `apps/firefox-extension/dist/`, éditeur embarqué compris. |
+| `npm run build:all` | Éditeur, extension et vérification des types. |
+| `npm run firefox` | Lance Firefox avec l'extension et la page de test (`-- --verbose`, `-- --firefox=deved`). |
+| `npm test` | Tests unitaires (moteur, API, éditeur). |
+| `npm run test:firefox` | Vérification automatique de l'extension dans le vrai Firefox, sans fenêtre. |
+| `npm run typecheck` | Vérification TypeScript de tous les paquets. |
+
+## 11. Tests et qualité
+
+- **`npm test`** : 133 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
+- **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
+- **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
+
+### Stress test
+
+Le dossier `stress/` contient les scripts, les pages pièges et le rapport complet ([`stress/RAPPORT.md`](stress/RAPPORT.md)). Principaux gains après correction :
+
+| Cas | Avant | Après |
+|---|---|---|
+| « Mot » de 10 000 lettres | plus de 20 s | 3 ms |
+| « a.a.a.… » (50 000 caractères) | 12 s | 0,5 s |
+| 20 000 parenthèses imbriquées | 1,5 s | 0,24 s |
+| Frappe dans l'éditeur à 99 000 caractères | 220 ms par touche | 36 ms |
+| Redimensionnement d'une page de 500 champs (extension) | 722 ms | 36 ms |
+
+## 12. Déploiement
+
+**Docker Compose** :
+
+```bash
+docker compose up --build                     # API → :8010, éditeur (nginx) → :8080
+docker compose --profile redis up --build     # avec un cache Redis partagé
+```
+
+Pensez à ajouter l'adresse publique de l'éditeur à `CORS_ORIGINS` et, pour une API exposée sur Internet, à définir `API_KEYS`.
+
+**Éditeur seul, sans serveur** : `npm run build` produit un site statique (`dist/`) qui fonctionne avec le moteur local du navigateur. Il peut être servi par n'importe quel hébergement statique.
+
+## 13. Contribuer : ajouter une règle
+
+1. Créer un objet `Rule` (`packages/engine/src/rules/types.ts`). Les assistants `wordPatternRule` (suite de mots) et `regexRule` (expressions régulières) couvrent la plupart des besoins.
+2. L'ajouter à la liste de sa langue : `fr.ts` ou `fr-grammar.ts`, `en.ts`, `es-de.ts`, ou `generic.ts` pour toutes les langues.
+3. Si la correction est sans ambiguïté, renvoyer `safe: true` ; si la première suggestion est fiable, `confident: true`.
+4. Incrémenter `RULES_VERSION` dans `packages/engine/src/rules/index.ts` (invalide les caches).
+5. Ajouter un cas positif **et** un cas sans fausse alerte dans `packages/engine/test/rules.test.ts`, puis `npm test`.
+
+Avant de proposer une modification : `npm test`, `npm run typecheck` et, si l'extension est touchée, `npm run test:firefox`.
+
+## 14. Limites connues
+
+- **Couverture grammaticale** : une soixantaine de règles ciblées. Sans analyse morphosyntaxique complète, beaucoup d'accords (sujet et verbe, genre, participe avec avoir comme « je les ai vu ») ne sont pas détectés. C'est très en deçà d'un moteur de plusieurs milliers de règles.
+- **Allemand** : le dictionnaire ne contient pas les mots composés ; une heuristique les accepte (« Fußball », « Hausgarten »), donc des fautes dans des composés peuvent passer. Espagnol et allemand n'ont que quelques règles spécifiques.
+- **Langues** : français, anglais, espagnol, allemand et leurs variantes. Une autre langue demandée explicitement est refusée (400).
+- **Extension** : Google Docs (dessiné dans un canvas), les iframes d'autres origines et les éditeurs de code (CodeMirror, Monaco) ne sont pas pris en charge. Le texte des éditeurs riches est reconstruit à partir des nœuds (sauts de ligne virtuels entre blocs). `data_collection_permissions` est déclaré `none` : si l'extension est pointée vers un serveur distant, les textes y sont envoyés, ce qu'il faudra déclarer avant une publication sur addons.mozilla.org.
+- **Moteur local du navigateur** : environ 1,9 Mo à télécharger pour le français (330 Ko compressé) au premier usage, environ 15 Mo de mémoire.
+- **Reformulation** : la qualité dépend du modèle. Un petit modèle local peut s'écarter du sens ; relisez toujours la proposition avant de remplacer.
+
+## 15. Licences
+
+- **Dictionnaires** : français MPL-2.0, anglais (SCOWL, licence permissive), espagnol LGPL/MPL, allemand GPL-2.0/3.0. `npm run dicts` copie leurs textes dans `packages/engine/dictionaries/LICENSE-*.txt`, et ils sont distribués avec l'éditeur et l'extension (`dicts/LICENSE-*.txt`). Vérifiez-les avant toute redistribution, en particulier l'allemand (GPL).
+- **Code de Relis** : aucune licence n'a encore été choisie ; tous droits réservés tant qu'un fichier `LICENSE` n'est pas ajouté.
