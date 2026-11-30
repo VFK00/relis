@@ -1,0 +1,70 @@
+[
+ {
+  "name": "500 petites (même texte, cache)",
+  "n": 500,
+  "wallMs": 193,
+  "rps": 2588,
+  "p50": 140,
+  "p95": 153,
+  "p99": 156,
+  "max": 156,
+  "statuses": {
+   "200": 500
+  },
+  "rssBeforeMB": 373,
+  "rssAfterMB": 373
+ },
+ {
+  "name": "500 petites distinctes",
+  "n": 500,
+  "wallMs": 203,
+  "rps": 2466,
+  "p50": 81,
+  "p95": 170,
+  "p99": 176,
+  "max": 177,
+  "statuses": {
+   "200": 500
+  },
+  "rssBeforeMB": 373,
+  "rssAfterMB": 374
+ },
+ {
+  "name": "1000 petites distinctes",
+  "n": 1000,
+  "wallMs": 1195,
+  "rps": 837,
+  "p50": 219,
+  "p95": 1139,
+  "p99": 1160,
+  "max": 1164,
+  "statuses": {
+   "200": 1000
+  },
+  "rssBeforeMB": 374,
+  "rssAfterMB": 389
+ },
+ {
+  "name": "2000 petites distinctes",
+  "n": 2000,
+  "wallMs": 1646,
+  "rps": 1215,
+  "p50": 1193,
+  "p95": 1558,
+  "p99": 1595,
+  "max": 1604,
+  "statuses": {
+   "200": 2000
+  },
+  "rssBeforeMB": 389,
+  "rssAfterMB": 394
+ },
+ {
+  "name": "2000 JSON langue auto",
+  "p50": 1163,
+  "p99": 2280,
+  "statuses": {
+   "200": 2000
+  }
+ }
+]

@@ -1,0 +1,35 @@
+{
+ "rssAvant": 1164,
+ "clicsMs": 12700,
+ "lagClics": {
+  "max": 39,
+  "samples": 782,
+  "over50": 0,
+  "over200": 0
+ },
+ "etat": {
+  "withBadge": 500,
+  "withCount": 500,
+  "sumCount": 880,
+  "busy": 0,
+  "errors": 0,
+  "overlayNodes": 2380,
+  "mirrors": 500
+ },
+ "scroll200FramesMs": 3321,
+ "lagScroll": {
+  "max": 50,
+  "samples": 237,
+  "over50": 0,
+  "over200": 0
+ },
+ "resizeMs": 3108,
+ "lagResize": {
+  "max": 1063,
+  "samples": 37,
+  "over50": 4,
+  "over200": 4
+ },
+ "rssApres": 1446,
+ "console": []
+}

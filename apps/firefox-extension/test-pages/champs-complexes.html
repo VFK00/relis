@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relis — page de test de l'extension</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; margin: 0; padding: 0 24px 260px; background: #f3f5f9; color: #1d2433; }
+  main { max-width: 760px; margin: 0 auto; }
+  header.intro { position: sticky; top: 0; z-index: 5; background: #f3f5f9; padding: 20px 0 12px; border-bottom: 1px solid #e3e7ee; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { margin: 0; color: #3d4658; }
+  .status { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; background: #edf1fe; color: #2443a8; }
+  .status.ok { background: #e4f6ec; color: #16955a; }
+  .status.ko { background: #fdeced; color: #b42318; }
+  .progress { margin-left: auto; font-weight: 500; color: #3d4658; white-space: nowrap; }
+  .howto { background: #fff; border: 1px solid #e3e7ee; border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; }
+  .howto h2 { margin-top: 0; }
+  .howto ol { margin: 8px 0 0; padding-left: 22px; }
+  .howto li { margin: 4px 0; }
+  .legend span { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin: 0 4px 0 10px; }
+  .help { display: none; margin-top: 10px; background: #fff; border: 1px solid #f3c4c0; border-radius: 10px; padding: 12px 16px; font-weight: 400; color: #1d2433; }
+  .help.show { display: block; }
+  section.test { background: #fff; border: 1px solid #e3e7ee; border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; }
+  section.test.done { border-color: #9fd9b8; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  .todo, .expect { margin: 0 0 6px; font-size: 14px; }
+  .todo b { color: #3157d5; }
+  .expect b { color: #16955a; }
+  label.check { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; }
+  label.check input { width: 18px; height: 18px; accent-color: #16955a; }
+  textarea, input[type=text], input[type=password], .ce { display: block; width: min(560px, 100%); box-sizing: content-box; max-width: calc(100% - 26px); padding: 10px 12px; margin-top: 8px; border: 1px solid #c8cdd8; border-radius: 6px; font: 16px/1.5 Georgia, serif; background: #fff; }
+  textarea { height: 90px; }
+  .scroller { height: 120px; overflow: auto; width: 100%; max-width: 600px; border: 1px dashed #c8cdd8; padding: 8px; margin-top: 8px; }
+  .scroller textarea { width: 650px; max-width: none; }
+  .transformed { transform: scale(1.25); transform-origin: 0 0; margin-bottom: 60px; width: 80%; }
+  .zoomed { zoom: 1.2; }
+  .chat { position: fixed; right: 24px; bottom: 24px; width: 330px; padding: 12px; background: #fff; border: 2px solid #3157d5; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.15); font-size: 13px; z-index: 4; }
+  .chat textarea { width: calc(100% - 26px); height: 56px; margin-top: 6px; }
+  iframe { width: 100%; max-width: 620px; height: 130px; border: 1px solid #c8cdd8; background: #fff; margin-top: 8px; display: block; }
+  code { background: #eef1f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .state { font-size: 13px; color: #3d4658; margin-top: 6px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid #c8cdd8; background: #fff; cursor: pointer; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+  <h1>Tester l'extension Relis dans Firefox</h1>
+  <p class="lead">Chaque champ ci-dessous contient des fautes volontaires (« fôte », « je suis aller », « sa va », « Bonjour! », double espace). Suivez les consignes champ par champ et cochez ce qui fonctionne.</p>
+  <div class="status" id="status" role="status">
+    <span id="status-text">⏳ Recherche de l'extension Relis…</span>
+    <span class="progress" id="progress">0 / 12 validés</span>
+  </div>
+  <div class="help" id="help">
+    <strong>Relis ne semble pas actif sur cette page. Vérifiez dans l'ordre :</strong>
+    <ol>
+      <li>L'extension est chargée : <code>about:debugging</code> → <b>Ce Firefox</b> → « Relis — correcteur » apparaît dans la liste (sinon : <b>Charger un module complémentaire temporaire…</b> → <code>apps/firefox-extension/dist/manifest.json</code>).</li>
+      <li>Cliquez sur l'icône Relis dans la barre d'outils (ou dans le menu « pièce de puzzle ») : si un message demande l'accès aux sites, cliquez <b>Autoriser l'accès</b>.</li>
+      <li>Dans cette même fenêtre, les deux interrupteurs (Relis et « Sur ce site ») doivent être activés.</li>
+      <li>Les traits n'apparaissent qu'après un <b>clic dans un champ</b> (une demi-seconde plus tard).</li>
+      <li><b>Rechargez cette page</b> (F5) : l'extension ne s'injecte que dans les pages chargées après son installation.</li>
+      <li>Toujours rien ? Bouton <b>Examiner</b> de Relis dans <code>about:debugging</code> et console de la page (F12) : copiez les erreurs affichées.</li>
+    </ol>
+  </div>
+</header>
+
+<div class="howto">
+  <h2>Ce que vous devez voir</h2>
+  <ol>
+    <li><b>Cliquez dans un champ</b> : après une demi-seconde, des traits colorés apparaissent sous les fautes
+      <span class="legend"><span style="background:#e0464e"></span>orthographe<span style="background:#e8930c"></span>grammaire<span style="background:#2b7de9"></span>ponctuation<span style="background:#8b4fc8"></span>style</span>.</li>
+    <li>Une <b>pastille ronde</b> apparaît en bas à droite du champ avec le nombre de fautes (✓ vert s'il n'y en a plus).</li>
+    <li><b>Cliquez sur un mot souligné</b> : une bulle explique la faute et propose une correction (bouton bleu).</li>
+    <li><b>Cliquez sur le bouton bleu</b> : le mot est corrigé dans le champ, le trait disparaît et le compteur baisse. <b>Ctrl+Z</b> annule la correction.</li>
+    <li>Cliquer sur la pastille ouvre la liste de toutes les fautes du champ.</li>
+  </ol>
+</div>
+
+<section class="test" data-test="1">
+  <h2>1. Zone de texte sur plusieurs lignes</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le champ, puis faites défiler son contenu avec la molette.</p>
+  <p class="expect"><b>Attendu :</b> « aller », « fôte » (×2), « Sa va », « Bonjour! » et le double espace sont soulignés exactement sous les bons mots, y compris sur la dernière ligne ; les traits suivent le défilement et disparaissent hors du champ.</p>
+  <textarea id="t1">Bonjour! Je suis aller a la plage hier.  Il y avait une fôte dans le texte. Sa va bien. Cette phrase est assez longue pour passer à la ligne plusieurs fois et provoquer une barre de défilement verticale dans la zone de texte afin de vérifier la compensation de la largeur de la barre sous Firefox. Encore une fôte ici pour finir.</textarea>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="2">
+  <h2>2. Champ sur une ligne</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le champ, appuyez sur <b>Fin</b> pour aller au bout du texte.</p>
+  <p class="expect"><b>Attendu :</b> la seconde « fôte », au bout du texte, est soulignée au bon endroit quand le texte défile.</p>
+  <input id="i1" type="text" value="Une fôte au début, puis un texte très long qui dépasse la largeur du champ et une autre fôte à la fin">
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="3">
+  <h2>3. Mot de passe</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le champ.</p>
+  <p class="expect"><b>Attendu :</b> <u>rien</u> ne s'affiche (ni trait ni pastille) : les mots de passe ne sont jamais lus.</p>
+  <input type="password" value="fôte fôte">
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="4">
+  <h2>4. Éditeur riche (comme Gmail)</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le texte, puis cliquez sur « sa va » (en gras) et choisissez la correction.</p>
+  <p class="expect"><b>Attendu :</b> fautes soulignées dans les paragraphes, le gras et la liste ; la correction remplace « sa va » une seule fois et le texte reste en gras.</p>
+  <div class="ce" contenteditable="true"><p>Premier paragraphe avec une fôte.</p><p>Et <b>sa va</b> très bien<br>après un saut de ligne.</p><ul><li>Une liste avec une fôte</li></ul></div>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="5">
+  <h2>5. Champ d'application web (React, Vue…)</h2>
+  <p class="todo"><b>À faire :</b> cliquez sur « fôte » dans le champ et appliquez la correction.</p>
+  <p class="expect"><b>Attendu :</b> la ligne « État de l'application » ci-dessous passe aussi à « faute » (preuve que le site a bien vu la modification).</p>
+  <input id="react" type="text" value="Le composant affiche une fôte.">
+  <p class="state">État de l'application : <strong id="react-state"></strong></p>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="6">
+  <h2>6. Champ dans un cadre qui défile</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le champ, puis faites défiler le cadre pointillé (molette ou barres).</p>
+  <p class="expect"><b>Attendu :</b> le trait reste sous « fôte » et est coupé au bord du cadre quand le mot sort.</p>
+  <div class="scroller"><div style="height:60px"></div><textarea>Faites défiler ce cadre : la fôte doit rester sous le bon mot, puis disparaître hors du cadre.</textarea><div style="height:120px"></div></div>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="7">
+  <h2>7. Champs agrandis et zoom</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans les deux champs, puis zoomez la page avec <b>Ctrl +</b>, <b>Ctrl −</b> et revenez avec <b>Ctrl 0</b>.</p>
+  <p class="expect"><b>Attendu :</b> à chaque niveau de zoom, les traits restent sous « fôte » dans les deux champs (et dans les champs 1 et 2).</p>
+  <div class="transformed"><textarea>Un champ agrandi par transform avec une fôte.</textarea></div>
+  <div class="zoomed"><textarea>Un champ avec zoom CSS et une fôte.</textarea></div>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="8">
+  <h2>8. Composant isolé (Shadow DOM)</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans le champ.</p>
+  <p class="expect"><b>Attendu :</b> « fôte » est soulignée comme ailleurs.</p>
+  <div id="shadow-host"></div>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="9">
+  <h2>9. Champs dans des cadres (iframes, éditeurs type TinyMCE)</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans chacun des deux cadres.</p>
+  <p class="expect"><b>Attendu :</b> « fôte » est soulignée dans les deux cadres, avec une pastille.</p>
+  <iframe id="frame-srcdoc" title="iframe de test" srcdoc="<textarea style='width:94%;height:80px;font:16px Georgia;padding:8px'>Dans une iframe : une fôte ici.</textarea>"></iframe>
+  <iframe id="frame-design" title="éditeur designMode"></iframe>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="10">
+  <h2>10. Champ créé après le chargement</h2>
+  <p class="todo"><b>À faire :</b> cliquez sur le bouton.</p>
+  <p class="expect"><b>Attendu :</b> un nouveau champ apparaît, déjà sélectionné, et sa « fôte » est soulignée sans recharger la page.</p>
+  <button id="add" type="button">Ajouter un champ</button>
+  <div id="dynamic"></div>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="11">
+  <h2>11. Champs exclus volontairement</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans les deux champs.</p>
+  <p class="expect"><b>Attendu :</b> <u>aucun</u> trait ni pastille (ces champs demandent explicitement à ne pas être corrigés).</p>
+  <textarea spellcheck="false">spellcheck=false : aucune fôte ne doit être soulignée.</textarea>
+  <textarea data-relis="off">data-relis=off : aucune fôte ne doit être soulignée.</textarea>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="12">
+  <h2>12. Fenêtre flottante (en bas à droite)</h2>
+  <p class="todo"><b>À faire :</b> cliquez dans la fenêtre bleue en bas à droite, puis faites défiler toute la page.</p>
+  <p class="expect"><b>Attendu :</b> le trait sous « fôte » reste collé au texte de la fenêtre pendant le défilement.</p>
+  <label class="check"><input type="checkbox"> Ça marche</label>
+</section>
+
+<section class="test" data-test="bonus">
+  <h2>Pour aller plus loin</h2>
+  <p class="todo">Testez ensuite vos vrais sites : rédaction d'un e-mail Gmail, publication LinkedIn, page Notion. La checklist complète est dans <code>apps/firefox-extension/FIREFOX.md</code>.</p>
+</section>
+</main>
+
+<div class="chat"><strong>12. Fenêtre flottante (type chat ou rédaction Gmail)</strong><textarea>Le texte du chat contient une fôte.</textarea></div>
+
+<script>
+  // Cases « Ça marche » mémorisées dans ce navigateur + compteur de progression.
+  (function () {
+    const KEY = 'relis-test-page';
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const boxes = [...document.querySelectorAll('section.test[data-test] input[type=checkbox]')];
+    const progress = document.getElementById('progress');
+    const refresh = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      progress.textContent = `${done} / ${boxes.length} validés`;
+      boxes.forEach((b) => b.closest('section').classList.toggle('done', b.checked));
+    };
+    boxes.forEach((box) => {
+      const id = box.closest('section').dataset.test;
+      box.checked = Boolean(saved[id]);
+      box.addEventListener('change', () => {
+        saved[id] = box.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        refresh();
+      });
+    });
+    refresh();
+  })();
+
+  // Détection de l'extension : le script de Relis pose data-relis-ext="active" sur <html> dès le chargement.
+  (function () {
+    const status = document.getElementById('status');
+    const text = document.getElementById('status-text');
+    const help = document.getElementById('help');
+    const show = (kind, message, needHelp) => {
+      status.className = `status ${kind}`;
+      text.textContent = message;
+      help.classList.toggle('show', needHelp);
+    };
+    const check = () => {
+      const state = document.documentElement.getAttribute('data-relis-ext');
+      if (state === 'active') show('ok', '✅ Relis est actif sur cette page. Cliquez dans le champ n° 1 et suivez les consignes.', false);
+      else if (state === 'disabled') show('ko', '⏸️ Relis est chargé mais désactivé (interrupteur général ou « Sur ce site » dans la fenêtre de l\'icône Relis).', true);
+      else if (state === 'error') show('ko', '❌ Relis n\'a pas pu démarrer : voir la console (F12).', true);
+      return state;
+    };
+    new MutationObserver(check).observe(document.documentElement, { attributes: true, attributeFilter: ['data-relis-ext'] });
+    if (!check()) {
+      setTimeout(() => {
+        if (!check()) show('ko', '❌ Relis n\'est pas chargé sur cette page. Voir les vérifications ci-dessous.', true);
+      }, 2000);
+    }
+  })();
+
+  // 5. Imite React : un « tracker » sur la propriété value de l'instance ; l'état n'est mis à jour
+  // que si l'événement input arrive avec une valeur différente de celle suivie.
+  (function () {
+    const input = document.getElementById('react');
+    const out = document.getElementById('react-state');
+    const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    let tracked = input.value;
+    Object.defineProperty(input, 'value', {
+      get() { return proto.get.call(this); },
+      set(v) { tracked = v; proto.set.call(this, v); },
+      configurable: true,
+    });
+    out.textContent = input.value;
+    input.addEventListener('input', () => {
+      const v = proto.get.call(input);
+      if (v !== tracked) { tracked = v; out.textContent = v; }
+    });
+  })();
+
+  // 8. Shadow DOM (contenu statique de test)
+  const root = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+  const shadowField = document.createElement('textarea');
+  shadowField.style.cssText = 'width:min(560px,90%);height:60px;font:16px Georgia;padding:10px;border:1px solid #c8cdd8;border-radius:6px;margin-top:8px';
+  shadowField.value = 'Champ dans un Shadow DOM avec une fôte.';
+  root.append(shadowField);
+
+  // 9. Éditeur designMode dans une iframe about:blank (comme TinyMCE ou CKEditor 4)
+  const design = document.getElementById('frame-design');
+  design.addEventListener('load', () => {
+    const doc = design.contentDocument;
+    const p = doc.createElement('p');
+    p.style.font = '16px Georgia';
+    p.textContent = 'Éditeur designMode : une fôte ici.';
+    doc.body.replaceChildren(p);
+    doc.designMode = 'on';
+  });
+  design.src = 'about:blank';
+
+  // 10. Application monopage : champ inséré après coup
+  document.getElementById('add').addEventListener('click', () => {
+    const t = document.createElement('textarea');
+    t.value = 'Champ ajouté après coup avec une fôte.';
+    document.getElementById('dynamic').replaceChildren(t);
+    t.focus();
+  });
+</script>
+</body>
+</html>

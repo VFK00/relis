@@ -1,0 +1,41 @@
+{
+  "name": "relis-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Relis — correcteur orthographique, grammatical, typographique et stylistique : API compatible /v2/check, éditeur web et extension Firefox.",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "services/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dicts": "node packages/engine/scripts/build-dictionaries.mjs",
+    "build": "npm run dicts && npm run build -w @relis/web",
+    "build:web": "npm run build",
+    "build:extension": "npm run dicts && npm run build -w @relis/firefox-extension",
+    "firefox": "npm run build:extension && node scripts/firefox.mjs",
+    "test:firefox": "npm run build:extension && node scripts/firefox-check.mjs",
+    "build:all": "npm run build && npm run build -w @relis/firefox-extension && npm run typecheck",
+    "typecheck": "tsc -p packages/engine --noEmit && tsc -p services/api --noEmit && tsc -p apps/web --noEmit && tsc -p apps/firefox-extension --noEmit",
+    "test": "npm run dicts && vitest run",
+    "api": "npm run dicts && npm run start -w @relis/api",
+    "dev:api": "npm run dicts && npm run dev -w @relis/api",
+    "dev:web": "npm run dicts && npm run dev -w @relis/web",
+    "dev": "npm run dicts && node scripts/dev.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "dictionary-de": "^3.0.0",
+    "dictionary-en": "^4.0.0",
+    "dictionary-en-gb": "^3.0.0",
+    "dictionary-es": "^4.0.0",
+    "dictionary-fr": "^3.0.0",
+    "nspell": "^2.1.5",
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

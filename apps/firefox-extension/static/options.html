@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Relis — Options</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="options">
+    <main>
+      <div class="row">
+        <div class="brand"><img src="icons/icon.svg" alt="" /><strong>Relis — options</strong></div>
+        <span class="saved" id="saved">Enregistré</span>
+      </div>
+
+      <form class="card" id="serverForm">
+        <h2>Serveur de correction</h2>
+        <p class="muted">Adresse d’un serveur compatible <code>/v2/check</code> : le serveur Relis local, ou toute API compatible LanguageTool.</p>
+        <label class="field">
+          <span>Adresse de l’API</span>
+          <input type="url" id="apiUrl" placeholder="http://localhost:8010" spellcheck="false" />
+        </label>
+        <div class="grid2">
+          <label class="field"><span>Identifiant (facultatif)</span><input type="text" id="username" autocomplete="off" spellcheck="false" /></label>
+          <label class="field"><span>Clé API (facultative)</span><input type="password" id="apiKey" autocomplete="off" /></label>
+        </div>
+        <div class="row">
+          <label class="row" style="justify-content: flex-start; gap: 10px">
+            <span class="switch"><input type="checkbox" id="localFallback" /><span></span></span>
+            <span>Utiliser le moteur intégré si le serveur ne répond pas</span>
+          </label>
+          <button type="button" class="btn secondary" id="test">Tester</button>
+        </div>
+        <p class="muted" id="testResult" role="status"></p>
+      </form>
+
+      <div class="card">
+        <h2>Analyse</h2>
+        <div class="grid2">
+          <label class="field"><span>Langue par défaut</span><select id="language"></select></label>
+          <label class="field">
+            <span>Niveau</span>
+            <select id="level">
+              <option value="default">Standard</option>
+              <option value="picky">Exigeant (typographie fine)</option>
+            </select>
+          </label>
+        </div>
+        <label class="row" style="justify-content: flex-start; gap: 10px">
+          <span class="switch"><input type="checkbox" id="checkContentEditable" /><span></span></span>
+          <span>Vérifier aussi les éditeurs riches (messageries, éditeurs en ligne)</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Sites désactivés</h2>
+        <p class="muted">Un domaine par ligne. <code>example.org</code> couvre aussi <code>mail.example.org</code>.</p>
+        <textarea id="disabledDomains" spellcheck="false"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Dictionnaire personnel</h2>
+        <p class="muted">Un mot par ligne. Stocké uniquement dans ce navigateur.</p>
+        <textarea id="personalDictionary" spellcheck="false"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Règles désactivées</h2>
+        <p class="muted">Identifiants de règles, un par ligne (supprimez une ligne pour réactiver la règle).</p>
+        <textarea id="disabledRules" spellcheck="false"></textarea>
+      </div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Relis</title>
+    <link rel="stylesheet" href="pages.css" />
+  </head>
+  <body class="popup">
+    <header class="row">
+      <div class="brand"><img src="icons/icon.svg" alt="" /><strong>Relis</strong></div>
+      <label class="switch" title="Activer ou désactiver Relis partout">
+        <input type="checkbox" id="enabled" aria-label="Activer Relis" />
+        <span></span>
+      </label>
+    </header>
+    <section>
+      <div id="permission" class="notice hidden">
+        Relis n’a pas encore accès aux pages web.
+        <button type="button" class="link" id="grant">Autoriser l’accès</button>
+      </div>
+      <div class="row">
+        <div>
+          <p style="font-weight: 600">Sur ce site</p>
+          <p class="muted" id="host">—</p>
+        </div>
+        <label class="switch" title="Désactiver sur ce site">
+          <input type="checkbox" id="siteEnabled" aria-label="Activer sur ce site" />
+          <span></span>
+        </label>
+      </div>
+      <label class="field">
+        <span>Langue des textes</span>
+        <select id="language"></select>
+      </label>
+    </section>
+    <section>
+      <button type="button" class="cta" id="openEditor">
+        <span class="cta-title">Ouvrir l’éditeur Relis</span>
+        <span class="cta-sub">Tableau de bord, note du texte, tout corriger</span>
+      </button>
+    </section>
+    <section>
+      <div class="row">
+        <span class="muted">Moteur</span>
+        <span id="status" class="pill">Vérification…</span>
+      </div>
+      <p class="muted" id="statusDetail"></p>
+    </section>
+    <footer>
+      <button type="button" class="link" id="options">Options</button>
+      <span class="muted">v1.0.0</span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

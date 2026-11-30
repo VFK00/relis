@@ -1,0 +1,32 @@
+[
+ {
+  "t": 1796061940307,
+  "level": "error",
+  "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+  "source": "2923dd14-2689-4815-8482-adaccae06d67"
+ },
+ {
+  "t": 1796061970727,
+  "level": "error",
+  "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+  "source": "2923dd14-2689-4815-8482-adaccae06d67"
+ },
+ {
+  "t": 1796062001583,
+  "level": "error",
+  "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+  "source": "2923dd14-2689-4815-8482-adaccae06d67"
+ },
+ {
+  "t": 1796062033375,
+  "level": "error",
+  "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+  "source": "2923dd14-2689-4815-8482-adaccae06d67"
+ },
+ {
+  "t": 1796062035232,
+  "level": "error",
+  "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+  "source": "a95f302e-be87-4c75-b214-349a4ce8b36f"
+ }
+]

@@ -1,0 +1,770 @@
+[
+ {
+  "name": "form ok",
+  "status": 200,
+  "ms": 154,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "json ok",
+  "status": 200,
+  "ms": 7,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "GET ok",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'language' parameter (e.g. 'fr-FR' or 'auto')"
+ },
+ {
+  "name": "GET sans language",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'language' parameter (e.g. 'fr-FR' or 'auto')"
+ },
+ {
+  "name": "json cassé",
+  "status": 400,
+  "ms": 11,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Body is not valid JSON but content-type is set to 'application/json'"
+ },
+ {
+  "name": "json tableau",
+  "status": 400,
+  "ms": 4,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "json null",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "json chaîne",
+  "status": 400,
+  "ms": 4,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "json text=nombre",
+  "status": 200,
+  "ms": 47,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "json text=objet",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'text' must be a string"
+ },
+ {
+  "name": "json text=tableau",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "json text=tableau vide",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'text' must be a string"
+ },
+ {
+  "name": "json text=tableau de nombres",
+  "status": 400,
+  "ms": 1,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'text' must be a string"
+ },
+ {
+  "name": "json language=tableau",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "json language=objet",
+  "status": 400,
+  "ms": 1,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'language' must be a string"
+ },
+ {
+  "name": "json language=nombre",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: '42' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-AT,"
+ },
+ {
+  "name": "json __proto__",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Body is not valid JSON but content-type is set to 'application/json'"
+ },
+ {
+  "name": "json constructor.prototype",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Body is not valid JSON but content-type is set to 'application/json'"
+ },
+ {
+  "name": "texte vide",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "texte espaces",
+  "status": 200,
+  "ms": 5,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "sans text",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "sans rien",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "sans content-type",
+  "status": 400,
+  "ms": 4,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "content-type text/plain",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'text' or 'data' parameter"
+ },
+ {
+  "name": "content-type multipart",
+  "status": 415,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Unsupported Media Type"
+ },
+ {
+  "name": "language inconnue xx",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: 'xx-YY' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-"
+ },
+ {
+  "name": "language klingon",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: 'tlh' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-AT"
+ },
+ {
+  "name": "language vide",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'language' parameter (e.g. 'fr-FR' or 'auto')"
+ },
+ {
+  "name": "language \"-\"",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: '-' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-AT, "
+ },
+ {
+  "name": "language \"_\"",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: '___' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-AT"
+ },
+ {
+  "name": "language fr-LU",
+  "status": 200,
+  "ms": 4,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "language FR_fr",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "language auto texte vide",
+  "status": 200,
+  "ms": 5,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "language auto chiffres",
+  "status": 200,
+  "ms": 20,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "language auto preferredVariants=xx",
+  "status": 200,
+  "ms": 19,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "preferredVariants invalide",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "level invalide",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'level' must be 'default' or 'picky'"
+ },
+ {
+  "name": "level picky",
+  "status": 200,
+  "ms": 8,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "enabledOnly sans règles",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: 'enabledOnly' requires 'enabledRules' or 'enabledCategories'"
+ },
+ {
+  "name": "enabledOnly règle inexistante",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "disabledRules 10k",
+  "status": 200,
+  "ms": 13,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data annotation ok",
+  "status": 200,
+  "ms": 5,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data JSON cassé",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'data' must be valid JSON"
+ },
+ {
+  "name": "data annotation vide",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data annotation objet",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Parameter 'data' must be an object with an 'annotation' array"
+ },
+ {
+  "name": "data entrée nulle",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Each annotation entry needs a 'text' or 'markup' string"
+ },
+ {
+  "name": "data markup interpretAs nombre",
+  "status": 200,
+  "ms": 35,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data markup interpretAs objet",
+  "status": 200,
+  "ms": 60,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data + text",
+  "status": 200,
+  "ms": 4,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data JSON objet direct (json body)",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "data interpretAs 200k (expansion)",
+  "status": 413,
+  "ms": 6,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Text exceeds the limit of 100000 characters (it has 120000)"
+ },
+ {
+  "name": "text duplicates form (text=a&text=b)",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "form encodage % cassé",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "form latin1 %E9",
+  "status": 200,
+  "ms": 4,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "form charset=iso-8859-1",
+  "status": 200,
+  "ms": 60,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "texte avec \\0",
+  "status": 200,
+  "ms": 4,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "surrogate isolé json",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "100000 car. exact",
+  "status": 500,
+  "ms": 3436,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: internal server error"
+ },
+ {
+  "name": "100001 car.",
+  "status": 413,
+  "ms": 4,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Text exceeds the limit of 100000 characters (it has 100001)"
+ },
+ {
+  "name": "GET texte 100k query",
+  "status": 431,
+  "ms": 4,
+  "ctype": "application/json",
+  "acao": null,
+  "body": "{\"error\":\"Request Header Fields Too Large\",\"message\":\"Exceeded maximum allowed HTTP header size\",\"statusCode\":431}"
+ },
+ {
+  "name": "5 Mo JSON",
+  "status": 413,
+  "ms": 14,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Request body is too large"
+ },
+ {
+  "name": "50 Mo form",
+  "status": 413,
+  "ms": 94,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Request body is too large"
+ },
+ {
+  "name": "50 Mo JSON",
+  "status": 413,
+  "ms": 91,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Request body is too large"
+ },
+ {
+  "name": "JSON profond 100k niveaux",
+  "status": 200,
+  "ms": 20,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "JSON 900k petites clés",
+  "status": 200,
+  "ms": 33,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "form 100k paramètres",
+  "status": 200,
+  "ms": 57,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "form même clé 100k fois",
+  "status": 200,
+  "ms": 19,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "languages",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "[{\"name\":\"French\",\"code\":\"fr\",\"longCode\":\"fr\"},{\"name\":\"French (France)\",\"code\":\"fr\",\"longCode\":\"fr-FR\"},{\"name\":\"French (Belgium)\",\"code\":\"fr\",\"longCode\":\"fr-B"
+ },
+ {
+  "name": "rules fr",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "[{\"id\":\"FR_SPELLING_RULE\",\"description\":\"Faute de frappe possible (orthographe)\",\"category\":{\"id\":\"TYPOS\",\"name\":\"Fautes de frappe\"},\"issueType\":\"misspelling\",\""
+ },
+ {
+  "name": "rules inconnue",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: 'xx' is not a language code known to this server. Supported: fr, fr-FR, fr-BE, fr-CH, fr-CA, en, en-US, en-GB, en-CA, en-AU, es, es-ES, de, de-DE, de-AT,"
+ },
+ {
+  "name": "rules sans",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'language' parameter"
+ },
+ {
+  "name": "words sans user",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Missing 'username' or 'apiKey'"
+ },
+ {
+  "name": "words add espace",
+  "status": 400,
+  "ms": 3,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Invalid word (no spaces, max 100 characters)"
+ },
+ {
+  "name": "words add 101",
+  "status": 400,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: Invalid word (no spaces, max 100 characters)"
+ },
+ {
+  "name": "words add ok",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"added\":true}"
+ },
+ {
+  "name": "check avec username (mot perso)",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "words add username 1Mo",
+  "status": 200,
+  "ms": 8,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"added\":true}"
+ },
+ {
+  "name": "words add __proto__",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"added\":true}"
+ },
+ {
+  "name": "words list __proto__",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"words\":[\"abc\"]}"
+ },
+ {
+  "name": "PUT /v2/check",
+  "status": 404,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: not found"
+ },
+ {
+  "name": "DELETE /v2/check",
+  "status": 404,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: not found"
+ },
+ {
+  "name": "route inconnue",
+  "status": 404,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: not found"
+ },
+ {
+  "name": "path traversal",
+  "status": 404,
+  "ms": 2,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: not found"
+ },
+ {
+  "name": "CORS POST Origin http://localhost:5173",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": "http://localhost:5173",
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin https://evil.example",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin moz-extension://abcd-1234",
+  "status": 200,
+  "ms": 10,
+  "ctype": "application/json; charset=utf-8",
+  "acao": "moz-extension://abcd-1234",
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin null",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin http://localhost.evil.com",
+  "status": 200,
+  "ms": 3,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin http://127.0.0.1:18010",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": "http://127.0.0.1:18010",
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin moz-extension://../x",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS POST Origin http://[::1]:80",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": "http://[::1]:80",
+  "body": "{\"software\":{\"name\":\"Relis\",\"version\":\"1.0.0\",\"buildDate\":\"2026-11-30 17:46\",\"apiVersion\":1,\"premium\":false,\"status\":\"\"},\"warnings\":{\"incompleteResults\":false},"
+ },
+ {
+  "name": "CORS preflight evil",
+  "status": 404,
+  "ms": 4,
+  "ctype": "text/plain; charset=utf-8",
+  "acao": null,
+  "body": "Error: not found"
+ },
+ {
+  "name": "CORS preflight localhost",
+  "status": 204,
+  "ms": 2,
+  "ctype": null,
+  "acao": "http://localhost:3000",
+  "body": ""
+ },
+ {
+  "name": "content-length mensonger (trop grand)",
+  "raw": "(rien)"
+ },
+ {
+  "name": "content-length mensonger (trop petit)",
+  "raw": "HTTP/1.1 400 Bad Request"
+ },
+ {
+  "name": "chunked invalide",
+  "raw": "HTTP/1.1 400 Bad Request"
+ },
+ {
+  "name": "requête HTTP poubelle",
+  "raw": "HTTP/1.1 400 Bad Request"
+ },
+ {
+  "name": "health après tout",
+  "status": 200,
+  "ms": 2,
+  "ctype": "application/json; charset=utf-8",
+  "acao": null,
+  "body": "{\"status\":\"ok\",\"cache\":\"memory\",\"styleAdapter\":false}"
+ }
+]

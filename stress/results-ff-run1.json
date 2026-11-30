@@ -1,0 +1,1273 @@
+{
+ "frappe-rapide-3000": {
+  "typed": 3000,
+  "typingMs": 3087,
+  "keysPerSec": 972,
+  "valueIdentique": true,
+  "valueLen": 3000,
+  "diffAt": null,
+  "lagPendantFrappe": {
+   "max": 21,
+   "samples": 293,
+   "over50": 0,
+   "over200": 0
+  },
+  "etatFinal": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "45"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 45 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 45
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 19
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 22
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 791
+    }
+   ]
+  ],
+  "attenduAPI": 45,
+  "console": [],
+  "wallMs": 5905,
+  "firefoxRssMB": 1329
+ },
+ "frappe-input-1ligne-2000": {
+  "typingMs": 2167,
+  "valueIdentique": true,
+  "lag": {
+   "max": 9,
+   "samples": 327,
+   "over50": 0,
+   "over200": 0
+  },
+  "etatFinal": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "28"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 28 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 28
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 2
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 5
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 424
+    }
+   ]
+  ],
+  "attenduAPI": 28,
+  "console": [],
+  "wallMs": 4337,
+  "firefoxRssMB": 1301
+ },
+ "frappe-dans-textarea-19k": {
+  "premierAffichage": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-punctuation"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 312 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 312
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 13
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 16
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 370
+    }
+   ]
+  ],
+  "attenduAPI": 314,
+  "typingMs": 2673,
+  "lagFrappe": {
+   "max": 80,
+   "samples": 39,
+   "over50": 30,
+   "over200": 0
+  },
+  "apresFrappe": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-punctuation"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 314 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 314
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 18
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 21
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 457
+    }
+   ]
+  ],
+  "lagDefilement": {
+   "max": 71,
+   "samples": 94,
+   "over50": 1,
+   "over200": 0
+  },
+  "console": [],
+  "wallMs": 7127,
+  "firefoxRssMB": 1323
+ },
+ "textarea-100k": {
+  "etat100k": {
+   "badge": "✓",
+   "cls": "relis-badge relis-badge-ok",
+   "title": "Relis : aucune erreur",
+   "count": 0,
+   "lines": 0,
+   "overlayNodes": 3
+  },
+  "etat20001": {
+   "badge": "✓",
+   "cls": "relis-badge relis-badge-ok",
+   "title": "Relis : aucune erreur",
+   "count": 0,
+   "lines": 0,
+   "overlayNodes": 6
+  },
+  "typingMs100k": 35,
+  "lag": {
+   "max": 6,
+   "samples": 5,
+   "over50": 0,
+   "over200": 0
+  },
+  "console": [],
+  "wallMs": 6952,
+  "firefoxRssMB": 1315
+ },
+ "500-champs": {
+  "withBadge": 0,
+  "sumCount": 0,
+  "busy": 0,
+  "overlayNodes": 0,
+  "mirrors": 0,
+  "focusMs": 15687,
+  "lagFocus": {
+   "max": 21,
+   "samples": 1547,
+   "over50": 0,
+   "over200": 0
+  },
+  "scroll200FramesMs": 3311,
+  "lagScroll": {
+   "max": 2,
+   "samples": 327,
+   "over50": 0,
+   "over200": 0
+  },
+  "rssAvantMB": 1314,
+  "rssApresMB": 1307,
+  "console": [],
+  "wallMs": 19960,
+  "firefoxRssMB": 1307
+ },
+ "creation-suppression-champs": {
+  "evolution": [
+   {
+    "iter": 0,
+    "overlayNodes": 0,
+    "roots": 0,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 9,
+    "rss": 1202
+   },
+   {
+    "iter": 100,
+    "kind": "textarea",
+    "wait": 450,
+    "ms": 46709,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1204
+   },
+   {
+    "iter": 200,
+    "kind": "textarea",
+    "wait": 450,
+    "ms": 46695,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1204
+   },
+   {
+    "iter": 300,
+    "kind": "ce",
+    "wait": 450,
+    "ms": 46653,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1205
+   },
+   {
+    "iter": 400,
+    "kind": "input",
+    "wait": 450,
+    "ms": 46653,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1206
+   },
+   {
+    "iter": 1400,
+    "kind": "textarea",
+    "wait": 0,
+    "ms": 6973,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1323
+   },
+   {
+    "iter": 2400,
+    "kind": "textarea",
+    "wait": 5,
+    "ms": 7761,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1363
+   },
+   {
+    "iter": 3400,
+    "kind": "ce",
+    "wait": 0,
+    "ms": 6456,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1425
+   },
+   {
+    "final": true,
+    "overlayNodes": 0,
+    "roots": 2,
+    "mirrors": 0,
+    "badges": 0,
+    "layers": 0,
+    "allNodes": 11,
+    "rss": 1421
+   }
+  ],
+  "console": [],
+  "wallMs": 212102,
+  "firefoxRssMB": 1421
+ },
+ "contenteditable-geant": {
+  "textLen": 12037,
+  "premierAffichage": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 155 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 155
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 227
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 229
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 88
+    }
+   ]
+  ],
+  "lagPremiereVerif": {
+   "max": 22,
+   "samples": 92,
+   "over50": 0,
+   "over200": 0
+  },
+  "typingMs29car": 638,
+  "lagFrappe": {
+   "max": 24,
+   "samples": 28,
+   "over50": 0,
+   "over200": 0
+  },
+  "apresFrappe": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 156 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 156
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 228
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 230
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 452
+    }
+   ]
+  ],
+  "ce100": {
+   "len": 81600,
+   "badge": "✓",
+   "cls": "relis-badge relis-badge-ok",
+   "title": "Relis : aucune erreur",
+   "count": 0,
+   "lines": 0,
+   "overlayNodes": 232
+  },
+  "console": [],
+  "wallMs": 7913,
+  "firefoxRssMB": 1402
+ },
+ "collage-massif": {
+  "execCommandOk": true,
+  "len": 19500,
+  "tempsJusquaPastilleStableMs": 1369,
+  "etat": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 242 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 242
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 16
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 19
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 543
+    }
+   ]
+  ],
+  "attenduAPI": 242,
+  "lag": {
+   "max": 45,
+   "samples": 129,
+   "over50": 0,
+   "over200": 0
+  },
+  "apres10Collages": [
+   [
+    "badge",
+    {
+     "type": "string",
+     "value": "99"
+    }
+   ],
+   [
+    "cls",
+    {
+     "type": "string",
+     "value": "relis-badge relis-badge-alert relis-g-grammar"
+    }
+   ],
+   [
+    "title",
+    {
+     "type": "string",
+     "value": "Relis : 242 suggestions"
+    }
+   ],
+   [
+    "count",
+    {
+     "type": "number",
+     "value": 242
+    }
+   ],
+   [
+    "lines",
+    {
+     "type": "number",
+     "value": 16
+    }
+   ],
+   [
+    "overlayNodes",
+    {
+     "type": "number",
+     "value": 19
+    }
+   ],
+   [
+    "ms",
+    {
+     "type": "number",
+     "value": 420
+    }
+   ]
+  ],
+  "lag10": {
+   "max": 49,
+   "samples": 124,
+   "over50": 0,
+   "over200": 0
+  },
+  "console": [],
+  "wallMs": 3962,
+  "firefoxRssMB": 1441
+ },
+ "valeur-programmatique-pendant-verif": {
+  "apresChangementProgrammatique": {
+   "badge": "3",
+   "cls": "relis-badge relis-badge-alert relis-g-grammar",
+   "title": "Relis : 3 suggestions",
+   "count": 3,
+   "lines": 3,
+   "overlayNodes": 6
+  },
+  "popover": "3 SUGGESTIONS\nTout corriger (3)\nOuvrir dans l’éditeur Relis ↗\nParticipe passé\nGRAMMAIRE\n\naller\n\nallé\nallée\nallés\nallées\nFaute de frappe\nORTHOGRAPHE\n\necole\n\nécole\nécope\nécale\nécolo\nécule\nFaute de frappe\nORTHOGRAPHE\n\nerreure\n\nerreurs\nerre ure\nerreur\nprieure",
+  "valeurApresClicCorrection": "Bonjour à tous, ceci est un texte correct.",
+  "ensuite": {
+   "badge": "3",
+   "cls": "relis-badge relis-badge-alert relis-g-grammar",
+   "title": "Relis : 3 suggestions",
+   "count": 3,
+   "lines": 3,
+   "overlayNodes": 6
+  },
+  "autreTexte": {
+   "badge": "3",
+   "cls": "relis-badge relis-badge-alert relis-g-grammar",
+   "title": "Relis : 3 suggestions",
+   "count": 3,
+   "lines": 3,
+   "overlayNodes": 6
+  },
+  "attenduAutreTexte": 1,
+  "ceRemplace": {
+   "badge": "✓",
+   "cls": "relis-badge relis-badge-ok",
+   "title": "Relis : aucune erreur",
+   "count": 0,
+   "lines": 0,
+   "overlayNodes": 5
+  },
+  "console": [],
+  "wallMs": 11174,
+  "firefoxRssMB": 1341
+ },
+ "tout-corriger-pieges": {
+  "emoji": {
+   "original": "😀 Je suis aller a l'ecole 👨‍👩‍👧‍👦 , c'est une erreure 🇫🇷 !",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "3"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-grammar"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 3 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 6
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 78
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (3)",
+   "corrige": "😀 Je suis allé a l'école 👨‍👩‍👧‍👦 , c'est une erreurs 🇫🇷 !",
+   "toast": "✓3 corrections appliquéesAnnuler",
+   "apresAnnuler": "😀 Je suis aller a l'ecole 👨‍👩‍👧‍👦 , c'est une erreure 🇫🇷 !",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"3\",\"cls\":\"relis-badge relis-badge-alert relis-g-grammar\",\"title\":\"Relis : 3 suggestions\",\"count\":3,\"lines\":3,\"overlayNodes\":6}"
+  },
+  "malgre": {
+   "original": "Malgré qu'il soit tard, on continue de de travailler.",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "2"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-style"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 2 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 2
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 2
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 11
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 26
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (2)",
+   "corrige": "Bien queil soit tard, on continue de travailler.",
+   "toast": "✓2 corrections appliquéesAnnuler",
+   "apresAnnuler": "Malgré qu'il soit tard, on continue de de travailler.",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"2\",\"cls\":\"relis-badge relis-badge-alert relis-g-style\",\"title\":\"Relis : 2 suggestions\",\"count\":2,\"lines\":2,\"overlayNodes\":11}"
+  },
+  "overlap": {
+   "original": "Il y a beaucoups de problèmes dans ce texte texte . Au jour d'aujourd'hui , on a monté en haut de la tour.",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "6"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-spelling"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 6 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 6
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 6
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 20
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 104
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (6)",
+   "corrige": "Il y a beau coups de problèmes dans ce texte. Aujourd'hui, on a monté de la tour.",
+   "toast": "✓6 corrections appliquéesAnnuler",
+   "apresAnnuler": "Il y a beaucoups de problèmes dans ce texte texte . Au jour d'aujourd'hui , on a monté en haut de la tour.",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"6\",\"cls\":\"relis-badge relis-badge-alert relis-g-spelling\",\"title\":\"Relis : 6 suggestions\",\"count\":6,\"lines\":6,\"overlayNodes\":20}"
+  },
+  "chevals": {
+   "original": "Les chevals sont dans le prés , ils mange.",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "2"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-spelling"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 2 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 2
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 2
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 25
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 77
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (2)",
+   "corrige": "Les chevala sont dans le prés, ils mange.",
+   "toast": "✓2 corrections appliquéesAnnuler",
+   "apresAnnuler": "Les chevals sont dans le prés , ils mange.",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"2\",\"cls\":\"relis-badge relis-badge-alert relis-g-spelling\",\"title\":\"Relis : 2 suggestions\",\"count\":2,\"lines\":2,\"overlayNodes\":25}"
+  },
+  "nfd": {
+   "original": "Je suis allé à l'école , c'est une erreure évidente .",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "3"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-punctuation"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 3 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 31
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 25
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (3)",
+   "corrige": "Je suis allé à l'école, c'est une erreurs évidente.",
+   "toast": "✓3 corrections appliquéesAnnuler",
+   "apresAnnuler": "Je suis allé à l'école , c'est une erreure évidente .",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"3\",\"cls\":\"relis-badge relis-badge-alert relis-g-punctuation\",\"title\":\"Relis : 3 suggestions\",\"count\":3,\"lines\":3,\"overlayNodes\":31}"
+  },
+  "crlf": {
+   "original": "Je suis aller a l'ecole.\nUne erreure ici .\n\nMalgré qu'il pleuve.",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "5"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-grammar"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 5 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 5
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 5
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 39
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 26
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (5)",
+   "corrige": "Je suis allé a l'école.\nUne erreurs ici.\n\nBien queil pleuve.",
+   "toast": "✓5 corrections appliquéesAnnuler",
+   "apresAnnuler": "Je suis aller a l'ecole.\nUne erreure ici .\n\nMalgré qu'il pleuve.",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"5\",\"cls\":\"relis-badge relis-badge-alert relis-g-grammar\",\"title\":\"Relis : 5 suggestions\",\"count\":5,\"lines\":5,\"overlayNodes\":39}"
+  },
+  "combining": {
+   "original": "́erreure et Zalgo e̶r̶r̶e̶u̶r̶e ici .",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "5"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-spelling"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 5 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 5
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 5
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 47
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 307
+     }
+    ]
+   ],
+   "bouton": "Tout corriger (4)",
+   "corrige": "berreare et Salgo e̶r̶r̶e̶u̶r̶e ice.",
+   "toast": "✓4 corrections appliquéesAnnuler",
+   "apresAnnuler": "́erreure et Zalgo e̶r̶r̶e̶u̶r̶e ici .",
+   "annulerRestaure": true,
+   "recheck": "{\"badge\":\"5\",\"cls\":\"relis-badge relis-badge-alert relis-g-spelling\",\"title\":\"Relis : 5 suggestions\",\"count\":5,\"lines\":5,\"overlayNodes\":47}"
+  },
+  "ce-fmt": {
+   "html0": "<p>Je suis <b>aller</b> a l'<i>ecole</i> 😀 . C'est une <a href=\"#x\">erreure</a> !</p><p><b>Au jour</b> d'aujourd'hui , il faut que tu <u>fais</u> attention.</p><p>Malgré <span style=\"color:red\">qu'il</span> soit tard , texte <b>texte</b>.</p><ul><li>une erreure</li><li>deux  erreure</li></ul>",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "12"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-grammar"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 12 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 12
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 15
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 64
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 129
+     }
+    ]
+   ],
+   "liste": [],
+   "bouton": "Tout corriger (12)",
+   "htmlCorrige": "<p>Je suis <b>allé</b>a l'<i>école</i> 😀 . C'est une <a href=\"#x\">erreurs</a>!</p><p><b>Aujourd'hui</b>, il faut que tu <u>fais</u> attention.</p><p>Bien que<span style=\"color:red\">il</span> soit tard, texte.</p><ul><li>Une erreurs</li><li>Deux erreurs</li></ul>",
+   "texteCorrige": "Je suis alléa l'école 😀 . C'est une erreurs!\n\nAujourd'hui, il faut que tu fais attention.\n\nBien queil soit tard, texte.\n\nUne erreurs\nDeux erreurs",
+   "toast": "✓12 corrections appliquéesAnnuler",
+   "htmlApresAnnuler": "<p>Je suis <b>aller</b>a l'<i>éecole</i>😀 . C'est une <a href=\"#x\">e</a>erreure</p><p><b>AuAu jour d'aujourd'hui</b>&nbsp;,l faut que tu <u>fais</u> attention.</p><p>BiMalgré qu'&nbsp;soit tard,&nbsp; ,etexte texteUnunererreureedeuxrreurs</p>",
+   "texteApresAnnuler": "Je suis allera l'éecole😀 . C'est une eerreure\n\nAuAu jour d'aujourd'hui ,l faut que tu fais attention.\n\nBiMalgré qu' soit tard,  ,etexte texteUnunererreureedeuxrreurs",
+   "annulerRestaureTexte": false,
+   "annulerRestaureHTML": false
+  },
+  "ce-plain": {
+   "html0": "Je suis aller a l'ecole 😀 , c'est une erreure !",
+   "etat": [
+    [
+     "badge",
+     {
+      "type": "string",
+      "value": "3"
+     }
+    ],
+    [
+     "cls",
+     {
+      "type": "string",
+      "value": "relis-badge relis-badge-alert relis-g-grammar"
+     }
+    ],
+    [
+     "title",
+     {
+      "type": "string",
+      "value": "Relis : 3 suggestions"
+     }
+    ],
+    [
+     "count",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "lines",
+     {
+      "type": "number",
+      "value": 3
+     }
+    ],
+    [
+     "overlayNodes",
+     {
+      "type": "number",
+      "value": 62
+     }
+    ],
+    [
+     "ms",
+     {
+      "type": "number",
+      "value": 27
+     }
+    ]
+   ],
+   "liste": [],
+   "bouton": "Tout corriger (3)",
+   "htmlCorrige": "Je suis allé a l'école 😀 , c'est une erreurs !",
+   "texteCorrige": "Je suis allé a l'école 😀 , c'est une erreurs !",
+   "toast": "✓3 corrections appliquéesAnnuler",
+   "htmlApresAnnuler": "Je suis aller a l'ecole 😀 , c'est une erreure !",
+   "texteApresAnnuler": "Je suis aller a l'ecole 😀 , c'est une erreure !",
+   "annulerRestaureTexte": true,
+   "annulerRestaureHTML": true
+  },
+  "console": [],
+  "wallMs": 34127,
+  "firefoxRssMB": 1315
+ }
+}

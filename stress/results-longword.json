@@ -1,0 +1,1786 @@
+[
+ {
+  "id": "a×20",
+  "ok": true,
+  "ms": 46.6,
+  "n": 2,
+  "len": 33,
+  "heapDeltaMB": 2,
+  "rssMB": 183.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×20"
+ },
+ {
+  "id": "aléatoire×20",
+  "ok": true,
+  "ms": 14.4,
+  "n": 1,
+  "len": 33,
+  "heapDeltaMB": 5.6,
+  "rssMB": 183.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×20"
+ },
+ {
+  "id": "aléatoire×20 sans TYPOS",
+  "ok": true,
+  "ms": 0.6,
+  "n": 0,
+  "len": 33,
+  "heapDeltaMB": -0.2,
+  "rssMB": 183.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×20 sans TYPOS"
+ },
+ {
+  "id": "CJK×20",
+  "ok": true,
+  "ms": 60.5,
+  "n": 1,
+  "len": 20,
+  "heapDeltaMB": 3.6,
+  "rssMB": 185.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×20"
+ },
+ {
+  "id": "e+U+0301×20",
+  "ok": true,
+  "ms": 117.8,
+  "n": 1,
+  "len": 20,
+  "heapDeltaMB": 37.2,
+  "rssMB": 186.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×20"
+ },
+ {
+  "id": "l'×10",
+  "ok": true,
+  "ms": 9.4,
+  "n": 2,
+  "len": 25,
+  "heapDeltaMB": 2.4,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×10"
+ },
+ {
+  "id": "a.×20 (tokenizer)",
+  "ok": true,
+  "ms": 5.1,
+  "n": 2,
+  "len": 400,
+  "heapDeltaMB": 1.5,
+  "rssMB": 186.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×20 (tokenizer)"
+ },
+ {
+  "id": "motcollé 20",
+  "ok": true,
+  "ms": 75.2,
+  "n": 1,
+  "len": 24,
+  "heapDeltaMB": 18.3,
+  "rssMB": 185.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 20"
+ },
+ {
+  "id": "a×40",
+  "ok": true,
+  "ms": 8.8,
+  "n": 2,
+  "len": 53,
+  "heapDeltaMB": 4.3,
+  "rssMB": 185.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×40"
+ },
+ {
+  "id": "aléatoire×40",
+  "ok": true,
+  "ms": 106.4,
+  "n": 1,
+  "len": 53,
+  "heapDeltaMB": 39.1,
+  "rssMB": 192.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×40"
+ },
+ {
+  "id": "aléatoire×40 sans TYPOS",
+  "ok": true,
+  "ms": 1.2,
+  "n": 0,
+  "len": 53,
+  "heapDeltaMB": 0.1,
+  "rssMB": 191.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×40 sans TYPOS"
+ },
+ {
+  "id": "CJK×40",
+  "ok": true,
+  "ms": 11.9,
+  "n": 1,
+  "len": 40,
+  "heapDeltaMB": 4.7,
+  "rssMB": 191.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×40"
+ },
+ {
+  "id": "e+U+0301×40",
+  "ok": true,
+  "ms": 12.4,
+  "n": 1,
+  "len": 40,
+  "heapDeltaMB": 7.1,
+  "rssMB": 191.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×40"
+ },
+ {
+  "id": "l'×20",
+  "ok": true,
+  "ms": 13.5,
+  "n": 2,
+  "len": 45,
+  "heapDeltaMB": 4.8,
+  "rssMB": 191.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×20"
+ },
+ {
+  "id": "a.×40 (tokenizer)",
+  "ok": true,
+  "ms": 6,
+  "n": 2,
+  "len": 800,
+  "heapDeltaMB": 3.2,
+  "rssMB": 192,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×40 (tokenizer)"
+ },
+ {
+  "id": "motcollé 40",
+  "ok": true,
+  "ms": 11.9,
+  "n": 1,
+  "len": 44,
+  "heapDeltaMB": 5.1,
+  "rssMB": 192.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 40"
+ },
+ {
+  "id": "a×60",
+  "ok": true,
+  "ms": 12.5,
+  "n": 2,
+  "len": 73,
+  "heapDeltaMB": 7.5,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×60"
+ },
+ {
+  "id": "aléatoire×60",
+  "ok": true,
+  "ms": 18.1,
+  "n": 1,
+  "len": 73,
+  "heapDeltaMB": 9.5,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×60"
+ },
+ {
+  "id": "aléatoire×60 sans TYPOS",
+  "ok": true,
+  "ms": 0.7,
+  "n": 0,
+  "len": 73,
+  "heapDeltaMB": 0.1,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×60 sans TYPOS"
+ },
+ {
+  "id": "CJK×60",
+  "ok": true,
+  "ms": 20.1,
+  "n": 1,
+  "len": 60,
+  "heapDeltaMB": 8.5,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×60"
+ },
+ {
+  "id": "e+U+0301×60",
+  "ok": true,
+  "ms": 28.1,
+  "n": 1,
+  "len": 60,
+  "heapDeltaMB": 9.8,
+  "rssMB": 192.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×60"
+ },
+ {
+  "id": "l'×30",
+  "ok": true,
+  "ms": 15.5,
+  "n": 2,
+  "len": 65,
+  "heapDeltaMB": 8,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×30"
+ },
+ {
+  "id": "a.×60 (tokenizer)",
+  "ok": true,
+  "ms": 5.5,
+  "n": 2,
+  "len": 1200,
+  "heapDeltaMB": 4.3,
+  "rssMB": 192.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×60 (tokenizer)"
+ },
+ {
+  "id": "motcollé 60",
+  "ok": true,
+  "ms": 28.1,
+  "n": 1,
+  "len": 64,
+  "heapDeltaMB": 9.7,
+  "rssMB": 192.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 60"
+ },
+ {
+  "id": "a×100",
+  "ok": true,
+  "ms": 24.3,
+  "n": 2,
+  "len": 113,
+  "heapDeltaMB": 16.6,
+  "rssMB": 193.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×100"
+ },
+ {
+  "id": "aléatoire×100",
+  "ok": true,
+  "ms": 42.9,
+  "n": 1,
+  "len": 113,
+  "heapDeltaMB": 21.7,
+  "rssMB": 193.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×100"
+ },
+ {
+  "id": "aléatoire×100 sans TYPOS",
+  "ok": true,
+  "ms": 0.6,
+  "n": 0,
+  "len": 113,
+  "heapDeltaMB": 0.1,
+  "rssMB": 192.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×100 sans TYPOS"
+ },
+ {
+  "id": "CJK×100",
+  "ok": true,
+  "ms": 41.1,
+  "n": 1,
+  "len": 100,
+  "heapDeltaMB": 19.4,
+  "rssMB": 193,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×100"
+ },
+ {
+  "id": "e+U+0301×100",
+  "ok": true,
+  "ms": 62.8,
+  "n": 1,
+  "len": 100,
+  "heapDeltaMB": 26.4,
+  "rssMB": 192.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×100"
+ },
+ {
+  "id": "l'×50",
+  "ok": true,
+  "ms": 33.6,
+  "n": 2,
+  "len": 105,
+  "heapDeltaMB": 17.5,
+  "rssMB": 192.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×50"
+ },
+ {
+  "id": "a.×100 (tokenizer)",
+  "ok": true,
+  "ms": 10.4,
+  "n": 2,
+  "len": 2000,
+  "heapDeltaMB": 4.4,
+  "rssMB": 192.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×100 (tokenizer)"
+ },
+ {
+  "id": "motcollé 100",
+  "ok": true,
+  "ms": 45.8,
+  "n": 1,
+  "len": 104,
+  "heapDeltaMB": 22.4,
+  "rssMB": 192.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 100"
+ },
+ {
+  "id": "a×200",
+  "ok": true,
+  "ms": 67.3,
+  "n": 2,
+  "len": 213,
+  "heapDeltaMB": 52.8,
+  "rssMB": 197.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×200"
+ },
+ {
+  "id": "aléatoire×200",
+  "ok": true,
+  "ms": 163.4,
+  "n": 1,
+  "len": 213,
+  "heapDeltaMB": 12.8,
+  "rssMB": 224.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×200"
+ },
+ {
+  "id": "aléatoire×200 sans TYPOS",
+  "ok": true,
+  "ms": 0.4,
+  "n": 0,
+  "len": 213,
+  "heapDeltaMB": 0.1,
+  "rssMB": 223.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×200 sans TYPOS"
+ },
+ {
+  "id": "CJK×200",
+  "ok": true,
+  "ms": 85.2,
+  "n": 1,
+  "len": 200,
+  "heapDeltaMB": 63.9,
+  "rssMB": 235.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×200"
+ },
+ {
+  "id": "e+U+0301×200",
+  "ok": true,
+  "ms": 44.9,
+  "n": 1,
+  "len": 200,
+  "heapDeltaMB": 21.2,
+  "rssMB": 234.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×200"
+ },
+ {
+  "id": "l'×100",
+  "ok": true,
+  "ms": 83.7,
+  "n": 2,
+  "len": 205,
+  "heapDeltaMB": 54.9,
+  "rssMB": 238.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×100"
+ },
+ {
+  "id": "a.×200 (tokenizer)",
+  "ok": true,
+  "ms": 27.8,
+  "n": 2,
+  "len": 4000,
+  "heapDeltaMB": 8.8,
+  "rssMB": 240.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×200 (tokenizer)"
+ },
+ {
+  "id": "motcollé 200",
+  "ok": true,
+  "ms": 151.4,
+  "n": 1,
+  "len": 204,
+  "heapDeltaMB": 15,
+  "rssMB": 237.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 200"
+ },
+ {
+  "id": "a×400",
+  "ok": true,
+  "ms": 199.1,
+  "n": 2,
+  "len": 413,
+  "heapDeltaMB": 63.6,
+  "rssMB": 251.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×400"
+ },
+ {
+  "id": "aléatoire×400",
+  "ok": true,
+  "ms": 278.1,
+  "n": 1,
+  "len": 413,
+  "heapDeltaMB": 76.2,
+  "rssMB": 252.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×400"
+ },
+ {
+  "id": "aléatoire×400 sans TYPOS",
+  "ok": true,
+  "ms": 1.2,
+  "n": 0,
+  "len": 413,
+  "heapDeltaMB": 0.1,
+  "rssMB": 249.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×400 sans TYPOS"
+ },
+ {
+  "id": "CJK×400",
+  "ok": true,
+  "ms": 290.2,
+  "n": 1,
+  "len": 400,
+  "heapDeltaMB": 61.9,
+  "rssMB": 259.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×400"
+ },
+ {
+  "id": "e+U+0301×400",
+  "ok": true,
+  "ms": 147.4,
+  "n": 1,
+  "len": 400,
+  "heapDeltaMB": 7.4,
+  "rssMB": 257.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×400"
+ },
+ {
+  "id": "l'×200",
+  "ok": true,
+  "ms": 259.5,
+  "n": 2,
+  "len": 405,
+  "heapDeltaMB": 69.2,
+  "rssMB": 260.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×200"
+ },
+ {
+  "id": "a.×400 (tokenizer)",
+  "ok": true,
+  "ms": 90.6,
+  "n": 2,
+  "len": 8000,
+  "heapDeltaMB": 17,
+  "rssMB": 256.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×400 (tokenizer)"
+ },
+ {
+  "id": "motcollé 400",
+  "ok": true,
+  "ms": 307.6,
+  "n": 1,
+  "len": 404,
+  "heapDeltaMB": 76.9,
+  "rssMB": 259.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 400"
+ },
+ {
+  "id": "a×800",
+  "ok": true,
+  "ms": 657.6,
+  "n": 2,
+  "len": 813,
+  "heapDeltaMB": 108.3,
+  "rssMB": 313.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×800"
+ },
+ {
+  "id": "aléatoire×800",
+  "ok": true,
+  "ms": 1011.5,
+  "n": 1,
+  "len": 813,
+  "heapDeltaMB": 100.6,
+  "rssMB": 316.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×800"
+ },
+ {
+  "id": "aléatoire×800 sans TYPOS",
+  "ok": true,
+  "ms": 0.7,
+  "n": 0,
+  "len": 813,
+  "heapDeltaMB": 0.1,
+  "rssMB": 309.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×800 sans TYPOS"
+ },
+ {
+  "id": "CJK×800",
+  "ok": true,
+  "ms": 983.3,
+  "n": 1,
+  "len": 800,
+  "heapDeltaMB": 164.3,
+  "rssMB": 398.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×800"
+ },
+ {
+  "id": "e+U+0301×800",
+  "ok": true,
+  "ms": 538.1,
+  "n": 1,
+  "len": 800,
+  "heapDeltaMB": 72.7,
+  "rssMB": 397.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×800"
+ },
+ {
+  "id": "l'×400",
+  "ok": true,
+  "ms": 886.9,
+  "n": 2,
+  "len": 805,
+  "heapDeltaMB": 121.6,
+  "rssMB": 401.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×400"
+ },
+ {
+  "id": "a.×800 (tokenizer)",
+  "ok": true,
+  "ms": 345.6,
+  "n": 2,
+  "len": 16000,
+  "heapDeltaMB": 27.7,
+  "rssMB": 394.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×800 (tokenizer)"
+ },
+ {
+  "id": "motcollé 800",
+  "ok": true,
+  "ms": 1046.5,
+  "n": 1,
+  "len": 804,
+  "heapDeltaMB": 105.4,
+  "rssMB": 401.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 800"
+ },
+ {
+  "id": "a×1600",
+  "ok": true,
+  "ms": 2449.7,
+  "n": 2,
+  "len": 1613,
+  "heapDeltaMB": 400.4,
+  "rssMB": 595.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "a×1600"
+ },
+ {
+  "id": "aléatoire×1600",
+  "ok": true,
+  "ms": 3689.5,
+  "n": 1,
+  "len": 1613,
+  "heapDeltaMB": 428.3,
+  "rssMB": 610.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "aléatoire×1600"
+ },
+ {
+  "id": "aléatoire×1600 sans TYPOS",
+  "ok": true,
+  "ms": 1.1,
+  "n": 0,
+  "len": 1613,
+  "heapDeltaMB": 0.1,
+  "rssMB": 603.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "aléatoire×1600 sans TYPOS"
+ },
+ {
+  "id": "CJK×1600",
+  "ok": true,
+  "ms": 3553.3,
+  "n": 1,
+  "len": 1600,
+  "heapDeltaMB": 794.3,
+  "rssMB": 1009.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "CJK×1600"
+ },
+ {
+  "id": "e+U+0301×1600",
+  "ok": true,
+  "ms": 2024.2,
+  "n": 1,
+  "len": 1600,
+  "heapDeltaMB": 125.1,
+  "rssMB": 1004.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "e+U+0301×1600"
+ },
+ {
+  "id": "l'×800",
+  "ok": true,
+  "ms": 3417.5,
+  "n": 2,
+  "len": 1605,
+  "heapDeltaMB": 428.2,
+  "rssMB": 1004.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "l'×800"
+ },
+ {
+  "id": "a.×1600 (tokenizer)",
+  "ok": true,
+  "ms": 1357.8,
+  "n": 2,
+  "len": 32000,
+  "heapDeltaMB": 53.4,
+  "rssMB": 998.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "TOO_LONG_SENTENCE",
+    1
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "name": "a.×1600 (tokenizer)"
+ },
+ {
+  "id": "motcollé 1600",
+  "ok": true,
+  "ms": 3949.6,
+  "n": 1,
+  "len": 1604,
+  "heapDeltaMB": 289.2,
+  "rssMB": 1004.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "motcollé 1600"
+ },
+ {
+  "id": "base64 réaliste 300 car.",
+  "ok": true,
+  "ms": 81.1,
+  "n": 20,
+  "len": 328,
+  "heapDeltaMB": 33.6,
+  "rssMB": 997.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.43,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    3
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    17
+   ]
+  ],
+  "name": "base64 réaliste 300 car."
+ },
+ {
+  "id": "hash sha256 64 car.",
+  "ok": true,
+  "ms": 27.5,
+  "n": 1,
+  "len": 87,
+  "heapDeltaMB": 13.3,
+  "rssMB": 1001.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.39,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "name": "hash sha256 64 car."
+ },
+ {
+  "id": "mot allemand composé de 63 lettres (de-DE)",
+  "ok": true,
+  "ms": 22.2,
+  "n": 0,
+  "len": 85,
+  "heapDeltaMB": 6.5,
+  "rssMB": 996.6,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "name": "mot allemand composé de 63 lettres (de-DE)"
+ },
+ {
+  "id": "japonais 200 caractères",
+  "ok": true,
+  "ms": 30.5,
+  "n": 15,
+  "len": 210,
+  "heapDeltaMB": 14.7,
+  "rssMB": 996.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    15
+   ]
+  ],
+  "name": "japonais 200 caractères"
+ },
+ {
+  "id": "chinois paragraphe 300 car. avec ponctuation",
+  "ok": true,
+  "ms": 29.2,
+  "n": 37,
+  "len": 304,
+  "heapDeltaMB": 10.4,
+  "rssMB": 996.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    36
+   ]
+  ],
+  "name": "chinois paragraphe 300 car. avec ponctuation"
+ }
+]

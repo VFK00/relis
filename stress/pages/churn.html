@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>churn</title><style>body{font:16px sans-serif;margin:20px} textarea{width:700px;height:200px;display:block;margin:8px 0} [contenteditable]{border:1px solid #888;padding:8px;width:700px;min-height:100px}</style></head><body><script>window.__lag={max:0,samples:0,over50:0,over200:0};(function(){let last=performance.now();setInterval(()=>{const now=performance.now();const d=now-last-10;last=now;window.__lag.samples++;if(d>window.__lag.max)window.__lag.max=d;if(d>50)window.__lag.over50++;if(d>200)window.__lag.over200++;},10);})();window.__resetLag=()=>{window.__lag={max:0,samples:0,over50:0,over200:0}};</script><div id="host"></div><script>
+window.__churn = async (n, wait, kind) => {
+  const host = document.getElementById('host'); const t0 = performance.now();
+  for (let i = 0; i < n; i++) {
+    const el = kind === 'ce' ? Object.assign(document.createElement('div'), { contentEditable: 'true', textContent: "Je suis aller a l'ecole " + i }) : Object.assign(document.createElement(kind === 'input' ? 'input' : 'textarea'), { value: "Je suis aller a l'ecole " + i });
+    host.appendChild(el); el.focus(); el.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    el.remove();
+  }
+  await new Promise(r => setTimeout(r, 1500));
+  return performance.now() - t0;
+};
+window.__count = () => JSON.stringify({ overlayNodes: document.querySelectorAll('[data-relis="root"] *').length, roots: document.querySelectorAll('[data-relis="root"]').length, mirrors: document.querySelectorAll('.relis-mirror').length, badges: document.querySelectorAll('.relis-badge').length, layers: document.querySelectorAll('[data-relis="root"] > *').length, allNodes: document.getElementsByTagName('*').length });
+</script></body></html>

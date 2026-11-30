@@ -1,0 +1,100 @@
+[
+ {
+  "name": "500 petites (même texte, cache)",
+  "n": 500,
+  "wallMs": 343,
+  "rps": 1457,
+  "p50": 225,
+  "p95": 294,
+  "p99": 297,
+  "max": 298,
+  "statuses": {
+   "200": 500
+  },
+  "rssBeforeMB": 192,
+  "rssAfterMB": 194
+ },
+ {
+  "name": "500 petites distinctes",
+  "n": 500,
+  "wallMs": 393,
+  "rps": 1271,
+  "p50": 228,
+  "p95": 344,
+  "p99": 360,
+  "max": 363,
+  "statuses": {
+   "200": 500
+  },
+  "rssBeforeMB": 194,
+  "rssAfterMB": 246
+ },
+ {
+  "name": "1000 petites distinctes",
+  "n": 1000,
+  "wallMs": 1201,
+  "rps": 832,
+  "p50": 321,
+  "p95": 1142,
+  "p99": 1168,
+  "max": 1173,
+  "statuses": {
+   "200": 1000
+  },
+  "rssBeforeMB": 246,
+  "rssAfterMB": 261
+ },
+ {
+  "name": "2000 petites distinctes",
+  "n": 2000,
+  "wallMs": 1782,
+  "rps": 1122,
+  "p50": 1202,
+  "p95": 1669,
+  "p99": 1740,
+  "max": 1749,
+  "statuses": {
+   "200": 2000
+  },
+  "rssBeforeMB": 261,
+  "rssAfterMB": 264
+ },
+ {
+  "name": "500 × 10k car. distincts",
+  "n": 500,
+  "wallMs": 7998,
+  "rps": 63,
+  "p50": 4154,
+  "p95": 7560,
+  "p99": 7835,
+  "max": 7887,
+  "statuses": {
+   "200": 500
+  },
+  "rssBeforeMB": 264,
+  "rssAfterMB": 387
+ },
+ {
+  "name": "200 × 100k car. distincts",
+  "n": 200,
+  "wallMs": 894,
+  "rps": 224,
+  "p50": 433,
+  "p95": 444,
+  "p99": 474,
+  "max": 477,
+  "statuses": {
+   "413": 200
+  },
+  "rssBeforeMB": 387,
+  "rssAfterMB": 391
+ },
+ {
+  "name": "2000 JSON langue auto",
+  "p50": 1201,
+  "p99": 2213,
+  "statuses": {
+   "200": 2000
+  }
+ }
+]

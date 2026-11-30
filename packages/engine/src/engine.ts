@@ -1,0 +1,448 @@
+import type { StyleAdapter } from './adapters/style.ts';
+import { hashString, MemoryCache, type CacheStore } from './cache.ts';
+import { detectLanguage } from './detect.ts';
+import { categoryName, languageForBase, languageInfos, normalizeCode, resolveLanguage, type DictionaryId, type LanguageDef } from './languages.ts';
+import { ruleDescriptors, rulesFor, RULES_VERSION } from './rules/index.ts';
+import { describe, type Rule, type RuleContext } from './rules/types.ts';
+import { createSpeller, normalizeWord, type SpellChecker } from './spell/speller.ts';
+import { splitSegments, splitSentences, tokenize, sentenceAt } from './text/tokenize.ts';
+import { flattenAnnotation, mapRange, splitsSurrogatePair, type FlattenedAnnotation } from './text/utf16.ts';
+import { EngineError, type CategoryId, type CheckOptions, type CheckResponse, type DetectedLanguage, type IssueType, type LanguageInfo, type Match, type RuleDescriptor } from './types.ts';
+
+export const ENGINE_VERSION = '1.0.0';
+
+/** Fournit le contenu « front-codé » d'un dictionnaire (fichier, fetch, paquet d'extension…). */
+export interface DictionaryProvider {
+  load(id: DictionaryId): Promise<string>;
+}
+
+/** Résultat mis en cache pour un segment : positions relatives, jamais de texte de contexte. */
+export interface SlimHit {
+  rule: string;
+  subId?: string;
+  offset: number;
+  length: number;
+  message: string;
+  shortMessage: string;
+  replacements: string[];
+  safe?: boolean;
+  confident?: boolean;
+  /** Bornes de la phrase (relatives au segment). */
+  sentenceStart: number;
+  sentenceEnd: number;
+}
+
+export interface EngineLogEvent {
+  type: 'check' | 'rule_error' | 'dictionary_error' | 'style_adapter_error';
+  language?: string;
+  /** Longueur du texte (jamais le texte lui-même). */
+  characters?: number;
+  matches?: number;
+  durationMs?: number;
+  cacheHits?: number;
+  cacheMisses?: number;
+  rule?: string;
+  error?: string;
+}
+
+export interface EngineOptions {
+  dictionaries: DictionaryProvider;
+  cache?: CacheStore<SlimHit[]> | null;
+  styleAdapter?: StyleAdapter | null;
+  /** Taille maximale du texte (unités UTF-16). */
+  maxTextLength?: number;
+  softwareName?: string;
+  logger?: (event: EngineLogEvent) => void;
+  /** Spellers fournis directement (tests, implémentation alternative). */
+  spellers?: Partial<Record<DictionaryId, SpellChecker>>;
+}
+
+const STYLE_RULE_ID = 'AI_STYLE_SUGGESTION';
+const CONTEXT_WINDOW = 40;
+const HINT_CATEGORIES = new Set<CategoryId>(['STYLE', 'REDUNDANCY', 'REPETITIONS_STYLE']);
+
+interface RuleMeta {
+  description: string;
+  category: CategoryId;
+  issueType: IssueType;
+  picky: boolean;
+}
+
+export class Engine {
+  private readonly spellers = new Map<string, Promise<SpellChecker>>();
+  private readonly cache: CacheStore<SlimHit[]> | null;
+  private readonly maxTextLength: number;
+  private readonly buildDate = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
+  constructor(private readonly options: EngineOptions) {
+    this.cache = options.cache === undefined ? new MemoryCache<SlimHit[]>() : options.cache;
+    this.maxTextLength = options.maxTextLength ?? 100_000;
+  }
+
+  languages(): LanguageInfo[] {
+    return languageInfos();
+  }
+
+  rules(language: string): RuleDescriptor[] {
+    return ruleDescriptors(resolveLanguage(language));
+  }
+
+  get hasStyleAdapter(): boolean {
+    return Boolean(this.options.styleAdapter);
+  }
+
+  /** Charge (une seule fois) le correcteur orthographique d'une langue. */
+  speller(language: LanguageDef): Promise<SpellChecker> {
+    const key = `${language.dictionary}${language.swissGerman ? ':ch' : ''}`;
+    const provided = this.options.spellers?.[language.dictionary];
+    if (provided) return Promise.resolve(provided);
+    let pending = this.spellers.get(key);
+    if (!pending) {
+      pending = this.options.dictionaries
+        .load(language.dictionary)
+        .then((source) => createSpeller(source, { base: language.base, swissGerman: language.swissGerman }) as SpellChecker);
+      pending.catch(() => this.spellers.delete(key));
+      this.spellers.set(key, pending);
+    }
+    return pending;
+  }
+
+  /** Précharge un dictionnaire (au démarrage du serveur ou du worker). */
+  async warmUp(language: string): Promise<void> {
+    await this.speller(resolveLanguage(language));
+  }
+
+  async check(options: CheckOptions): Promise<CheckResponse> {
+    const started = Date.now();
+    let flat: FlattenedAnnotation | null = null;
+    let text: string;
+    if (options.data) {
+      if (!Array.isArray(options.data.annotation)) throw new EngineError("'data' must contain an 'annotation' array", 400, 'invalid_data');
+      // Chaque élément : { text: chaîne } ou { markup: chaîne, interpretAs?: chaîne }. Un interpretAs
+      // non textuel faussait la table des positions (alertes décalées, longueur 0).
+      for (const part of options.data.annotation as unknown[]) {
+        const p = part as Record<string, unknown> | null;
+        const valid =
+          p !== null &&
+          typeof p === 'object' &&
+          ((typeof p.text === 'string' && p.markup === undefined) || (typeof p.markup === 'string' && (p.interpretAs === undefined || typeof p.interpretAs === 'string')));
+        if (!valid) throw new EngineError("Each 'annotation' item must be {text: string} or {markup: string, interpretAs?: string}", 400, 'invalid_data');
+      }
+      flat = flattenAnnotation(options.data);
+      text = flat.plain;
+    } else {
+      if (typeof options.text !== 'string') throw new EngineError("Missing 'text' or 'data' parameter", 400, 'missing_text');
+      text = options.text;
+    }
+    if (text.length > this.maxTextLength) {
+      throw new EngineError(`Text exceeds the limit of ${this.maxTextLength} characters (it has ${text.length})`, 413, 'text_too_long');
+    }
+
+    const preferred = (options.preferredVariants ?? []).map(normalizeCode);
+    const requested = (options.language ?? '').trim();
+    if (!requested) throw new EngineError("Missing 'language' parameter", 400, 'missing_language');
+    const detection = detectLanguage(text);
+    let language: LanguageDef;
+    let detected: DetectedLanguage;
+    if (requested.toLowerCase() === 'auto') {
+      const fallbackBase = (preferred[0]?.split('-')[0] as LanguageDef['base'] | undefined) ?? 'en';
+      language = languageForBase(detection?.base ?? (['fr', 'en', 'es', 'de'].includes(fallbackBase) ? fallbackBase : 'en'), preferred);
+      detected = {
+        name: language.name,
+        code: language.longCode,
+        confidence: detection?.confidence ?? 0,
+        source: detection ? 'detector' : 'fallback',
+      };
+    } else {
+      language = resolveLanguage(requested, preferred);
+      const guess = detection ? languageForBase(detection.base, preferred) : language;
+      detected = { name: guess.name, code: guess.longCode, confidence: detection?.confidence ?? 0, source: detection ? 'detector' : 'request' };
+    }
+
+    const level = options.level === 'picky' ? 'picky' : 'default';
+    // Langue reconnue mais non prise en charge (portugais, italien) : un correcteur orthographique
+    // étranger signalerait chaque mot. On ne garde que les règles générales et on le signale.
+    const unsupported = requested.toLowerCase() === 'auto' && Boolean(detection?.unsupported);
+    const rules = this.selectRules(language, options, level).filter((r) => !unsupported || r.category !== 'TYPOS');
+    const ruleMeta = new Map<string, RuleMeta>(
+      rules.map((r) => [r.id, { description: describe(r, language.base), category: r.category, issueType: r.issueType, picky: Boolean(r.picky) }]),
+    );
+    let incomplete = unsupported;
+    let speller: SpellChecker | null = null;
+    if (rules.some((r) => r.category === 'TYPOS')) {
+      try {
+        speller = await this.speller(language);
+      } catch (error) {
+        incomplete = true;
+        this.log({ type: 'dictionary_error', language: language.longCode, error: error instanceof Error ? error.message : String(error) });
+      }
+    }
+    options.signal?.throwIfAborted();
+
+    const apostrophe = (text.match(/’/g)?.length ?? 0) > (text.match(/'/g)?.length ?? 0) ? '’' : "'";
+    const fingerprint = hashString(rules.map((r) => r.id).sort().join(',') + `|${level}|${apostrophe}|${speller ? 1 : 0}`);
+    const segments = splitSegments(text);
+    const absolute: Array<SlimHit & { segmentStart: number }> = [];
+    let cacheHits = 0;
+    let cacheMisses = 0;
+
+    for (let k = 0; k < segments.length; k++) {
+      const segment = segments[k]!;
+      if (!segment.text.trim()) continue;
+      const continues = k > 0 && /[,;:]\s*$/.test(segments[k - 1]!.text);
+      const key = `relis:${RULES_VERSION}:${language.longCode}:${fingerprint}:${continues ? 1 : 0}:${hashString(segment.text)}:${segment.text.length}`;
+      let hits = this.cache ? await this.cache.get(key) : undefined;
+      if (hits) cacheHits++;
+      else {
+        cacheMisses++;
+        hits = this.analyzeSegment(segment.text, language, rules, level, speller, continues, apostrophe);
+        if (this.cache) await this.cache.set(key, hits);
+      }
+      for (const hit of hits) absolute.push({ ...hit, segmentStart: segment.start });
+      options.signal?.throwIfAborted();
+    }
+
+    // Adaptateur de style externe (optionnel, jamais bloquant).
+    if (options.useStyleAdapter && this.options.styleAdapter) {
+      const styleHits = await this.runStyleAdapter(segments, language, options.signal);
+      for (const hit of styleHits) absolute.push(hit);
+      if (styleHits.length) ruleMeta.set(STYLE_RULE_ID, { description: 'Suggestion de style (IA)', category: 'STYLE', issueType: 'style', picky: false });
+    }
+
+    // Dictionnaire personnel.
+    const personal = new Set((options.personalWords ?? []).map((w) => normalizeWord(w).toLowerCase()).filter(Boolean));
+    const filtered = absolute.filter((hit) => {
+      if (!personal.size || ruleMeta.get(hit.rule)?.category !== 'TYPOS') return true;
+      const word = text.slice(hit.segmentStart + hit.offset, hit.segmentStart + hit.offset + hit.length);
+      return !personal.has(normalizeWord(word).toLowerCase());
+    });
+
+    // Au-delà de MAX_MATCHES alertes (texte de remplissage, données collées), la réponse et
+    // l'affichage deviennent ingérables : on garde les premières et on signale un résultat incomplet.
+    const sorted = this.dedupe(filtered).sort((a, b) => a.segmentStart + a.offset - (b.segmentStart + b.offset) || b.length - a.length);
+    const truncated = sorted.length > MAX_MATCHES;
+    const matches = (truncated ? sorted.slice(0, MAX_MATCHES) : sorted).map((hit) => this.toMatch(hit, text, language, ruleMeta, flat));
+
+    this.log({
+      type: 'check',
+      language: language.longCode,
+      characters: text.length,
+      matches: matches.length,
+      durationMs: Date.now() - started,
+      cacheHits,
+      cacheMisses,
+    });
+
+    return {
+      software: {
+        name: this.options.softwareName ?? 'Relis',
+        version: ENGINE_VERSION,
+        buildDate: this.buildDate,
+        apiVersion: 1,
+        premium: false,
+        status: '',
+      },
+      warnings: { incompleteResults: incomplete || truncated },
+      language: { name: language.name, code: language.longCode, detectedLanguage: detected },
+      matches,
+    };
+  }
+
+  private selectRules(language: LanguageDef, options: CheckOptions, level: 'default' | 'picky'): Rule[] {
+    const enabledRules = new Set(options.enabledRules ?? []);
+    const disabledRules = new Set(options.disabledRules ?? []);
+    const enabledCategories = new Set(options.enabledCategories ?? []);
+    const disabledCategories = new Set(options.disabledCategories ?? []);
+    return rulesFor(language).filter((rule) => {
+      const explicit = enabledRules.has(rule.id) || enabledCategories.has(rule.category);
+      if (options.enabledOnly) return explicit;
+      if (disabledRules.has(rule.id) || disabledCategories.has(rule.category)) return false;
+      if (rule.picky && level !== 'picky' && !explicit) return false;
+      if (rule.defaultOff && !explicit) return false;
+      return true;
+    });
+  }
+
+  /** Pipeline : tokenisation → phrases → règles (orthographe incluse) pour un paragraphe. */
+  private analyzeSegment(
+    text: string,
+    language: LanguageDef,
+    rules: Rule[],
+    level: 'default' | 'picky',
+    speller: SpellChecker | null,
+    continuesPreviousLine: boolean,
+    apostrophe: "'" | '’',
+  ): SlimHit[] {
+    const tokens = tokenize(text, { splitFrenchElision: language.base === 'fr' });
+    const sentences = splitSentences(tokens);
+    const ctx: RuleContext = {
+      text,
+      tokens,
+      significant: tokens.filter((t) => t.kind !== 'space'),
+      sentences,
+      language,
+      base: language.base,
+      level,
+      speller,
+      continuesPreviousLine,
+      apostrophe,
+    };
+    const hits: SlimHit[] = [];
+    for (const rule of rules) {
+      try {
+        for (const hit of rule.check(ctx)) {
+          if (hit.length <= 0 || hit.offset < 0 || hit.offset + hit.length > text.length) continue;
+          if (splitsSurrogatePair(text, hit.offset) || splitsSurrogatePair(text, hit.offset + hit.length)) continue;
+          const index = sentenceAt(sentences, hit.offset);
+          const sentence = sentences[index];
+          hits.push({
+            rule: rule.id,
+            subId: hit.subId,
+            offset: hit.offset,
+            length: hit.length,
+            message: hit.message,
+            shortMessage: hit.shortMessage ?? '',
+            replacements: hit.replacements.filter((r, i, all) => r !== text.slice(hit.offset, hit.offset + hit.length) && all.indexOf(r) === i).slice(0, 8),
+            safe: hit.safe && hit.replacements.length === 1 ? true : undefined,
+            confident: hit.confident || undefined,
+            sentenceStart: sentence?.start ?? 0,
+            sentenceEnd: sentence?.end ?? text.length,
+          });
+        }
+      } catch (error) {
+        this.log({ type: 'rule_error', rule: rule.id, error: error instanceof Error ? error.message : String(error) });
+      }
+    }
+    return hits;
+  }
+
+  /** Supprime les doublons exacts (même portée) en gardant la règle la plus spécifique. */
+  private dedupe<T extends SlimHit & { segmentStart: number }>(hits: T[]): T[] {
+    const seen = new Map<string, T>();
+    for (const hit of hits) {
+      const key = `${hit.segmentStart + hit.offset}:${hit.length}`;
+      const existing = seen.get(key);
+      if (!existing) {
+        seen.set(key, hit);
+        continue;
+      }
+      const isSpelling = (rule: string) => /SPELL|MORFOLOGIK/.test(rule);
+      const sameFix = existing.replacements.join('\u0000') === hit.replacements.join('\u0000');
+      if (isSpelling(existing.rule) && !isSpelling(hit.rule)) seen.set(key, hit);
+      else if (!sameFix && !isSpelling(hit.rule)) seen.set(`${key}:${hit.rule}`, hit);
+    }
+    return [...seen.values()];
+  }
+
+  private toMatch(
+    hit: SlimHit & { segmentStart: number },
+    text: string,
+    language: LanguageDef,
+    ruleMeta: Map<string, RuleMeta>,
+    flat: FlattenedAnnotation | null,
+  ): Match {
+    const offset = hit.segmentStart + hit.offset;
+    const meta = ruleMeta.get(hit.rule) ?? { description: hit.rule, category: 'MISC' as CategoryId, issueType: 'uncategorized' as IssueType, picky: false };
+    let contextStart = Math.max(0, offset - CONTEXT_WINDOW);
+    let contextEnd = Math.min(text.length, offset + hit.length + CONTEXT_WINDOW);
+    if (splitsSurrogatePair(text, contextStart)) contextStart--;
+    if (splitsSurrogatePair(text, contextEnd)) contextEnd++;
+    const prefix = contextStart > 0 ? '...' : '';
+    const suffix = contextEnd < text.length ? '...' : '';
+    const contextText = prefix + text.slice(contextStart, contextEnd).replace(/[\r\n\u2028\u2029]/g, ' ') + suffix;
+    const position = flat ? mapRange(flat, offset, hit.length) : { offset, length: hit.length };
+    const typeName = meta.category === 'TYPOS' ? 'UnknownWord' : HINT_CATEGORIES.has(meta.category) ? 'Hint' : 'Other';
+    const match: Match = {
+      message: hit.message,
+      shortMessage: hit.shortMessage,
+      offset: position.offset,
+      length: position.length,
+      replacements: hit.replacements.map((value) => ({ value })),
+      context: { text: contextText, offset: prefix.length + (offset - contextStart), length: hit.length },
+      sentence: boundedSentence(text, hit.segmentStart + hit.sentenceStart, hit.segmentStart + hit.sentenceEnd, offset, hit.length),
+      type: { typeName },
+      rule: {
+        id: hit.rule,
+        ...(hit.subId ? { subId: hit.subId } : {}),
+        description: meta.description,
+        issueType: meta.issueType,
+        category: { id: meta.category, name: categoryName(meta.category, language.base) },
+        ...(meta.picky ? { tags: ['picky'] } : {}),
+      },
+      ignoreForIncompleteSentence: meta.category !== 'TYPOS',
+      contextForSureMatch: hit.safe ? 1 : 0,
+    };
+    if (hit.safe) match.safe = true;
+    // Confiance : règle sûre, orthographe avec un net gagnant, ou suggestion unique hors style
+    // (une suggestion de style est un avis, pas une correction).
+    const confident = hit.replacements.length > 0 && (hit.safe || hit.confident || (hit.replacements.length === 1 && meta.category !== 'STYLE' && meta.category !== 'REDUNDANCY'));
+    match.confident = Boolean(confident);
+    return match;
+  }
+
+  private async runStyleAdapter(
+    segments: Array<{ start: number; text: string }>,
+    language: LanguageDef,
+    signal?: AbortSignal,
+  ): Promise<Array<SlimHit & { segmentStart: number }>> {
+    const adapter = this.options.styleAdapter!;
+    const results: Array<SlimHit & { segmentStart: number }> = [];
+    const candidates = segments.filter((s) => s.text.trim().length >= 25).slice(0, 12);
+    await Promise.all(
+      candidates.map(async (segment) => {
+        const key = `relis-style:${adapter.name}:${language.longCode}:${hashString(segment.text)}`;
+        let hits = this.cache ? await this.cache.get(key) : undefined;
+        if (!hits) {
+          try {
+            const suggestions = await adapter.suggest({ text: segment.text, language, signal });
+            hits = [];
+            let cursor = 0;
+            for (const s of suggestions) {
+              let index = segment.text.indexOf(s.original, cursor);
+              if (index === -1) index = segment.text.indexOf(s.original);
+              if (index === -1) continue;
+              cursor = index + s.original.length;
+              hits.push({
+                rule: STYLE_RULE_ID,
+                offset: index,
+                length: s.original.length,
+                message: s.message || 'Reformulation suggérée.',
+                shortMessage: 'Style',
+                replacements: [s.replacement],
+                sentenceStart: 0,
+                sentenceEnd: segment.text.length,
+              });
+            }
+            if (this.cache) await this.cache.set(key, hits);
+          } catch (error) {
+            this.log({ type: 'style_adapter_error', error: error instanceof Error ? error.message : String(error) });
+            hits = [];
+          }
+        }
+        for (const hit of hits) results.push({ ...hit, segmentStart: segment.start });
+      }),
+    );
+    return results;
+  }
+
+  private log(event: EngineLogEvent): void {
+    this.options.logger?.(event);
+  }
+}
+
+/**
+ * Phrase de l'alerte, bornée : un texte sans ponctuation forme une seule « phrase » de plusieurs
+ * milliers de caractères, recopiée dans chaque alerte (réponses de centaines de Mo). Au-delà de
+ * 600 caractères, on ne garde qu'une fenêtre autour du passage.
+ */
+const MAX_SENTENCE = 600;
+/** Nombre maximal d'alertes renvoyées pour une vérification. */
+export const MAX_MATCHES = 2000;
+function boundedSentence(text: string, start: number, end: number, offset: number, length: number): string {
+  if (end - start <= MAX_SENTENCE) return text.slice(start, end);
+  let from = Math.max(start, offset - 250);
+  let to = Math.min(end, offset + length + 250);
+  if (splitsSurrogatePair(text, from)) from--;
+  if (splitsSurrogatePair(text, to)) to++;
+  return (from > start ? '…' : '') + text.slice(from, to) + (to < end ? '…' : '');
+}

@@ -1,0 +1,3424 @@
+[
+ {
+  "id": "emoji avant faute",
+  "ok": true,
+  "ms": 85.7,
+  "n": 3,
+  "len": 27,
+  "heapDeltaMB": 14.5,
+  "rssMB": 183.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 11,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 21,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 26,
+    "len": 1,
+    "cov": "!",
+    "repl": [
+     " !"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "😀 Je suis allé a l'école !"
+   }
+  ],
+  "name": "emoji avant faute"
+ },
+ {
+  "id": "emoji collé au mot",
+  "ok": true,
+  "ms": 30.2,
+  "n": 1,
+  "len": 23,
+  "heapDeltaMB": 13,
+  "rssMB": 183.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 9,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "J'ai une erreurs😀 ici."
+   }
+  ],
+  "name": "emoji collé au mot"
+ },
+ {
+  "id": "emoji collé avant mot",
+  "ok": true,
+  "ms": 0.8,
+  "n": 1,
+  "len": 23,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 11,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "J'ai une 😀erreurs ici."
+   }
+  ],
+  "name": "emoji collé avant mot"
+ },
+ {
+  "id": "ZWJ dans mot",
+  "ok": true,
+  "ms": 0.5,
+  "n": 0,
+  "len": 17,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "ZWJ dans mot"
+ },
+ {
+  "id": "ZWJ famille + faute",
+  "ok": true,
+  "ms": 0.9,
+  "n": 1,
+  "len": 30,
+  "heapDeltaMB": 0.1,
+  "rssMB": 183,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.19,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ACCORD_NOMBRE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 16,
+    "len": 6,
+    "cov": "enfant",
+    "repl": [
+     "enfants"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "👨‍👩‍👧‍👦 Les enfants jouent."
+   }
+  ],
+  "name": "ZWJ famille + faute"
+ },
+ {
+  "id": "drapeau + faute",
+  "ok": true,
+  "ms": 0.8,
+  "n": 0,
+  "len": 35,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.56,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "drapeau + faute"
+ },
+ {
+  "id": "skin tone",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 22,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 15,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "👍🏽 c est une erreurs"
+   }
+  ],
+  "name": "skin tone"
+ },
+ {
+  "id": "NFD accents",
+  "ok": true,
+  "ms": 1.8,
+  "n": 1,
+  "len": 78,
+  "heapDeltaMB": 0.2,
+  "rssMB": 182.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.52,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 37,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé à l'école, c'est une erreurs évidente. Ça marche très bien."
+   }
+  ],
+  "name": "NFD accents"
+ },
+ {
+  "id": "NFD faute accentuée",
+  "ok": true,
+  "ms": 2,
+  "n": 2,
+  "len": 59,
+  "heapDeltaMB": 0.4,
+  "rssMB": 182.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.57,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 22,
+    "len": 4,
+    "cov": "tres",
+    "repl": [
+     "très",
+     "tees",
+     "tris"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 47,
+    "len": 4,
+    "cov": "tres",
+    "repl": [
+     "très",
+     "tees",
+     "tris"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il a mangé une pomme très mure et des fraises très bonnes."
+   }
+  ],
+  "name": "NFD faute accentuée"
+ },
+ {
+  "id": "NFD mot correct seul",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 7,
+  "heapDeltaMB": 0,
+  "rssMB": 182.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.25,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 7,
+    "cov": "élève",
+    "repl": [
+     "Élève"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Élève"
+   }
+  ],
+  "name": "NFD mot correct seul"
+ },
+ {
+  "id": "NFC vs NFD même texte (NFC)",
+  "ok": true,
+  "ms": 44.5,
+  "n": 0,
+  "len": 32,
+  "heapDeltaMB": 0.2,
+  "rssMB": 182.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.66,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "NFC vs NFD même texte (NFC)"
+ },
+ {
+  "id": "NFC vs NFD même texte (NFD)",
+  "ok": true,
+  "ms": 0.9,
+  "n": 0,
+  "len": 38,
+  "heapDeltaMB": 0,
+  "rssMB": 182.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.71,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "NFC vs NFD même texte (NFD)"
+ },
+ {
+  "id": "combinant isolé en début",
+  "ok": true,
+  "ms": 30,
+  "n": 1,
+  "len": 13,
+  "heapDeltaMB": 12.4,
+  "rssMB": 183.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "offset": 0,
+    "length": 8,
+    "covered": "́erreure",
+    "repl": [
+     "ferreurs",
+     "terreurs",
+     "vergeure"
+    ],
+    "problems": [
+     "commence par un diacritique combinant"
+    ]
+   }
+  ],
+  "problemCount": 1,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 0,
+    "len": 8,
+    "cov": "́erreure",
+    "repl": [
+     "ferreurs",
+     "terreurs",
+     "vergeure"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "cov": "ferreurs",
+      "repl": [
+       "Ferreurs"
+      ]
+     }
+    ],
+    "text": "ferreurs ici."
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ferreurs ici."
+   }
+  ],
+  "name": "combinant isolé en début"
+ },
+ {
+  "id": "Zalgo léger",
+  "ok": true,
+  "ms": 53.9,
+  "n": 3,
+  "len": 20,
+  "heapDeltaMB": 21.3,
+  "rssMB": 184.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    3
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 0,
+    "len": 5,
+    "cov": "U̶n̶e",
+    "repl": [
+     "Unie",
+     "Une"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 6,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 14,
+    "len": 5,
+    "cov": "i̶c̶i",
+    "repl": [
+     "ici"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Unie erreurs ici."
+   }
+  ],
+  "name": "Zalgo léger"
+ },
+ {
+  "id": "RTL mélange",
+  "ok": true,
+  "ms": 0.6,
+  "n": 1,
+  "len": 44,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 27,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le mot مرحبا est arabe, et erreurs est faux."
+   }
+  ],
+  "name": "RTL mélange"
+ },
+ {
+  "id": "RLO override",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 19,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.19,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Un ‮erreurs‬ texte."
+   }
+  ],
+  "name": "RLO override"
+ },
+ {
+  "id": "CJK mélange",
+  "ok": true,
+  "ms": 0.6,
+  "n": 1,
+  "len": 51,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.75,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 34,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le mot 你好 veut dire bonjour, mais erreurs est faux."
+   }
+  ],
+  "name": "CJK mélange"
+ },
+ {
+  "id": "tabulations",
+  "ok": true,
+  "ms": 0.6,
+  "n": 2,
+  "len": 24,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 18,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je\tsuis\tallé\ta\tl'école."
+   }
+  ],
+  "name": "tabulations"
+ },
+ {
+  "id": "\\r\\n",
+  "ok": true,
+  "ms": 0.8,
+  "n": 2,
+  "len": 50,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 42,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé.\r\nIl faut que tu fais.\r\nUne erreurs."
+   }
+  ],
+  "name": "\\r\\n"
+ },
+ {
+  "id": "\\r seul",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 48,
+  "heapDeltaMB": 0,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 40,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé.\rIl faut que tu fais.\rUne erreurs."
+   }
+  ],
+  "name": "\\r seul"
+ },
+ {
+  "id": "U+2028",
+  "ok": true,
+  "ms": 0.3,
+  "n": 2,
+  "len": 27,
+  "heapDeltaMB": 0,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 19,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé. Une erreurs."
+   }
+  ],
+  "name": "U+2028"
+ },
+ {
+  "id": "nul au milieu du mot",
+  "ok": true,
+  "ms": 3.8,
+  "n": 2,
+  "len": 17,
+  "heapDeltaMB": 0.8,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 3,
+    "cov": "err",
+    "repl": [
+     "erg",
+     "air",
+     "ers"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 8,
+    "len": 4,
+    "cov": "eure",
+    "repl": [
+     "Eure",
+     "dure",
+     "sure"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une erg\u0000Eure ici."
+   }
+  ],
+  "name": "nul au milieu du mot"
+ },
+ {
+  "id": "nul entre mots",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 16,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une\u0000erreurs\u0000ici."
+   }
+  ],
+  "name": "nul entre mots"
+ },
+ {
+  "id": "surrogate haut isolé avant mot",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 17,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 5,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une \ud83derreurs ici."
+   }
+  ],
+  "name": "surrogate haut isolé avant mot"
+ },
+ {
+  "id": "surrogate bas isolé après mot",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 17,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une erreurs\ude00 ici."
+   }
+  ],
+  "name": "surrogate bas isolé après mot"
+ },
+ {
+  "id": "surrogates inversés",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 15,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une \ude00\ud83d erreurs."
+   }
+  ],
+  "name": "surrogates inversés"
+ },
+ {
+  "id": "espace insécable fine",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 31,
+  "heapDeltaMB": 0.1,
+  "rssMB": 182.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 22,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Bonjour ! Ça va ? Une erreurs ;"
+   }
+  ],
+  "name": "espace insécable fine"
+ },
+ {
+  "id": "guillemets imbriqués",
+  "ok": true,
+  "ms": 0.8,
+  "n": 2,
+  "len": 49,
+  "heapDeltaMB": 0.1,
+  "rssMB": 183.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.5,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 23,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 38,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "« Il a dit : « je suis allé » puis « erreurs » »"
+   }
+  ],
+  "name": "guillemets imbriqués"
+ },
+ {
+  "id": "guillemets mixtes",
+  "ok": true,
+  "ms": 0.6,
+  "n": 0,
+  "len": 22,
+  "heapDeltaMB": 0.1,
+  "rssMB": 183.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.17,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "guillemets mixtes"
+ },
+ {
+  "id": "apostrophe typographique",
+  "ok": true,
+  "ms": 1,
+  "n": 2,
+  "len": 26,
+  "heapDeltaMB": 0.1,
+  "rssMB": 183.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 2,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 18,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "L’école c’est une erreurs."
+   }
+  ],
+  "name": "apostrophe typographique"
+ },
+ {
+  "id": "mathématiques 𝐞𝐫𝐫𝐞𝐮𝐫𝐞",
+  "ok": true,
+  "ms": 27.8,
+  "n": 1,
+  "len": 43,
+  "heapDeltaMB": 13,
+  "rssMB": 184.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.42,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 14,
+    "cov": "𝐞𝐫𝐫𝐞𝐮𝐫𝐞",
+    "repl": [],
+    "safe": false
+   }
+  ],
+  "fix": [],
+  "name": "mathématiques 𝐞𝐫𝐫𝐞𝐮𝐫𝐞"
+ },
+ {
+  "id": "lettres hors BMP + faute",
+  "ok": true,
+  "ms": 52.1,
+  "n": 3,
+  "len": 22,
+  "heapDeltaMB": 21.6,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    3
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 0,
+    "len": 6,
+    "cov": "𝔘𝔫𝔢",
+    "repl": [],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 15,
+    "len": 6,
+    "cov": "𝔦𝔠𝔦",
+    "repl": [],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 2,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "𝔘𝔫𝔢",
+      "repl": []
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "𝔦𝔠𝔦",
+      "repl": []
+     }
+    ],
+    "text": "𝔘𝔫𝔢 erreurs 𝔦𝔠𝔦."
+   }
+  ],
+  "name": "lettres hors BMP + faute"
+ },
+ {
+  "id": "variation selector",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 21,
+  "heapDeltaMB": 0.1,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.38,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 13,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Un ❤️ et une erreurs."
+   }
+  ],
+  "name": "variation selector"
+ },
+ {
+  "id": "ligature œ/Œ",
+  "ok": true,
+  "ms": 59.7,
+  "n": 2,
+  "len": 29,
+  "heapDeltaMB": 26.8,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.48,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 3,
+    "len": 6,
+    "cov": "oeuvre",
+    "repl": [
+     "œuvre",
+     "ouvre",
+     "levure"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 16,
+    "len": 5,
+    "cov": "coeur",
+    "repl": [
+     "cœur",
+     "codeur",
+     "cour"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "Œuvre",
+      "repl": []
+     }
+    ],
+    "text": "Un œuvre et un cœur, Œuvre."
+   }
+  ],
+  "name": "ligature œ/Œ"
+ },
+ {
+  "id": "majuscules accentuées",
+  "ok": true,
+  "ms": 29,
+  "n": 1,
+  "len": 16,
+  "heapDeltaMB": 13.6,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 6,
+    "len": 7,
+    "cov": "ERREURE",
+    "repl": [
+     "ERREURS",
+     "ERRE URE",
+     "ERREUR"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "ÉCOLE ERREURS ÇA"
+   }
+  ],
+  "name": "majuscules accentuées"
+ },
+ {
+  "id": "chiffres arabes-indiens",
+  "ok": true,
+  "ms": 31.4,
+  "n": 1,
+  "len": 16,
+  "heapDeltaMB": 13.6,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.13,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 8,
+    "cov": "erreures",
+    "repl": [
+     "erre ures",
+     "erreur es",
+     "erreurs"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il a ٣ erre ures."
+   }
+  ],
+  "name": "chiffres arabes-indiens"
+ },
+ {
+  "id": "soft hyphen",
+  "ok": true,
+  "ms": 28.2,
+  "n": 2,
+  "len": 17,
+  "heapDeltaMB": 12.3,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.25,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 2,
+    "cov": "er",
+    "repl": [
+     "re",
+     "e",
+     "et"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 5,
+    "cov": "reure",
+    "repl": [
+     "re ure",
+     "heure",
+     "meure"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une re­re ure ici."
+   }
+  ],
+  "name": "soft hyphen"
+ },
+ {
+  "id": "ZWSP",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 16,
+  "heapDeltaMB": 0.1,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Une​erreurs​ici."
+   }
+  ],
+  "name": "ZWSP"
+ },
+ {
+  "id": "BOM en tête",
+  "ok": true,
+  "ms": 0.5,
+  "n": 2,
+  "len": 25,
+  "heapDeltaMB": 0.1,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 9,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 19,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "﻿Je suis allé a l'école."
+   }
+  ],
+  "name": "BOM en tête"
+ },
+ {
+  "id": "chaîne vide",
+  "ok": true,
+  "ms": 0.1,
+  "n": 0,
+  "len": 0,
+  "heapDeltaMB": 0,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "chaîne vide"
+ },
+ {
+  "id": "un espace",
+  "ok": true,
+  "ms": 0.1,
+  "n": 0,
+  "len": 1,
+  "heapDeltaMB": 0,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "un espace"
+ },
+ {
+  "id": "un émoji seul",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 2,
+  "heapDeltaMB": 0,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "un émoji seul"
+ },
+ {
+  "id": "seulement ponctuation",
+  "ok": true,
+  "ms": 0.5,
+  "n": 0,
+  "len": 6,
+  "heapDeltaMB": 0,
+  "rssMB": 184.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0,
+   "source": "request"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "seulement ponctuation"
+ },
+ {
+  "id": "auto: \"Bonjour\"",
+  "ok": true,
+  "ms": 41.1,
+  "n": 1,
+  "len": 7,
+  "heapDeltaMB": 12.4,
+  "rssMB": 184.7,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 0,
+    "len": 7,
+    "cov": "Bonjour",
+    "repl": [
+     "Contour"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: \"Bonjour\""
+ },
+ {
+  "id": "auto: \"Hello\"",
+  "ok": true,
+  "ms": 0.6,
+  "n": 0,
+  "len": 5,
+  "heapDeltaMB": 0,
+  "rssMB": 184.7,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Hello\""
+ },
+ {
+  "id": "auto: \"ok\"",
+  "ok": true,
+  "ms": 1.2,
+  "n": 1,
+  "len": 2,
+  "heapDeltaMB": 0.2,
+  "rssMB": 185,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 2,
+    "cov": "ok",
+    "repl": [
+     "Ok"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: \"ok\""
+ },
+ {
+  "id": "auto: \"Merci beaucoup\"",
+  "ok": true,
+  "ms": 1,
+  "n": 0,
+  "len": 14,
+  "heapDeltaMB": 0,
+  "rssMB": 185.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.28,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Merci beaucoup\""
+ },
+ {
+  "id": "auto: \"the\"",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 3,
+  "heapDeltaMB": 0,
+  "rssMB": 185.6,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.14,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 3,
+    "cov": "the",
+    "repl": [
+     "The"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: \"the\""
+ },
+ {
+  "id": "auto: \"a\"",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 1,
+  "heapDeltaMB": 0,
+  "rssMB": 185.8,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.06,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 1,
+    "cov": "a",
+    "repl": [
+     "A"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: \"a\""
+ },
+ {
+  "id": "auto: \"Hola\"",
+  "ok": true,
+  "ms": 1.3,
+  "n": 1,
+  "len": 4,
+  "heapDeltaMB": 0.2,
+  "rssMB": 186.2,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 0,
+    "len": 4,
+    "cov": "Hola",
+    "repl": [
+     "Hols",
+     "Bola",
+     "Nola"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: \"Hola\""
+ },
+ {
+  "id": "auto: \"Danke\"",
+  "ok": true,
+  "ms": 1.3,
+  "n": 1,
+  "len": 5,
+  "heapDeltaMB": 0.3,
+  "rssMB": 186.2,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 0,
+    "len": 5,
+    "cov": "Danke",
+    "repl": [
+     "Dance",
+     "Dank",
+     "Danker"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: \"Danke\""
+ },
+ {
+  "id": "auto: \"Je\"",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 2,
+  "heapDeltaMB": 0,
+  "rssMB": 186.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.14,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Je\""
+ },
+ {
+  "id": "auto: \"Die\"",
+  "ok": true,
+  "ms": 7,
+  "n": 0,
+  "len": 3,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.2,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.14,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Die\""
+ },
+ {
+  "id": "auto: \"este\"",
+  "ok": true,
+  "ms": 7,
+  "n": 1,
+  "len": 4,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.4,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.14,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 4,
+    "cov": "este",
+    "repl": [
+     "Este"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: \"este\""
+ },
+ {
+  "id": "auto: \"Ich bin müde\"",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 12,
+  "heapDeltaMB": 0,
+  "rssMB": 188.4,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Ich bin müde\""
+ },
+ {
+  "id": "auto: \"Je suis fatigué\"",
+  "ok": true,
+  "ms": 1,
+  "n": 0,
+  "len": 15,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: \"Je suis fatigué\""
+ },
+ {
+  "id": "auto: \"I am tired\"",
+  "ok": true,
+  "ms": 28,
+  "n": 1,
+  "len": 10,
+  "heapDeltaMB": 9.2,
+  "rssMB": 185.2,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "GERMAN_SPELLER_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "GERMAN_SPELLER_RULE",
+    "off": 5,
+    "len": 5,
+    "cov": "tired",
+    "repl": [
+     "trier",
+     "trieb",
+     "toren"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: \"I am tired\""
+ },
+ {
+  "id": "auto: \"Estoy cansado\"",
+  "ok": true,
+  "ms": 52.8,
+  "n": 2,
+  "len": 13,
+  "heapDeltaMB": 25.4,
+  "rssMB": 185.2,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 0,
+    "len": 5,
+    "cov": "Estoy",
+    "repl": [
+     "Es toy",
+     "Sepoy",
+     "Seton"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 6,
+    "len": 7,
+    "cov": "cansado",
+    "repl": [
+     "cans ado"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: \"Estoy cansado\""
+ },
+ {
+  "id": "auto: mélange fr/en",
+  "ok": true,
+  "ms": 62.1,
+  "n": 3,
+  "len": 40,
+  "heapDeltaMB": 27.5,
+  "rssMB": 185.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.33,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    3
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 21,
+    "len": 2,
+    "cov": "is",
+    "repl": [
+     "si",
+     "id",
+     "ks"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 24,
+    "len": 9,
+    "cov": "cancelled",
+    "repl": [
+     "mancelles",
+     "mancelle"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 35,
+    "len": 5,
+    "cov": "sorry",
+    "repl": [
+     "lorry",
+     "Corey",
+     "tory"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: mélange fr/en"
+ },
+ {
+  "id": "auto: code",
+  "ok": true,
+  "ms": 27,
+  "n": 1,
+  "len": 29,
+  "heapDeltaMB": 12.8,
+  "rssMB": 185.2,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 5,
+    "cov": "const",
+    "repl": [
+     "Const"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: code"
+ },
+ {
+  "id": "auto: emojis",
+  "ok": true,
+  "ms": 17.5,
+  "n": 0,
+  "len": 6,
+  "heapDeltaMB": 0.4,
+  "rssMB": 185.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: emojis"
+ },
+ {
+  "id": "auto: chiffres",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 7,
+  "heapDeltaMB": 0,
+  "rssMB": 185.6,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto: chiffres"
+ },
+ {
+  "id": "auto: anglais avec accents",
+  "ok": true,
+  "ms": 104.7,
+  "n": 4,
+  "len": 42,
+  "heapDeltaMB": 51.5,
+  "rssMB": 189.5,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.39,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    4
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 4,
+    "len": 4,
+    "cov": "café",
+    "repl": [
+     "cafe",
+     "caff",
+     "cage"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 16,
+    "len": 5,
+    "cov": "crème",
+    "repl": [
+     "creme",
+     "crime",
+     "crepe"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 22,
+    "len": 6,
+    "cov": "brûlée",
+    "repl": [],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 35,
+    "len": 6,
+    "cov": "piñata",
+    "repl": [
+     "pinata",
+     "pitta",
+     "pita"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: anglais avec accents"
+ },
+ {
+  "id": "auto: français sans accents",
+  "ok": true,
+  "ms": 1.1,
+  "n": 1,
+  "len": 47,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.67,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 2,
+    "cov": "il",
+    "repl": [
+     "Il"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: français sans accents"
+ },
+ {
+  "id": "auto: SMS fr",
+  "ok": true,
+  "ms": 29.2,
+  "n": 4,
+  "len": 32,
+  "heapDeltaMB": 14.9,
+  "rssMB": 189.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    2
+   ],
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 3,
+    "cov": "slt",
+    "repl": [
+     "Slt"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 2,
+    "cov": "cv",
+    "repl": [
+     "Sv",
+     "cd",
+     "cf"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 9,
+    "len": 3,
+    "cov": "tkt",
+    "repl": [
+     "Tkt"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 13,
+    "len": 5,
+    "cov": "jsuis",
+    "repl": [
+     "jouis",
+     "suis",
+     "usais"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: SMS fr"
+ },
+ {
+  "id": "auto: espagnol sans accents",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 37,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.5,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.66,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 4,
+    "cov": "hola",
+    "repl": [
+     "Hola"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: espagnol sans accents"
+ },
+ {
+  "id": "auto: allemand sans umlaut",
+  "ok": true,
+  "ms": 0.3,
+  "n": 1,
+  "len": 40,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.5,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 3,
+    "cov": "ich",
+    "repl": [
+     "Ich"
+    ],
+    "safe": true
+   }
+  ],
+  "name": "auto: allemand sans umlaut"
+ },
+ {
+  "id": "auto: italien (non pris en charge)",
+  "ok": true,
+  "ms": 53.5,
+  "n": 5,
+  "len": 43,
+  "heapDeltaMB": 28.1,
+  "rssMB": 189.5,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0,
+   "source": "fallback"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    5
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 11,
+    "len": 4,
+    "cov": "stai",
+    "repl": [
+     "stay",
+     "stab",
+     "stag"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 20,
+    "len": 3,
+    "cov": "sto",
+    "repl": [
+     "sot",
+     "sty",
+     "Sta"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 24,
+    "len": 4,
+    "cov": "bene",
+    "repl": [
+     "been",
+     "bend",
+     "gene"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 30,
+    "len": 6,
+    "cov": "grazie",
+    "repl": [
+     "Gracie",
+     "graze",
+     "braze"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 37,
+    "len": 5,
+    "cov": "mille",
+    "repl": [
+     "mile",
+     "mills",
+     "mill"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: italien (non pris en charge)"
+ },
+ {
+  "id": "auto: portugais (non pris en charge)",
+  "ok": true,
+  "ms": 56.2,
+  "n": 8,
+  "len": 44,
+  "heapDeltaMB": 28.9,
+  "rssMB": 189.5,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ES_SIGNOS_APERTURA",
+    1
+   ],
+   [
+    "MORFOLOGIK_RULE_ES",
+    7
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ES_SIGNOS_APERTURA",
+    "off": 0,
+    "len": 3,
+    "cov": "Olá",
+    "repl": [
+     "¿Olá"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 5,
+    "len": 4,
+    "cov": "tudo",
+    "repl": [
+     "tuco",
+     "tufo",
+     "tuvo"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 10,
+    "len": 3,
+    "cov": "bem",
+    "repl": [
+     "ben",
+     "bum",
+     "bel"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 15,
+    "len": 2,
+    "cov": "Eu",
+    "repl": [
+     "Eh",
+     "Ej",
+     "Fu"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 18,
+    "len": 5,
+    "cov": "estou",
+    "repl": [
+     "estoy",
+     "estos",
+     "esto"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 24,
+    "len": 5,
+    "cov": "muito",
+    "repl": [
+     "multo",
+     "muido",
+     "guito"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 30,
+    "len": 3,
+    "cov": "bem",
+    "repl": [
+     "ben",
+     "bum",
+     "bel"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 35,
+    "len": 8,
+    "cov": "obrigado",
+    "repl": [
+     "abrigado",
+     "obligado",
+     "orbitado"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: portugais (non pris en charge)"
+ },
+ {
+  "id": "auto: phrase EN 1re puis FR",
+  "ok": true,
+  "ms": 27.5,
+  "n": 1,
+  "len": 86,
+  "heapDeltaMB": 13.7,
+  "rssMB": 189.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.77,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 6,
+    "len": 5,
+    "cov": "world",
+    "repl": [
+     "orle",
+     "bord",
+     "gord"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "auto: phrase EN 1re puis FR"
+ },
+ {
+  "id": "fr-FR sur texte anglais",
+  "ok": true,
+  "ms": 108,
+  "n": 8,
+  "len": 44,
+  "heapDeltaMB": 54.6,
+  "rssMB": 192.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    8
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 0,
+    "len": 3,
+    "cov": "The",
+    "repl": [
+     "Thé",
+     "Te",
+     "Té"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 5,
+    "cov": "quick",
+    "repl": [
+     "kick",
+     "Buick",
+     "stick"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 10,
+    "len": 5,
+    "cov": "brown",
+    "repl": [
+     "Brown",
+     "Bron",
+     "groin"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 20,
+    "len": 5,
+    "cov": "jumps",
+    "repl": [
+     "lumps",
+     "humas",
+     "humes"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 26,
+    "len": 4,
+    "cov": "over",
+    "repl": [
+     "ové",
+     "ove",
+     "oser"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 31,
+    "len": 3,
+    "cov": "the",
+    "repl": [
+     "thé",
+     "te",
+     "té"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 35,
+    "len": 4,
+    "cov": "lazy",
+    "repl": [
+     "lady",
+     "Laly",
+     "Ally"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 40,
+    "len": 3,
+    "cov": "dog",
+    "repl": [
+     "don",
+     "dot",
+     "dag"
+    ],
+    "safe": false
+   }
+  ],
+  "name": "fr-FR sur texte anglais"
+ },
+ {
+  "id": "auto preferredVariants de-CH",
+  "ok": true,
+  "ms": 51,
+  "n": 0,
+  "len": 52,
+  "heapDeltaMB": 43.6,
+  "rssMB": 218.6,
+  "lang": "de-CH",
+  "detected": {
+   "name": "German (Swiss)",
+   "code": "de-CH",
+   "confidence": 0.89,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "name": "auto preferredVariants de-CH"
+ }
+]

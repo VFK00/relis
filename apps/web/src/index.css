@@ -1,0 +1,408 @@
+@import 'tailwindcss';
+
+/* Jetons de design : palette claire et sobre, une couleur par famille d'alerte. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-editor: 'Source Serif 4', 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
+
+  --color-ink: #1d2433;
+  --color-ink-soft: #3d4658;
+  --color-muted: #6b7385;
+  --color-faint: #98a0b0;
+  --color-line: #e3e7ee;
+  --color-line-strong: #cfd5df;
+  --color-canvas: #f3f5f9;
+  --color-surface: #ffffff;
+
+  --color-brand: #3157d5;
+  --color-brand-dark: #2443a8;
+  --color-brand-soft: #edf1fe;
+
+  --color-spelling: #e0464e;
+  --color-spelling-soft: #fdeced;
+  --color-grammar: #e8930c;
+  --color-grammar-soft: #fff3df;
+  --color-punctuation: #2b7de9;
+  --color-punctuation-soft: #e7f0fd;
+  --color-style: #8b4fc8;
+  --color-style-soft: #f3ebfb;
+  --color-ok: #16955a;
+  --color-ok-soft: #e4f6ec;
+  --color-iris: #7b4fe0;
+  --color-track: #eceff5;
+  --color-paper: #fffefb;
+
+  --text-editor: 1.0625rem;
+  --text-editor--line-height: 1.75;
+
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(30 40 80 / 0.12);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.22), 0 4px 10px -4px rgb(16 24 40 / 0.12);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --animate-fade-in: fade-in 140ms ease-out;
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* Thème sombre : mêmes jetons, autres valeurs (toutes les classes suivent). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #eef0f7;
+  --color-ink-soft: #c9cede;
+  --color-muted: #9aa2b8;
+  --color-faint: #6f7890;
+  --color-line: #262c3d;
+  --color-line-strong: #353d54;
+  --color-canvas: #0d1019;
+  --color-surface: #151a27;
+  --color-paper: #161b29;
+  --color-track: #222839;
+  --color-brand: #5b7cfa;
+  --color-brand-dark: #7090ff;
+  --color-brand-soft: #1c2540;
+  --color-iris: #a27dff;
+  --color-spelling: #ff6b73;
+  --color-spelling-soft: #3a1a22;
+  --color-grammar: #ffb340;
+  --color-grammar-soft: #36280f;
+  --color-punctuation: #5aa2ff;
+  --color-punctuation-soft: #15253d;
+  --color-style: #b98cf2;
+  --color-style-soft: #2a1d3d;
+  --color-ok: #3fd48b;
+  --color-ok-soft: #12301f;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 18px 40px -10px rgb(0 0 0 / 0.7), 0 4px 12px -4px rgb(0 0 0 / 0.5);
+}
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Éditeur : un textarea transparent superposé à un « calque » qui reproduit exactement le texte
+ * (même police, mêmes marges, même retour à la ligne) et dessine les surlignages derrière lui.
+ */
+.editor-shared {
+  font-family: var(--font-editor);
+  font-size: var(--text-editor);
+  line-height: var(--text-editor--line-height);
+  letter-spacing: 0;
+  word-spacing: 0;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  padding: 28px 32px 40px;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+@media (max-width: 40rem) {
+  .editor-shared {
+    padding: 20px 18px 32px;
+  }
+}
+
+.editor-backdrop {
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.editor-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--color-ink);
+  caret-color: var(--color-brand);
+  outline: none;
+}
+
+.editor-input::placeholder {
+  color: var(--color-faint);
+}
+
+.hl {
+  border-radius: 2px;
+  color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  transition: background-color 120ms ease;
+}
+.hl-spelling {
+  background-image: linear-gradient(var(--color-spelling), var(--color-spelling));
+  background-color: rgb(224 70 78 / 0.1);
+}
+.hl-grammar {
+  background-image: linear-gradient(var(--color-grammar), var(--color-grammar));
+  background-color: rgb(232 147 12 / 0.12);
+}
+.hl-punctuation {
+  background-image: linear-gradient(var(--color-punctuation), var(--color-punctuation));
+  background-color: rgb(43 125 233 / 0.1);
+}
+.hl-style {
+  background-image: linear-gradient(var(--color-style), var(--color-style));
+  background-color: rgb(139 79 200 / 0.09);
+}
+.hl-active.hl-spelling {
+  background-color: rgb(224 70 78 / 0.24);
+}
+.hl-active.hl-grammar {
+  background-color: rgb(232 147 12 / 0.26);
+}
+.hl-active.hl-punctuation {
+  background-color: rgb(43 125 233 / 0.24);
+}
+.hl-active.hl-style {
+  background-color: rgb(139 79 200 / 0.22);
+}
+/* Espaces et ponctuation : on élargit un peu la zone visible. */
+.hl-thin {
+  padding: 0 1px;
+  margin: 0 -1px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.visible-ws {
+  font-family: var(--font-sans);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 0.85em;
+}
+
+/* ——— Identité visuelle du tableau de bord ——— */
+
+/* Fond : deux halos très doux en haut de page, fixes pendant le défilement. */
+.app-backdrop {
+  background:
+    radial-gradient(900px 480px at 12% -8%, color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 70%),
+    radial-gradient(760px 420px at 92% -6%, color-mix(in srgb, var(--color-iris) 13%, transparent), transparent 70%),
+    var(--color-canvas);
+  background-attachment: fixed;
+  transition: background-color 200ms ease;
+}
+
+.glass-header {
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Le texte se lit sur une « feuille » légèrement chaude. */
+.paper {
+  background: var(--color-paper);
+}
+
+/* Mise en page : une colonne (mobile), deux (portable), trois (grand écran). */
+.dashboard {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'rail' 'editor' 'alerts';
+}
+@media (min-width: 64rem) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) 370px;
+    grid-template-areas: 'editor rail' 'editor alerts';
+    align-items: start;
+  }
+}
+@media (min-width: 80rem) {
+  .dashboard {
+    grid-template-columns: 300px minmax(0, 1fr) 370px;
+    grid-template-areas: 'rail editor alerts';
+  }
+}
+
+/* Halo derrière la note. */
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(260px 160px at 18% 0%, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 70%),
+    radial-gradient(220px 140px at 100% 30%, color-mix(in srgb, var(--color-iris) 10%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.hero-glow > * {
+  position: relative;
+}
+
+/* Bouton principal : dégradé qui s'anime doucement au survol. */
+.cta {
+  background: linear-gradient(120deg, var(--color-brand), var(--color-iris), var(--color-brand));
+  background-size: 200% 100%;
+  background-position: 0% 0;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-brand) 70%, transparent);
+  transition: background-position 600ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.cta:hover:not(:disabled) {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--color-iris) 75%, transparent);
+}
+.cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+.cta:disabled {
+  background: var(--color-track);
+  color: var(--color-muted);
+  box-shadow: none;
+}
+
+/* Texte impeccable : un halo vert respire autour de la note. */
+.score-glow {
+  position: absolute;
+  inset: 6px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 45%, transparent);
+  animation: score-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes score-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-ok) 0%, transparent);
+  }
+}
+
+.readability-scale {
+  background: linear-gradient(90deg, var(--color-spelling), var(--color-grammar) 35%, #e5c84a 55%, var(--color-ok) 85%);
+  opacity: 0.85;
+}
+
+.card-enter {
+  animation: card-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  animation: toast-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+:root[data-theme='dark'] .toast {
+  background: #eef0f7;
+  color: #151a27;
+}
+:root[data-theme='dark'] .toast button {
+  background: rgb(21 26 39 / 0.1);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-enter,
+  .toast,
+  .score-glow {
+    animation: none;
+  }
+  .cta {
+    transition: none;
+  }
+}
+
+.tab-underline {
+  background: linear-gradient(90deg, var(--color-brand), var(--color-iris));
+}
+
+/* Chargement de la reformulation : un reflet glisse sur les cartes fantômes. */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-iris) 10%, transparent), transparent);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+  }
+}

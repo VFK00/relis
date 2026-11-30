@@ -1,0 +1,213 @@
+{
+ "local: état initial": {
+  "len": 475,
+  "marks": 15,
+  "cards": 15,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger15",
+  "ms": 0,
+  "console": [],
+  "wallMs": 1528,
+  "firefoxRssMB": 1306
+ },
+ "local: collage 100k": {
+  "execOk": true,
+  "msJusquaStable": 3028,
+  "len": 100000,
+  "marks": 1451,
+  "cards": 1531,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger1251",
+  "ms": 1404,
+  "lag": {
+   "max": 579,
+   "samples": 196,
+   "over50": 3,
+   "over200": 1,
+   "over1000": 0
+  },
+  "console": [],
+  "wallMs": 3038,
+  "firefoxRssMB": 1465
+ },
+ "local: frappe 100 car. au milieu du texte 100k": {
+  "typingMs": 73409,
+  "msParTouche": 749,
+  "lag": {
+   "max": 1812,
+   "samples": 199,
+   "over50": 191,
+   "over200": 108,
+   "over1000": 2
+  },
+  "insertionCorrecte": true,
+  "len": 100096,
+  "marks": 1451,
+  "cards": 1531,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger1251",
+  "ms": 8,
+  "console": [
+   {
+    "t": 1796061970727,
+    "level": "error",
+    "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+    "source": "2923dd14-2689-4815-8482-adaccae06d67"
+   },
+   {
+    "t": 1796062001583,
+    "level": "error",
+    "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+    "source": "2923dd14-2689-4815-8482-adaccae06d67"
+   }
+  ],
+  "wallMs": 75237,
+  "firefoxRssMB": 2006
+ },
+ "local: 100001 caractères": {
+  "len": 100001,
+  "marks": 0,
+  "cards": 0,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout est correct",
+  "ms": 0,
+  "console": [],
+  "wallMs": 1916,
+  "firefoxRssMB": 1933
+ },
+ "local: frappe rapide 2000 car. dans éditeur vide": {
+  "typingMs": 10027,
+  "valueIdentique": true,
+  "lag": {
+   "max": 33,
+   "samples": 993,
+   "over50": 0,
+   "over200": 0,
+   "over1000": 0
+  },
+  "len": 2000,
+  "marks": 27,
+  "cards": 29,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger27",
+  "ms": 512,
+  "console": [
+   {
+    "t": 1796062033375,
+    "level": "error",
+    "text": "Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at http://localhost:8010/v2/check. (Reason: CORS request did not succeed). Status code: (null).",
+    "source": "2923dd14-2689-4815-8482-adaccae06d67"
+   }
+  ],
+  "wallMs": 12094,
+  "firefoxRssMB": 1649
+ },
+ "api: état initial": {
+  "len": 475,
+  "marks": 15,
+  "cards": 15,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger15",
+  "ms": 1,
+  "console": [],
+  "wallMs": 1522,
+  "firefoxRssMB": 1590
+ },
+ "api: collage 100k": {
+  "execOk": true,
+  "msJusquaStable": 2578,
+  "len": 100000,
+  "marks": 1417,
+  "cards": 1502,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger1252",
+  "ms": 1005,
+  "lag": {
+   "max": 523,
+   "samples": 159,
+   "over50": 3,
+   "over200": 1,
+   "over1000": 0
+  },
+  "console": [],
+  "wallMs": 2582,
+  "firefoxRssMB": 1657
+ },
+ "api: frappe 100 car. au milieu du texte 100k": {
+  "typingMs": 79990,
+  "msParTouche": 816,
+  "lag": {
+   "max": 1706,
+   "samples": 194,
+   "over50": 193,
+   "over200": 187,
+   "over1000": 2
+  },
+  "insertionCorrecte": true,
+  "len": 100096,
+  "marks": 1417,
+  "cards": 1502,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger1252",
+  "ms": 6,
+  "console": [],
+  "wallMs": 81692,
+  "firefoxRssMB": 2799
+ },
+ "api: 100001 caractères": {
+  "len": 100001,
+  "marks": 0,
+  "cards": 0,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout est correct",
+  "ms": 0,
+  "console": [],
+  "wallMs": 1877,
+  "firefoxRssMB": 1805
+ },
+ "api: frappe rapide 2000 car. dans éditeur vide": {
+  "typingMs": 9590,
+  "valueIdentique": true,
+  "lag": {
+   "max": 33,
+   "samples": 963,
+   "over50": 0,
+   "over200": 0,
+   "over1000": 0
+  },
+  "len": 2000,
+  "marks": 27,
+  "cards": 29,
+  "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "cta": "Tout corriger27",
+  "ms": 371,
+  "console": [],
+  "wallMs": 11515,
+  "firefoxRssMB": 1756
+ },
+ "local: Tout corriger (pièges)": {
+  "avant": {
+   "len": 221,
+   "marks": 11,
+   "cards": 11,
+   "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+   "cta": "Tout corriger11",
+   "ms": 455
+  },
+  "cta": "Tout corriger11",
+  "apres": "😀 Je suis allé a l'école 👨‍👩‍👧‍👦 , c'est une erreurs !\nBien queil soit tard, on continue de travailler.\nIl y a beau coups de problèmes dans ce texte. Aujourd'hui, on a monté de la tour.",
+  "etatApres": {
+   "len": 190,
+   "marks": 1,
+   "cards": 1,
+   "status": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+   "cta": "Tout corriger1",
+   "ms": 0
+  },
+  "ctrlZ": "😀 Je suis aller a l'ecole 👨‍👩‍👧‍👦 , c'est une erreure !\nMalgré qu'il soit tard, on continue de de travailler.\nIl y a beaucoups de problèmes dans ce texte texte . Au jour d'aujourd'hui , on a monté en haut de la tour.",
+  "ctrlZRestaure": true,
+  "console": [],
+  "wallMs": 6767,
+  "firefoxRssMB": 1743
+ }
+}

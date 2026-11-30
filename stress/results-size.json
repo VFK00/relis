@@ -1,0 +1,660 @@
+[
+ {
+  "id": "fr-1k",
+  "ok": true,
+  "ms": 153.9,
+  "n": 19,
+  "len": 1000,
+  "heapDeltaMB": 42.9,
+  "rssMB": 212.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.71,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "ACCORD_NOMBRE",
+    3
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    2
+   ],
+   [
+    "FR_SPELLING_RULE",
+    6
+   ],
+   [
+    "FR_PLEONASME",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    2
+   ],
+   [
+    "FR_REGISTRE",
+    1
+   ],
+   [
+    "FRENCH_ELISION",
+    2
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ]
+  ],
+  "name": "fr-1k"
+ },
+ {
+  "id": "fr-10k",
+  "ok": true,
+  "ms": 48.9,
+  "n": 147,
+  "len": 10000,
+  "heapDeltaMB": 26.1,
+  "rssMB": 221.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.7,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    11
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    20
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    13
+   ],
+   [
+    "FR_REGISTRE",
+    5
+   ],
+   [
+    "FRENCH_ELISION",
+    11
+   ],
+   [
+    "FR_SPELLING_RULE",
+    34
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    10
+   ],
+   [
+    "ACCORD_NOMBRE",
+    5
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    19
+   ],
+   [
+    "FR_PLEONASME",
+    13
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    6
+   ]
+  ],
+  "name": "fr-10k"
+ },
+ {
+  "id": "fr-50k",
+  "ok": true,
+  "ms": 62.3,
+  "n": 739,
+  "len": 50000,
+  "heapDeltaMB": 50,
+  "rssMB": 226.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    104
+   ],
+   [
+    "FR_SPELLING_RULE",
+    167
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    99
+   ],
+   [
+    "FR_REGISTRE",
+    25
+   ],
+   [
+    "FRENCH_ELISION",
+    62
+   ],
+   [
+    "FR_PLEONASME",
+    70
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    37
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    66
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    38
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    43
+   ],
+   [
+    "ACCORD_NOMBRE",
+    28
+   ]
+  ],
+  "name": "fr-50k"
+ },
+ {
+  "id": "fr-100k-paragraphes",
+  "ok": true,
+  "ms": 116.6,
+  "n": 1531,
+  "len": 100000,
+  "heapDeltaMB": 26.5,
+  "rssMB": 260.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.73,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    159
+   ],
+   [
+    "FR_SPELLING_RULE",
+    319
+   ],
+   [
+    "FR_REGISTRE",
+    68
+   ],
+   [
+    "FRENCH_ELISION",
+    146
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    78
+   ],
+   [
+    "FR_PLEONASME",
+    139
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    212
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    62
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    223
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    60
+   ],
+   [
+    "ACCORD_NOMBRE",
+    65
+   ]
+  ],
+  "name": "fr-100k-paragraphes"
+ },
+ {
+  "id": "fr-100k-paragraphes-2e-passage(cache)",
+  "ok": true,
+  "ms": 6.1,
+  "n": 1531,
+  "len": 100000,
+  "heapDeltaMB": 3.1,
+  "rssMB": 260.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.73,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    159
+   ],
+   [
+    "FR_SPELLING_RULE",
+    319
+   ],
+   [
+    "FR_REGISTRE",
+    68
+   ],
+   [
+    "FRENCH_ELISION",
+    146
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    78
+   ],
+   [
+    "FR_PLEONASME",
+    139
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    212
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    62
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    223
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    60
+   ],
+   [
+    "ACCORD_NOMBRE",
+    65
+   ]
+  ],
+  "name": "fr-100k-paragraphes-2e-passage(cache)"
+ },
+ {
+  "id": "fr-100k-un-seul-paragraphe",
+  "ok": true,
+  "ms": 157.7,
+  "n": 1547,
+  "len": 100000,
+  "heapDeltaMB": 36.3,
+  "rssMB": 277.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    126
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    221
+   ],
+   [
+    "FR_PLEONASME",
+    132
+   ],
+   [
+    "FR_SPELLING_RULE",
+    334
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    217
+   ],
+   [
+    "FR_REGISTRE",
+    86
+   ],
+   [
+    "FRENCH_ELISION",
+    155
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    65
+   ],
+   [
+    "ACCORD_NOMBRE",
+    77
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    65
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    69
+   ]
+  ],
+  "name": "fr-100k-un-seul-paragraphe"
+ },
+ {
+  "id": "fr-50k-un-seul-paragraphe",
+  "ok": true,
+  "ms": 54.2,
+  "n": 765,
+  "len": 50000,
+  "heapDeltaMB": 44.7,
+  "rssMB": 276.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    39
+   ],
+   [
+    "FR_SPELLING_RULE",
+    170
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    37
+   ],
+   [
+    "FR_PLEONASME",
+    65
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    98
+   ],
+   [
+    "ACCORD_NOMBRE",
+    42
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    76
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    112
+   ],
+   [
+    "FR_REGISTRE",
+    31
+   ],
+   [
+    "FRENCH_ELISION",
+    63
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    32
+   ]
+  ],
+  "name": "fr-50k-un-seul-paragraphe"
+ },
+ {
+  "id": "fr-25k-un-seul-paragraphe",
+  "ok": true,
+  "ms": 32.4,
+  "n": 388,
+  "len": 25000,
+  "heapDeltaMB": 22.3,
+  "rssMB": 276.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.7,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    48
+   ],
+   [
+    "FR_SPELLING_RULE",
+    80
+   ],
+   [
+    "FR_REGISTRE",
+    19
+   ],
+   [
+    "FRENCH_ELISION",
+    34
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    74
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    19
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    31
+   ],
+   [
+    "FR_PLEONASME",
+    36
+   ],
+   [
+    "ACCORD_NOMBRE",
+    17
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    15
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    15
+   ]
+  ],
+  "name": "fr-25k-un-seul-paragraphe"
+ },
+ {
+  "id": "fr-100001 (limite+1)",
+  "ok": false,
+  "error": "Text exceeds the limit of 100000 characters (it has 100001)",
+  "status": 413,
+  "code": "text_too_long",
+  "name": "fr-100001 (limite+1)"
+ },
+ {
+  "id": "fr-1M (doit être refusé)",
+  "ok": false,
+  "error": "Text exceeds the limit of 100000 characters (it has 1000000)",
+  "status": 413,
+  "code": "text_too_long",
+  "name": "fr-1M (doit être refusé)"
+ },
+ {
+  "id": "MAXLEN=2M fr-1M-paragraphes",
+  "ok": true,
+  "ms": 1152.8,
+  "n": 14964,
+  "len": 1000000,
+  "heapDeltaMB": 36.9,
+  "rssMB": 249.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    2171
+   ],
+   [
+    "FR_SPELLING_RULE",
+    3396
+   ],
+   [
+    "FR_REGISTRE",
+    684
+   ],
+   [
+    "FRENCH_ELISION",
+    1336
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    1946
+   ],
+   [
+    "ACCORD_NOMBRE",
+    692
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1356
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    651
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    676
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    652
+   ],
+   [
+    "FR_PLEONASME",
+    1404
+   ]
+  ],
+  "name": "MAXLEN=2M fr-1M-paragraphes"
+ },
+ {
+  "id": "MAXLEN=2M fr-200k-un-seul-paragraphe",
+  "ok": true,
+  "ms": 202.1,
+  "n": 3106,
+  "len": 200000,
+  "heapDeltaMB": 50.6,
+  "rssMB": 252.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.71,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    684
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    142
+   ],
+   [
+    "FR_AUX_INFINITIF",
+    452
+   ],
+   [
+    "FR_PLEONASME",
+    278
+   ],
+   [
+    "FRENCH_ELISION",
+    263
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    136
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    467
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    256
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    152
+   ],
+   [
+    "ACCORD_NOMBRE",
+    149
+   ],
+   [
+    "FR_REGISTRE",
+    127
+   ]
+  ],
+  "name": "MAXLEN=2M fr-200k-un-seul-paragraphe"
+ }
+]

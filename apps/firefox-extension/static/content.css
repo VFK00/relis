@@ -1,0 +1,151 @@
+/*
+ * Styles de l'interface injectée. Ajoutés par le manifeste (feuille d'extension : non bloquée
+ * par la CSP de la page). Préfixe .relis- et !important pour résister aux styles du site.
+ */
+.relis-root {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  z-index: 2147483646 !important;
+  pointer-events: none !important;
+}
+/* Calque ancré au document : suit le défilement de la page sans repeinture (défilement asynchrone Gecko). */
+.relis-root-page {
+  position: absolute !important;
+}
+.relis-root * {
+  box-sizing: border-box !important;
+}
+.relis-mirror {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  z-index: -1 !important;
+}
+.relis-layer {
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  pointer-events: none !important;
+}
+.relis-underline {
+  position: absolute !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+  pointer-events: none !important;
+  background: var(--relis-color) !important;
+  opacity: 0.9 !important;
+}
+.relis-g-spelling { --relis-color: #e0464e; --relis-soft: #fdeced; }
+.relis-g-grammar { --relis-color: #e8930c; --relis-soft: #fff3df; }
+.relis-g-punctuation { --relis-color: #2b7de9; --relis-soft: #e7f0fd; }
+.relis-g-style { --relis-color: #8b4fc8; --relis-soft: #f3ebfb; }
+
+.relis-badge {
+  position: absolute !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  font: 700 11px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  color: #fff !important;
+  background: #3157d5 !important;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.25) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  transition: transform 120ms ease !important;
+}
+.relis-badge:hover { transform: scale(1.12) !important; }
+.relis-badge-ok { background: #16955a !important; }
+.relis-badge-alert { background: var(--relis-color) !important; }
+.relis-badge-error { background: #6b7385 !important; }
+.relis-badge-busy {
+  background: #fff !important;
+  border: 2px solid #c7d2fe !important;
+  border-top-color: #3157d5 !important;
+  animation: relis-spin 0.8s linear infinite !important;
+}
+@keyframes relis-spin { to { transform: rotate(360deg); } }
+
+.relis-popover {
+  position: absolute !important;
+  max-height: min(420px, 70vh) !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+  background: #fff !important;
+  color: #1d2433 !important;
+  border: 1px solid #e3e7ee !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px -8px rgba(16, 24, 40, 0.22), 0 4px 10px -4px rgba(16, 24, 40, 0.12) !important;
+  pointer-events: auto !important;
+  font: 400 13.5px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  text-align: left !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+.relis-popover-title {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  color: #6b7385 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  margin: 0 0 8px 2px !important;
+}
+.relis-popover-head { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; margin: 0 0 10px !important; }
+.relis-popover-head .relis-popover-title { margin: 0 0 0 2px !important; }
+.relis-btn-all {
+  background: linear-gradient(135deg, #3157d5, #6a4fd8) !important;
+  color: #fff !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 4px 12px -4px rgba(49, 87, 213, 0.55) !important;
+  transition: transform 120ms ease, box-shadow 120ms ease !important;
+}
+.relis-btn-all:hover { transform: translateY(-1px) !important; box-shadow: 0 6px 16px -4px rgba(49, 87, 213, 0.6) !important; }
+.relis-btn-ghost { color: #3157d5 !important; padding: 4px 8px !important; }
+.relis-btn-ghost:hover { background: #edf1fe !important; }
+.relis-toast { display: flex !important; align-items: center !important; gap: 10px !important; padding: 8px 8px 8px 12px !important; animation: relis-pop 180ms ease-out !important; }
+.relis-toast-icon { display: grid !important; place-items: center !important; width: 22px !important; height: 22px !important; border-radius: 999px !important; background: #e4f6ec !important; color: #16955a !important; font-weight: 700 !important; font-size: 12px !important; flex: none !important; }
+.relis-toast-text { flex: 1 !important; font-weight: 600 !important; font-size: 13px !important; }
+@keyframes relis-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.relis-open-editor { display: block !important; margin: -4px 0 10px 2px !important; color: #3157d5 !important; font-weight: 600 !important; }
+.relis-card { display: block !important; padding: 2px !important; }
+.relis-card + .relis-card { border-top: 1px solid #e3e7ee !important; margin-top: 10px !important; padding-top: 12px !important; }
+.relis-card-clickable { cursor: pointer !important; border-radius: 8px !important; }
+.relis-card-clickable:hover { background: #f3f5f9 !important; }
+.relis-card-head { display: flex !important; align-items: center !important; gap: 8px !important; }
+.relis-dot { width: 8px !important; height: 8px !important; border-radius: 999px !important; background: var(--relis-color) !important; flex: none !important; }
+.relis-title { font-weight: 600 !important; font-size: 13px !important; flex: 1 !important; color: #1d2433 !important; }
+.relis-group { font-size: 10.5px !important; font-weight: 600 !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; color: var(--relis-color) !important; }
+.relis-message { margin: 8px 0 0 !important; color: #3d4658 !important; font-size: 13px !important; line-height: 1.5 !important; }
+.relis-context { margin: 6px 0 0 !important; }
+.relis-orig { background: var(--relis-soft) !important; color: #1d2433 !important; padding: 0 3px !important; border-radius: 3px !important; font-weight: 500 !important; }
+.relis-replacements { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; margin-top: 10px !important; }
+.relis-btn {
+  all: unset !important;
+  cursor: pointer !important;
+  padding: 5px 11px !important;
+  border-radius: 8px !important;
+  font: 600 13px/1.3 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  white-space: pre !important;
+}
+.relis-btn-primary { background: #3157d5 !important; color: #fff !important; }
+.relis-btn-primary:hover { background: #2443a8 !important; }
+.relis-actions { display: flex !important; flex-wrap: wrap !important; gap: 14px !important; margin-top: 10px !important; padding-top: 8px !important; border-top: 1px solid #e3e7ee !important; }
+.relis-link {
+  all: unset !important;
+  cursor: pointer !important;
+  color: #6b7385 !important;
+  font: 500 12.5px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+}
+.relis-link:hover { color: #1d2433 !important; text-decoration: underline !important; }

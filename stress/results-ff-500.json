@@ -1,0 +1,35 @@
+{
+ "premier": "{\"badge\":\"3\",\"cls\":\"relis-badge relis-badge-alert relis-g-grammar\",\"title\":\"Relis : 3 suggestions\",\"count\":3,\"lines\":3,\"overlayNodes\":6}",
+ "apresFocus": {
+  "withBadge": 1,
+  "withCount": 1,
+  "sumCount": 3,
+  "busy": 0,
+  "errors": 0,
+  "overlayNodes": 6,
+  "mirrors": 1,
+  "visibleBadges": 1
+ },
+ "focusMs": 20249,
+ "lagFocus": {
+  "max": 29,
+  "samples": 1989,
+  "over50": 0,
+  "over200": 0
+ },
+ "scroll200FramesMs": 3303,
+ "lagScroll": {
+  "max": 2,
+  "samples": 325,
+  "over50": 0,
+  "over200": 0
+ },
+ "rssAvant": 1163,
+ "rssApres": 1281,
+ "ceCorrige": "<p>Je suis <b>allé</b>a l'<i>école</i> 😀 . C'est une <a href=\"#x\">erreurs</a>!</p><p><b>Aujourd'hui</b>, il faut que tu <u>fais</u> attention.</p><p>Bien que<span style=\"color:red\">il</span> soit tard, texte.</p><ul><li>Une erreurs</li><li>Deux erreurs</li></ul>",
+ "ceApres12CtrlZ": "<p>Je suis <b>aller</b> a l'<i>ecole</i> 😀 . C'est une <a href=\"#x\">erreure</a> !</p><p><b>Au jour</b> d'aujourd'hui , il faut que tu <u>fais</u> attention.</p><p>Malgré <span style=\"color:red\">qu'il</span> soit tard , texte <b>texte</b>.</p><ul><li>une erreure</li><li>deux  erreure</li></ul>",
+ "ctrlZRestaure": true,
+ "uneCorrectionBouton": "allé",
+ "uneCorrectionHTML": "<p>Je suis <b>allé</b>a la plage.</p>",
+ "console": []
+}

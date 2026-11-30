@@ -1,0 +1,121 @@
+import net from 'node:net';
+const BASE = process.env.BASE ?? 'http://127.0.0.1:18010';
+const out = [];
+async function req(name, path, init = {}) {
+  const t0 = performance.now();
+  try {
+    const r = await fetch(BASE + path, init);
+    const body = await r.text();
+    const row = { name, status: r.status, ms: Math.round(performance.now() - t0), ctype: r.headers.get('content-type'), acao: r.headers.get('access-control-allow-origin'), body: body.slice(0, 160) };
+    out.push(row); console.log(JSON.stringify(row));
+    return { r, body };
+  } catch (e) { const row = { name, error: String(e.cause?.code ?? e.message), ms: Math.round(performance.now() - t0) }; out.push(row); console.log(JSON.stringify(row)); }
+}
+const form = (o) => ({ method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() });
+const json = (o) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: typeof o === 'string' ? o : JSON.stringify(o) });
+await req('form ok', '/v2/check', form({ text: "Je suis aller a l'ecole!", language: 'fr-FR' }));
+await req('json ok', '/v2/check', json({ text: "Je suis aller a l'ecole!", language: 'fr-FR' }));
+await req('GET ok', '/v2/check?text=' + encodeURIComponent('Il faut que tu fais'), {});
+await req('GET sans language', '/v2/check?text=abc');
+await req('json cassé', '/v2/check', json('{"text": "abc", "language": '));
+await req('json tableau', '/v2/check', json('[1,2,3]'));
+await req('json null', '/v2/check', json('null'));
+await req('json chaîne', '/v2/check', json('"texte"'));
+await req('json text=nombre', '/v2/check', json({ text: 12345, language: 'fr-FR' }));
+await req('json text=objet', '/v2/check', json({ text: { a: 1 }, language: 'fr-FR' }));
+await req('json text=tableau', '/v2/check', json({ text: ['a', 'b'], language: 'fr-FR' }));
+await req('json text=tableau vide', '/v2/check', json({ text: [], language: 'fr-FR' }));
+await req('json text=tableau de nombres', '/v2/check', json({ text: [1], language: 'fr-FR' }));
+await req('json language=tableau', '/v2/check', json({ text: 'abc', language: ['fr-FR'] }));
+await req('json language=objet', '/v2/check', json({ text: 'abc', language: { a: 1 } }));
+await req('json language=nombre', '/v2/check', json({ text: 'abc', language: 42 }));
+await req('json __proto__', '/v2/check', json('{"text":"abc","language":"fr-FR","__proto__":{"enabledOnly":true}}'));
+await req('json constructor.prototype', '/v2/check', json('{"text":"abc","language":"fr-FR","constructor":{"prototype":{"x":1}}}'));
+await req('texte vide', '/v2/check', form({ text: '', language: 'fr-FR' }));
+await req('texte espaces', '/v2/check', form({ text: '    ', language: 'fr-FR' }));
+await req('sans text', '/v2/check', form({ language: 'fr-FR' }));
+await req('sans rien', '/v2/check', form({}));
+await req('sans content-type', '/v2/check', { method: 'POST', body: 'text=abc&language=fr' });
+await req('content-type text/plain', '/v2/check', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: 'text=abc&language=fr' });
+await req('content-type multipart', '/v2/check', { method: 'POST', body: (() => { const f = new FormData(); f.append('text', 'abc'); f.append('language', 'fr'); return f; })() });
+await req('language inconnue xx', '/v2/check', form({ text: 'abc', language: 'xx-YY' }));
+await req('language klingon', '/v2/check', form({ text: 'abc', language: 'tlh' }));
+await req('language vide', '/v2/check', form({ text: 'abc', language: '' }));
+await req('language "-"', '/v2/check', form({ text: 'abc', language: '-' }));
+await req('language "_"', '/v2/check', form({ text: 'abc', language: '___' }));
+await req('language fr-LU', '/v2/check', form({ text: 'abc', language: 'fr-LU' }));
+await req('language FR_fr', '/v2/check', form({ text: 'abc', language: 'FR_fr' }));
+await req('language auto texte vide', '/v2/check', form({ text: '', language: 'auto' }));
+await req('language auto chiffres', '/v2/check', form({ text: '12345', language: 'auto' }));
+await req('language auto preferredVariants=xx', '/v2/check', form({ text: 'hello', language: 'auto', preferredVariants: 'xx-YY' }));
+await req('preferredVariants invalide', '/v2/check', form({ text: 'hello', language: 'en', preferredVariants: 'zz,,,' }));
+await req('level invalide', '/v2/check', form({ text: 'abc', language: 'fr', level: 'ultra' }));
+await req('level picky', '/v2/check', form({ text: "C'est l'été \"quoi\" - ok", language: 'fr', level: 'picky' }));
+await req('enabledOnly sans règles', '/v2/check', form({ text: 'abc', language: 'fr', enabledOnly: 'true' }));
+await req('enabledOnly règle inexistante', '/v2/check', form({ text: 'Je suis aller', language: 'fr', enabledOnly: 'true', enabledRules: 'NOPE' }));
+await req('disabledRules 10k', '/v2/check', form({ text: 'abc', language: 'fr', disabledRules: Array.from({ length: 10000 }, (_, i) => 'R' + i).join(',') }));
+await req('data annotation ok', '/v2/check', form({ data: JSON.stringify({ annotation: [{ text: 'Je suis ' }, { markup: '<b>' }, { text: 'aller' }, { markup: '</b>' }, { text: " a l'ecole" }] }), language: 'fr' }));
+await req('data JSON cassé', '/v2/check', form({ data: '{"annotation":[', language: 'fr' }));
+await req('data annotation vide', '/v2/check', form({ data: '{"annotation":[]}', language: 'fr' }));
+await req('data annotation objet', '/v2/check', form({ data: '{"annotation":{}}', language: 'fr' }));
+await req('data entrée nulle', '/v2/check', form({ data: '{"annotation":[null]}', language: 'fr' }));
+await req('data markup interpretAs nombre', '/v2/check', form({ data: '{"annotation":[{"markup":"<br>","interpretAs":5},{"text":"erreure"}]}', language: 'fr' }));
+await req('data markup interpretAs objet', '/v2/check', form({ data: '{"annotation":[{"markup":"<br>","interpretAs":{"a":1}},{"text":"erreure"}]}', language: 'fr' }));
+await req('data + text', '/v2/check', form({ data: '{"annotation":[{"text":"erreure"}]}', text: 'autre', language: 'fr' }));
+await req('data JSON objet direct (json body)', '/v2/check', json({ data: { annotation: [{ text: 'erreure' }] }, language: 'fr' }));
+await req('data interpretAs 200k (expansion)', '/v2/check', json({ data: { annotation: [{ markup: '<x>', interpretAs: 'a '.repeat(60000) }] }, language: 'fr' }));
+await req('text duplicates form (text=a&text=b)', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'text=erreure&text=autre&language=fr' });
+await req('form encodage % cassé', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'text=%E9%ZZ%&language=fr' });
+await req('form latin1 %E9', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'text=%E9cole&language=fr' });
+await req('form charset=iso-8859-1', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded; charset=iso-8859-1' }, body: Buffer.from('text=\xe9cole erreure&language=fr', 'latin1') });
+await req('texte avec \\0', '/v2/check', form({ text: 'abc\u0000def erreure', language: 'fr' }));
+await req('surrogate isolé json', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"text":"\\ud83d erreure \\ude00","language":"fr"}' });
+await req('100000 car. exact', '/v2/check', json({ text: 'a '.repeat(50000), language: 'fr' }));
+await req('100001 car.', '/v2/check', json({ text: 'a '.repeat(50000) + 'b', language: 'fr' }));
+await req('GET texte 100k query', '/v2/check?language=fr&text=' + encodeURIComponent('erreure '.repeat(12000)));
+await req('5 Mo JSON', '/v2/check', json({ text: 'a'.repeat(5_000_000), language: 'fr' }));
+await req('50 Mo form', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'language=fr&text=' + 'a'.repeat(50_000_000) });
+await req('50 Mo JSON', '/v2/check', json('{"language":"fr","text":"' + 'a'.repeat(50_000_000) + '"}'));
+await req('JSON profond 100k niveaux', '/v2/check', json('{"text":"a","language":"fr","x":' + '['.repeat(100000) + ']'.repeat(100000) + '}'));
+await req('JSON 900k petites clés', '/v2/check', json('{' + Array.from({ length: 60000 }, (_, i) => `"k${i}":1`).join(',') + ',"text":"a","language":"fr"}'));
+await req('form 100k paramètres', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: Array.from({ length: 100000 }, (_, i) => `k${i}=1`).join('&') + '&text=a&language=fr' });
+await req('form même clé 100k fois', '/v2/check', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'language=fr&' + Array.from({ length: 100000 }, () => `text=a`).join('&') });
+await req('languages', '/v2/languages');
+await req('rules fr', '/v2/rules?language=fr');
+await req('rules inconnue', '/v2/rules?language=xx');
+await req('rules sans', '/v2/rules');
+await req('words sans user', '/v2/words');
+await req('words add espace', '/v2/words/add', form({ username: 'u', word: 'a b' }));
+await req('words add 101', '/v2/words/add', form({ username: 'u', word: 'a'.repeat(101) }));
+await req('words add ok', '/v2/words/add', form({ username: 'u', word: 'erreure' }));
+await req('check avec username (mot perso)', '/v2/check', form({ text: 'erreure', language: 'fr', username: 'u' }));
+await req('words add username 1Mo', '/v2/words/add', form({ username: 'x'.repeat(900000), word: 'abc' }));
+await req('words add __proto__', '/v2/words/add', form({ username: '__proto__', word: 'abc' }));
+await req('words list __proto__', '/v2/words?username=__proto__');
+await req('PUT /v2/check', '/v2/check', { method: 'PUT', body: 'x' });
+await req('DELETE /v2/check', '/v2/check', { method: 'DELETE' });
+await req('route inconnue', '/v3/whatever');
+await req('path traversal', '/../../etc/passwd');
+// CORS
+for (const origin of ['http://localhost:5173', 'https://evil.example', 'moz-extension://abcd-1234', 'null', 'http://localhost.evil.com', 'http://127.0.0.1:18010', 'moz-extension://../x', 'http://[::1]:80']) {
+  await req(`CORS POST Origin ${origin}`, '/v2/check', { ...form({ text: 'abc', language: 'fr' }), headers: { 'content-type': 'application/x-www-form-urlencoded', origin } });
+}
+await req('CORS preflight evil', '/v2/check', { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' } });
+await req('CORS preflight localhost', '/v2/check', { method: 'OPTIONS', headers: { origin: 'http://localhost:3000', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' } });
+// HTTP brut
+async function raw(name, payload, wait = 1500) {
+  return new Promise((resolve) => {
+    const s = net.connect(18010, '127.0.0.1'); let data = '';
+    s.on('data', (d) => (data += d)); s.on('error', (e) => { console.log(JSON.stringify({ name, error: e.code })); resolve(); });
+    s.write(payload);
+    setTimeout(() => { const row = { name, raw: data.split('\r\n')[0] || '(rien)' }; out.push(row); console.log(JSON.stringify(row)); s.destroy(); resolve(); }, wait);
+  });
+}
+await raw('content-length mensonger (trop grand)', 'POST /v2/check HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 1000\r\n\r\n{"text":"a","language":"fr"}', 3000);
+await raw('content-length mensonger (trop petit)', 'POST /v2/check HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 5\r\n\r\n{"text":"a","language":"fr"}');
+await raw('chunked invalide', 'POST /v2/check HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\n\r\nZZ\r\nabc\r\n0\r\n\r\n');
+await raw('requête HTTP poubelle', 'GARBAGE\r\n\r\n');
+await raw('en-tête énorme 100k', 'GET /health HTTP/1.1\r\nHost: x\r\nX-Big: ' + 'a'.repeat(100000) + '\r\n\r\n');
+const h = await req('health après tout', '/health');
+const { writeFileSync } = await import('node:fs');
+writeFileSync('results-api-malformed.json', JSON.stringify(out, null, 1));

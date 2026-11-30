@@ -1,0 +1,44 @@
+# Démarrage local en une commande :  docker compose up --build
+#   API     → http://localhost:8010  (POST /v2/check, GET /v2/languages)
+#   Éditeur → http://localhost:8080
+# Avec Redis (cache partagé) :  docker compose --profile redis up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    ports:
+      - "8010:8010"
+    environment:
+      PORT: "8010"
+      HOST: "0.0.0.0"
+      MAX_TEXT_LENGTH: "100000"
+      PRELOAD_LANGUAGES: "fr-FR,en-US"
+      # Origines autorisées en plus de localhost et des extensions (séparées par des virgules) :
+      CORS_ORIGINS: "http://localhost:8080"
+      # Décommentez pour le cache Redis (profil « redis ») :
+      # REDIS_URL: "redis://redis:6379"
+      # Adaptateur de style LLM optionnel (API compatible OpenAI, ex. Ollama) :
+      # LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+      # LLM_MODEL: "llama3.1"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8010/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]

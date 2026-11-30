@@ -1,0 +1,19 @@
+node_modules/
+dist/
+packages/engine/dictionaries/
+apps/firefox-extension/dist/
+*.xpi
+*.zip
+.env
+data/
+
+# Copies figées et journaux du stress test (régénérables)
+stress/ext-dist/
+stress/web-dist/
+stress/*.log
+
+# Divers
+*.log
+.DS_Store
+.vscode/
+.idea/

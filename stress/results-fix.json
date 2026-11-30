@@ -1,0 +1,6715 @@
+[
+ {
+  "id": "fr: Je suis aller a l'ecole hier matin avec mes amis.",
+  "ok": true,
+  "ms": 68.7,
+  "n": 2,
+  "len": 49,
+  "heapDeltaMB": 13.6,
+  "rssMB": 187.1,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 18,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé a l'école hier matin avec mes amis."
+   }
+  ],
+  "name": "fr: Je suis aller a l'ecole hier matin avec mes amis."
+ },
+ {
+  "id": "fr(safe): Je suis aller a l'ecole hier matin avec mes amis.",
+  "ok": true,
+  "ms": 0.7,
+  "n": 2,
+  "len": 49,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Je suis aller a l'ecole hier matin avec mes amis."
+ },
+ {
+  "id": "fr: Les enfant jouent dans le jardin pendant que leur parents discutent.",
+  "ok": true,
+  "ms": 2.1,
+  "n": 1,
+  "len": 68,
+  "heapDeltaMB": -0.1,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.67,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ACCORD_NOMBRE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 4,
+    "len": 6,
+    "cov": "enfant",
+    "repl": [
+     "enfants"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Les enfants jouent dans le jardin pendant que leur parents discutent."
+   }
+  ],
+  "name": "fr: Les enfant jouent dans le jardin pendant que leur parents discutent."
+ },
+ {
+  "id": "fr(safe): Les enfant jouent dans le jardin pendant que leur parents discutent.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 68,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.67,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ACCORD_NOMBRE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Les enfant jouent dans le jardin pendant que leur parents discutent."
+ },
+ {
+  "id": "fr: Il faut que tu fais attention a ce que tu dis.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 0,
+  "len": 46,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.6,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Il faut que tu fais attention a ce que tu dis."
+ },
+ {
+  "id": "fr(safe): Il faut que tu fais attention a ce que tu dis.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 46,
+  "heapDeltaMB": 0,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.6,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Il faut que tu fais attention a ce que tu dis."
+ },
+ {
+  "id": "fr: Nous avons manger des pommes et des poires toute la journée.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 1,
+  "len": 60,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 11,
+    "len": 6,
+    "cov": "manger",
+    "repl": [
+     "mangé"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Nous avons mangé des pommes et des poires toute la journée."
+   }
+  ],
+  "name": "fr: Nous avons manger des pommes et des poires toute la journée."
+ },
+ {
+  "id": "fr(safe): Nous avons manger des pommes et des poires toute la journée.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 1,
+  "len": 60,
+  "heapDeltaMB": 0,
+  "rssMB": 187.5,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Nous avons manger des pommes et des poires toute la journée."
+ },
+ {
+  "id": "fr: Malgré que il pleuvait, nous sommes sortis faire une promenade.",
+  "ok": true,
+  "ms": 2.9,
+  "n": 2,
+  "len": 63,
+  "heapDeltaMB": 0.1,
+  "rssMB": 187.7,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.85,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_REGISTRE",
+    1
+   ],
+   [
+    "FRENCH_ELISION",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_REGISTRE",
+    "off": 0,
+    "len": 10,
+    "cov": "Malgré que",
+    "repl": [
+     "Bien que",
+     "Quoique"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FRENCH_ELISION",
+    "off": 7,
+    "len": 6,
+    "cov": "que il",
+    "repl": [
+     "qu'il"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 1,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     }
+    ],
+    "text": "Malgré qu'il pleuvait, nous sommes sortis faire une promenade."
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     }
+    ],
+    "text": "Bien queil pleuvait, nous sommes sortis faire une promenade."
+   },
+   {
+    "it": 2,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Bien quel pleuvait, nous sommes sortis faire une promenade."
+   }
+  ],
+  "name": "fr: Malgré que il pleuvait, nous sommes sortis faire une promenade."
+ },
+ {
+  "id": "fr(safe): Malgré que il pleuvait, nous sommes sortis faire une promenade.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 2,
+  "len": 63,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.85,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_REGISTRE",
+    1
+   ],
+   [
+    "FRENCH_ELISION",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     }
+    ],
+    "text": "Malgré qu'il pleuvait, nous sommes sortis faire une promenade."
+   }
+  ],
+  "name": "fr(safe): Malgré que il pleuvait, nous sommes sortis faire une promenade."
+ },
+ {
+  "id": "fr: C'est une erreure que beaucoup de gens font sans s'en rendre compte.",
+  "ok": true,
+  "ms": 31.9,
+  "n": 1,
+  "len": 68,
+  "heapDeltaMB": 12.5,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.79,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 10,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "C'est une erreurs que beaucoup de gens font sans s'en rendre compte."
+   }
+  ],
+  "name": "fr: C'est une erreure que beaucoup de gens font sans s'en rendre compte."
+ },
+ {
+  "id": "fr(safe): C'est une erreure que beaucoup de gens font sans s'en rendre compte.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 68,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.79,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): C'est une erreure que beaucoup de gens font sans s'en rendre compte."
+ },
+ {
+  "id": "fr: Elle a acheter une nouvelle voiture la semaine dernière.",
+  "ok": true,
+  "ms": 2.1,
+  "n": 1,
+  "len": 56,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 7,
+    "len": 7,
+    "cov": "acheter",
+    "repl": [
+     "acheté"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Elle a acheté une nouvelle voiture la semaine dernière."
+   }
+  ],
+  "name": "fr: Elle a acheter une nouvelle voiture la semaine dernière."
+ },
+ {
+  "id": "fr(safe): Elle a acheter une nouvelle voiture la semaine dernière.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 56,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Elle a acheter une nouvelle voiture la semaine dernière."
+ },
+ {
+  "id": "fr: Le chat dort sur le canapé , il a l'air très fatigué.",
+  "ok": true,
+  "ms": 2.1,
+  "n": 1,
+  "len": 53,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 26,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le chat dort sur le canapé, il a l'air très fatigué."
+   }
+  ],
+  "name": "fr: Le chat dort sur le canapé , il a l'air très fatigué."
+ },
+ {
+  "id": "fr(safe): Le chat dort sur le canapé , il a l'air très fatigué.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 53,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le chat dort sur le canapé, il a l'air très fatigué."
+   }
+  ],
+  "name": "fr(safe): Le chat dort sur le canapé , il a l'air très fatigué."
+ },
+ {
+  "id": "fr: Quand est-ce que tu viens nous voir ?",
+  "ok": true,
+  "ms": 2.1,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Quand est-ce que tu viens nous voir ?"
+ },
+ {
+  "id": "fr(safe): Quand est-ce que tu viens nous voir ?",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Quand est-ce que tu viens nous voir ?"
+ },
+ {
+  "id": "fr: Au jour d'aujourd'hui, la technologie évolue très rapidement.",
+  "ok": true,
+  "ms": 2.3,
+  "n": 1,
+  "len": 61,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_PLEONASME",
+    "off": 0,
+    "len": 21,
+    "cov": "Au jour d'aujourd'hui",
+    "repl": [
+     "Aujourd'hui"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Aujourd'hui, la technologie évolue très rapidement."
+   }
+  ],
+  "name": "fr: Au jour d'aujourd'hui, la technologie évolue très rapidement."
+ },
+ {
+  "id": "fr(safe): Au jour d'aujourd'hui, la technologie évolue très rapidement.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 61,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Au jour d'aujourd'hui, la technologie évolue très rapidement."
+ },
+ {
+  "id": "fr: Ils se sont rendus compte de leur erreur trop tard.",
+  "ok": true,
+  "ms": 1.8,
+  "n": 0,
+  "len": 51,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.67,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Ils se sont rendus compte de leur erreur trop tard."
+ },
+ {
+  "id": "fr(safe): Ils se sont rendus compte de leur erreur trop tard.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 51,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.67,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Ils se sont rendus compte de leur erreur trop tard."
+ },
+ {
+  "id": "fr: Je vous prie d'agréer mes salutations distinguées.",
+  "ok": true,
+  "ms": 1.8,
+  "n": 0,
+  "len": 50,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Je vous prie d'agréer mes salutations distinguées."
+ },
+ {
+  "id": "fr(safe): Je vous prie d'agréer mes salutations distinguées.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 50,
+  "heapDeltaMB": 0,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Je vous prie d'agréer mes salutations distinguées."
+ },
+ {
+  "id": "fr: Il y a beaucoups de problèmes dans ce texte texte.",
+  "ok": true,
+  "ms": 48,
+  "n": 2,
+  "len": 50,
+  "heapDeltaMB": 15.6,
+  "rssMB": 188.9,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.53,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 7,
+    "len": 9,
+    "cov": "beaucoups",
+    "repl": [
+     "beau coups",
+     "beaucoup"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 38,
+    "len": 11,
+    "cov": "texte texte",
+    "repl": [
+     "texte"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il y a beau coups de problèmes dans ce texte."
+   }
+  ],
+  "name": "fr: Il y a beaucoups de problèmes dans ce texte texte."
+ },
+ {
+  "id": "fr(safe): Il y a beaucoups de problèmes dans ce texte texte.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 2,
+  "len": 50,
+  "heapDeltaMB": 0,
+  "rssMB": 188.3,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.53,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "beaucoups",
+      "repl": [
+       "beau coups",
+       "beaucoup"
+      ]
+     }
+    ],
+    "text": "Il y a beaucoups de problèmes dans ce texte."
+   }
+  ],
+  "name": "fr(safe): Il y a beaucoups de problèmes dans ce texte texte."
+ },
+ {
+  "id": "fr: La réunion a été reporté a une date ultérieure.",
+  "ok": true,
+  "ms": 0.8,
+  "n": 0,
+  "len": 47,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: La réunion a été reporté a une date ultérieure."
+ },
+ {
+  "id": "fr(safe): La réunion a été reporté a une date ultérieure.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 47,
+  "heapDeltaMB": 0,
+  "rssMB": 189.6,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): La réunion a été reporté a une date ultérieure."
+ },
+ {
+  "id": "fr: On a monté en haut de la tour Eiffel pour voir Paris.",
+  "ok": true,
+  "ms": 1.9,
+  "n": 1,
+  "len": 53,
+  "heapDeltaMB": 0.2,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.48,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_PLEONASME",
+    "off": 5,
+    "len": 13,
+    "cov": "monté en haut",
+    "repl": [
+     "monté"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "On a monté de la tour Eiffel pour voir Paris."
+   }
+  ],
+  "name": "fr: On a monté en haut de la tour Eiffel pour voir Paris."
+ },
+ {
+  "id": "fr(safe): On a monté en haut de la tour Eiffel pour voir Paris.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 53,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.48,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): On a monté en haut de la tour Eiffel pour voir Paris."
+ },
+ {
+  "id": "fr: Ces livres sont tres interessants mais un peu long.",
+  "ok": true,
+  "ms": 42.3,
+  "n": 2,
+  "len": 51,
+  "heapDeltaMB": 14.7,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 16,
+    "len": 4,
+    "cov": "tres",
+    "repl": [
+     "très",
+     "tees",
+     "tris"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 21,
+    "len": 12,
+    "cov": "interessants",
+    "repl": [
+     "intéressants"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ces livres sont très intéressants mais un peu long."
+   }
+  ],
+  "name": "fr: Ces livres sont tres interessants mais un peu long."
+ },
+ {
+  "id": "fr(safe): Ces livres sont tres interessants mais un peu long.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 2,
+  "len": 51,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Ces livres sont tres interessants mais un peu long."
+ },
+ {
+  "id": "fr: Si j'aurais su, je ne serais pas venu.",
+  "ok": true,
+  "ms": 1.8,
+  "n": 0,
+  "len": 38,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.81,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Si j'aurais su, je ne serais pas venu."
+ },
+ {
+  "id": "fr(safe): Si j'aurais su, je ne serais pas venu.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 38,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.81,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Si j'aurais su, je ne serais pas venu."
+ },
+ {
+  "id": "fr: Les résultats sont plus meilleurs que prévu.",
+  "ok": true,
+  "ms": 1.9,
+  "n": 0,
+  "len": 44,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.63,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Les résultats sont plus meilleurs que prévu."
+ },
+ {
+  "id": "fr(safe): Les résultats sont plus meilleurs que prévu.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 44,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.63,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Les résultats sont plus meilleurs que prévu."
+ },
+ {
+  "id": "fr: Il est parti sans dire au revoir à personne.",
+  "ok": true,
+  "ms": 1.8,
+  "n": 0,
+  "len": 44,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Il est parti sans dire au revoir à personne."
+ },
+ {
+  "id": "fr(safe): Il est parti sans dire au revoir à personne.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 44,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Il est parti sans dire au revoir à personne."
+ },
+ {
+  "id": "fr: Voici le rapport que vous m'avez demandé , veuillez le relire.",
+  "ok": true,
+  "ms": 1.9,
+  "n": 1,
+  "len": 62,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.66,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 40,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Voici le rapport que vous m'avez demandé, veuillez le relire."
+   }
+  ],
+  "name": "fr: Voici le rapport que vous m'avez demandé , veuillez le relire."
+ },
+ {
+  "id": "fr(safe): Voici le rapport que vous m'avez demandé , veuillez le relire.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 62,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.66,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Voici le rapport que vous m'avez demandé, veuillez le relire."
+   }
+  ],
+  "name": "fr(safe): Voici le rapport que vous m'avez demandé , veuillez le relire."
+ },
+ {
+  "id": "fr: Je pense que c'est une bonne idée, mais il faudrait vérifier.",
+  "ok": true,
+  "ms": 1.4,
+  "n": 0,
+  "len": 61,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Je pense que c'est une bonne idée, mais il faudrait vérifier."
+ },
+ {
+  "id": "fr(safe): Je pense que c'est une bonne idée, mais il faudrait vérifier.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 61,
+  "heapDeltaMB": 0,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.88,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Je pense que c'est une bonne idée, mais il faudrait vérifier."
+ },
+ {
+  "id": "fr: les élèves ont rendus leurs devoirs en retard.",
+  "ok": true,
+  "ms": 1.5,
+  "n": 1,
+  "len": 46,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.68,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 3,
+    "cov": "les",
+    "repl": [
+     "Les"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Les élèves ont rendus leurs devoirs en retard."
+   }
+  ],
+  "name": "fr: les élèves ont rendus leurs devoirs en retard."
+ },
+ {
+  "id": "fr(safe): les élèves ont rendus leurs devoirs en retard.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 46,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.68,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Les élèves ont rendus leurs devoirs en retard."
+   }
+  ],
+  "name": "fr(safe): les élèves ont rendus leurs devoirs en retard."
+ },
+ {
+  "id": "fr: Ça fait longtemps que on ne s'est pas vus!",
+  "ok": true,
+  "ms": 2.1,
+  "n": 2,
+  "len": 42,
+  "heapDeltaMB": 0.1,
+  "rssMB": 188.2,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FRENCH_ELISION",
+    "off": 18,
+    "len": 6,
+    "cov": "que on",
+    "repl": [
+     "qu'on"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 41,
+    "len": 1,
+    "cov": "!",
+    "repl": [
+     " !"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ça fait longtemps qu'on ne s'est pas vus !"
+   }
+  ],
+  "name": "fr: Ça fait longtemps que on ne s'est pas vus!"
+ },
+ {
+  "id": "fr(safe): Ça fait longtemps que on ne s'est pas vus!",
+  "ok": true,
+  "ms": 0.4,
+  "n": 2,
+  "len": 42,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_ELISION",
+    1
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ça fait longtemps qu'on ne s'est pas vus !"
+   }
+  ],
+  "name": "fr(safe): Ça fait longtemps que on ne s'est pas vus!"
+ },
+ {
+  "id": "fr: Elle m'a dit qu'elle viendrait demain soir.",
+  "ok": true,
+  "ms": 1.7,
+  "n": 0,
+  "len": 43,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Elle m'a dit qu'elle viendrait demain soir."
+ },
+ {
+  "id": "fr(safe): Elle m'a dit qu'elle viendrait demain soir.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 43,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Elle m'a dit qu'elle viendrait demain soir."
+ },
+ {
+  "id": "fr: Le gouvernement a annoncé de nouvelles mesures économiques.",
+  "ok": true,
+  "ms": 1.3,
+  "n": 0,
+  "len": 59,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.44,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Le gouvernement a annoncé de nouvelles mesures économiques."
+ },
+ {
+  "id": "fr(safe): Le gouvernement a annoncé de nouvelles mesures économiques.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 59,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.44,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Le gouvernement a annoncé de nouvelles mesures économiques."
+ },
+ {
+  "id": "fr: Ils ont manger, boire et dormir.",
+  "ok": true,
+  "ms": 2.4,
+  "n": 1,
+  "len": 32,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 6,
+    "cov": "manger",
+    "repl": [
+     "mangé"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ils ont mangé, boire et dormir."
+   }
+  ],
+  "name": "fr: Ils ont manger, boire et dormir."
+ },
+ {
+  "id": "fr(safe): Ils ont manger, boire et dormir.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 1,
+  "len": 32,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Ils ont manger, boire et dormir."
+ },
+ {
+  "id": "fr: Je les ai vu hier.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 0,
+  "len": 18,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.31,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Je les ai vu hier."
+ },
+ {
+  "id": "fr(safe): Je les ai vu hier.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 18,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.31,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Je les ai vu hier."
+ },
+ {
+  "id": "fr: Les fille et les garçon sont partis.",
+  "ok": true,
+  "ms": 1.7,
+  "n": 2,
+  "len": 36,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.61,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ACCORD_NOMBRE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 4,
+    "len": 5,
+    "cov": "fille",
+    "repl": [
+     "filles"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 17,
+    "len": 6,
+    "cov": "garçon",
+    "repl": [
+     "garçons"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Les filles et les garçons sont partis."
+   }
+  ],
+  "name": "fr: Les fille et les garçon sont partis."
+ },
+ {
+  "id": "fr(safe): Les fille et les garçon sont partis.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 2,
+  "len": 36,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.61,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ACCORD_NOMBRE",
+    2
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Les fille et les garçon sont partis."
+ },
+ {
+  "id": "fr: c'est c'est une erreur erreur.",
+  "ok": true,
+  "ms": 1.9,
+  "n": 2,
+  "len": 30,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 0,
+    "len": 2,
+    "cov": "c'",
+    "repl": [
+     "C'"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 16,
+    "len": 13,
+    "cov": "erreur erreur",
+    "repl": [
+     "erreur"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "C'est c'est une erreur."
+   }
+  ],
+  "name": "fr: c'est c'est une erreur erreur."
+ },
+ {
+  "id": "fr(safe): c'est c'est une erreur erreur.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 30,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "C'est c'est une erreur."
+   }
+  ],
+  "name": "fr(safe): c'est c'est une erreur erreur."
+ },
+ {
+  "id": "fr: Il a dit:\"bonjour\" ,puis il est partit .",
+  "ok": true,
+  "ms": 1.5,
+  "n": 3,
+  "len": 40,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.6,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 8,
+    "len": 1,
+    "cov": ":",
+    "repl": [
+     " :"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 18,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 38,
+    "len": 2,
+    "cov": " .",
+    "repl": [
+     "."
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ",",
+      "repl": [
+       ", "
+      ]
+     }
+    ],
+    "text": "Il a dit :\"bonjour\",puis il est partit."
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il a dit :\"bonjour\", puis il est partit."
+   }
+  ],
+  "name": "fr: Il a dit:\"bonjour\" ,puis il est partit ."
+ },
+ {
+  "id": "fr(safe): Il a dit:\"bonjour\" ,puis il est partit .",
+  "ok": true,
+  "ms": 0.2,
+  "n": 3,
+  "len": 40,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.6,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    2
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ",",
+      "repl": [
+       ", "
+      ]
+     }
+    ],
+    "text": "Il a dit :\"bonjour\",puis il est partit."
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il a dit :\"bonjour\", puis il est partit."
+   }
+  ],
+  "name": "fr(safe): Il a dit:\"bonjour\" ,puis il est partit ."
+ },
+ {
+  "id": "fr: Un  deux   trois.",
+  "ok": true,
+  "ms": 1.4,
+  "n": 2,
+  "len": 17,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.25,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "WHITESPACE_RULE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2,
+    "len": 2,
+    "cov": "  ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 8,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Un deux trois."
+   }
+  ],
+  "name": "fr: Un  deux   trois."
+ },
+ {
+  "id": "fr(safe): Un  deux   trois.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 17,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.25,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "WHITESPACE_RULE",
+    2
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Un deux trois."
+   }
+  ],
+  "name": "fr(safe): Un  deux   trois."
+ },
+ {
+  "id": "fr: Elle est aller au marché et a acheter du pain , du lait.",
+  "ok": true,
+  "ms": 1.4,
+  "n": 2,
+  "len": 56,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.62,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 9,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allée",
+     "allées",
+     "allé"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 45,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Elle est allée au marché et a acheter du pain, du lait."
+   }
+  ],
+  "name": "fr: Elle est aller au marché et a acheter du pain , du lait."
+ },
+ {
+  "id": "fr(safe): Elle est aller au marché et a acheter du pain , du lait.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 2,
+  "len": 56,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.62,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "aller",
+      "repl": [
+       "allée",
+       "allées"
+      ]
+     }
+    ],
+    "text": "Elle est aller au marché et a acheter du pain, du lait."
+   }
+  ],
+  "name": "fr(safe): Elle est aller au marché et a acheter du pain , du lait."
+ },
+ {
+  "id": "fr: Ca va ?Oui ça va !",
+  "ok": true,
+  "ms": 1.7,
+  "n": 1,
+  "len": 18,
+  "heapDeltaMB": 0.3,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 0,
+    "len": 2,
+    "cov": "Ca",
+    "repl": [
+     "Ça",
+     "Sa",
+     "Qua"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ça va ?Oui ça va !"
+   }
+  ],
+  "name": "fr: Ca va ?Oui ça va !"
+ },
+ {
+  "id": "fr(safe): Ca va ?Oui ça va !",
+  "ok": true,
+  "ms": 0.2,
+  "n": 1,
+  "len": 18,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Ca va ?Oui ça va !"
+ },
+ {
+  "id": "fr: Il etait une fois , une princesse qui vivait dans un chateau.",
+  "ok": true,
+  "ms": 33.4,
+  "n": 3,
+  "len": 61,
+  "heapDeltaMB": 13.3,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.86,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 3,
+    "len": 5,
+    "cov": "etait",
+    "repl": [
+     "était",
+     "ôtait",
+     "et ait"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 17,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 53,
+    "len": 7,
+    "cov": "chateau",
+    "repl": [
+     "château",
+     "chat eau",
+     "chameau"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il était une fois, une princesse qui vivait dans un château."
+   }
+  ],
+  "name": "fr: Il etait une fois , une princesse qui vivait dans un chateau."
+ },
+ {
+  "id": "fr(safe): Il etait une fois , une princesse qui vivait dans un chateau.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 3,
+  "len": 61,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.86,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    2
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 2,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "etait",
+      "repl": [
+       "était",
+       "ôtait"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "chateau",
+      "repl": [
+       "château",
+       "chat eau"
+      ]
+     }
+    ],
+    "text": "Il etait une fois, une princesse qui vivait dans un chateau."
+   }
+  ],
+  "name": "fr(safe): Il etait une fois , une princesse qui vivait dans un chateau."
+ },
+ {
+  "id": "fr: Nous nous sommes rencontrés à 8h30 ...",
+  "ok": true,
+  "ms": 0.8,
+  "n": 1,
+  "len": 38,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ELLIPSIS",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ELLIPSIS",
+    "off": 35,
+    "len": 3,
+    "cov": "...",
+    "repl": [
+     "…"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Nous nous sommes rencontrés à 8h30 …"
+   }
+  ],
+  "name": "fr: Nous nous sommes rencontrés à 8h30 ..."
+ },
+ {
+  "id": "fr(safe): Nous nous sommes rencontrés à 8h30 ...",
+  "ok": true,
+  "ms": 0.2,
+  "n": 1,
+  "len": 38,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ELLIPSIS",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Nous nous sommes rencontrés à 8h30 …"
+   }
+  ],
+  "name": "fr(safe): Nous nous sommes rencontrés à 8h30 ..."
+ },
+ {
+  "id": "fr: Le prix est de 10 euros , soit 1 000 € .",
+  "ok": true,
+  "ms": 1.4,
+  "n": 1,
+  "len": 40,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.45,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 23,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le prix est de 10 euros, soit 1 000 € ."
+   }
+  ],
+  "name": "fr: Le prix est de 10 euros , soit 1 000 € ."
+ },
+ {
+  "id": "fr(safe): Le prix est de 10 euros , soit 1 000 € .",
+  "ok": true,
+  "ms": 0.2,
+  "n": 1,
+  "len": 40,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.45,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Le prix est de 10 euros, soit 1 000 € ."
+   }
+  ],
+  "name": "fr(safe): Le prix est de 10 euros , soit 1 000 € ."
+ },
+ {
+  "id": "fr: Quelle heure est il ?",
+  "ok": true,
+  "ms": 1.1,
+  "n": 0,
+  "len": 21,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Quelle heure est il ?"
+ },
+ {
+  "id": "fr(safe): Quelle heure est il ?",
+  "ok": true,
+  "ms": 0.1,
+  "n": 0,
+  "len": 21,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Quelle heure est il ?"
+ },
+ {
+  "id": "fr: J'ai acheter des pomme , des poire et des banane.",
+  "ok": true,
+  "ms": 1.5,
+  "n": 5,
+  "len": 49,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.63,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "ACCORD_NOMBRE",
+    3
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 5,
+    "len": 7,
+    "cov": "acheter",
+    "repl": [
+     "acheté"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 17,
+    "len": 5,
+    "cov": "pomme",
+    "repl": [
+     "pommes"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 22,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 29,
+    "len": 5,
+    "cov": "poire",
+    "repl": [
+     "poires"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 42,
+    "len": 6,
+    "cov": "banane",
+    "repl": [
+     "bananes"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 5,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "J'ai acheté des pommes, des poires et des bananes."
+   }
+  ],
+  "name": "fr: J'ai acheter des pomme , des poire et des banane."
+ },
+ {
+  "id": "fr(safe): J'ai acheter des pomme , des poire et des banane.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 5,
+  "len": 49,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.63,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    1
+   ],
+   [
+    "ACCORD_NOMBRE",
+    3
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 4,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "acheter",
+      "repl": [
+       "acheté"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "pomme",
+      "repl": [
+       "pommes"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "poire",
+      "repl": [
+       "poires"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "banane",
+      "repl": [
+       "bananes"
+      ]
+     }
+    ],
+    "text": "J'ai acheter des pomme, des poire et des banane."
+   }
+  ],
+  "name": "fr(safe): J'ai acheter des pomme , des poire et des banane."
+ },
+ {
+  "id": "fr: Malgré qu'il soit tard, on continue de de travailler.",
+  "ok": true,
+  "ms": 0.7,
+  "n": 2,
+  "len": 53,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.62,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_REGISTRE",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_REGISTRE",
+    "off": 0,
+    "len": 10,
+    "cov": "Malgré qu'",
+    "repl": [
+     "Bien que",
+     "Quoique"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 36,
+    "len": 5,
+    "cov": "de de",
+    "repl": [
+     "de"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     }
+    ],
+    "text": "Bien queil soit tard, on continue de travailler."
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Bien quel soit tard, on continue de travailler."
+   }
+  ],
+  "name": "fr: Malgré qu'il soit tard, on continue de de travailler."
+ },
+ {
+  "id": "fr(safe): Malgré qu'il soit tard, on continue de de travailler.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 53,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.62,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_REGISTRE",
+    1
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     }
+    ],
+    "text": "Malgré qu'il soit tard, on continue de travailler."
+   }
+  ],
+  "name": "fr(safe): Malgré qu'il soit tard, on continue de de travailler."
+ },
+ {
+  "id": "fr: Il pleut. il fait froid. on reste.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 2,
+  "len": 34,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.7,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 10,
+    "len": 2,
+    "cov": "il",
+    "repl": [
+     "Il"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 25,
+    "len": 2,
+    "cov": "on",
+    "repl": [
+     "On"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il pleut. Il fait froid. On reste."
+   }
+  ],
+  "name": "fr: Il pleut. il fait froid. on reste."
+ },
+ {
+  "id": "fr(safe): Il pleut. il fait froid. on reste.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 34,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.7,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "UPPERCASE_SENTENCE_START",
+    2
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il pleut. Il fait froid. On reste."
+   }
+  ],
+  "name": "fr(safe): Il pleut. il fait froid. on reste."
+ },
+ {
+  "id": "fr: « Bonjour» , dit-il.",
+  "ok": true,
+  "ms": 1.3,
+  "n": 2,
+  "len": 20,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 9,
+    "len": 1,
+    "cov": "»",
+    "repl": [
+     " »"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 10,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "« Bonjour », dit-il."
+   }
+  ],
+  "name": "fr: « Bonjour» , dit-il."
+ },
+ {
+  "id": "fr(safe): « Bonjour» , dit-il.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 20,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.41,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FRENCH_WHITESPACE",
+    1
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "« Bonjour », dit-il."
+   }
+  ],
+  "name": "fr(safe): « Bonjour» , dit-il."
+ },
+ {
+  "id": "fr: Les chevals sont dans le prés.",
+  "ok": true,
+  "ms": 3.4,
+  "n": 1,
+  "len": 30,
+  "heapDeltaMB": 1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.52,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 4,
+    "len": 7,
+    "cov": "chevals",
+    "repl": [
+     "chevala",
+     "chevale",
+     "chevalé"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Les chevala sont dans le prés."
+   }
+  ],
+  "name": "fr: Les chevals sont dans le prés."
+ },
+ {
+  "id": "fr(safe): Les chevals sont dans le prés.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 1,
+  "len": 30,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.52,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Les chevals sont dans le prés."
+ },
+ {
+  "id": "fr: Peut être que oui, peut-être que non.",
+  "ok": true,
+  "ms": 1.2,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Peut être que oui, peut-être que non."
+ },
+ {
+  "id": "fr(safe): Peut être que oui, peut-être que non.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Peut être que oui, peut-être que non."
+ },
+ {
+  "id": "fr: Il faut se rappeler de ça.",
+  "ok": true,
+  "ms": 1.2,
+  "n": 0,
+  "len": 26,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.48,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Il faut se rappeler de ça."
+ },
+ {
+  "id": "fr(safe): Il faut se rappeler de ça.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 26,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.48,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Il faut se rappeler de ça."
+ },
+ {
+  "id": "fr: Au jour d'aujourd'hui je pense que.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 1,
+  "len": 35,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.73,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_PLEONASME",
+    "off": 0,
+    "len": 21,
+    "cov": "Au jour d'aujourd'hui",
+    "repl": [
+     "Aujourd'hui"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Aujourd'hui je pense que."
+   }
+  ],
+  "name": "fr: Au jour d'aujourd'hui je pense que."
+ },
+ {
+  "id": "fr(safe): Au jour d'aujourd'hui je pense que.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 1,
+  "len": 35,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.73,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Au jour d'aujourd'hui je pense que."
+ },
+ {
+  "id": "fr: Je vais au coiffeur.",
+  "ok": true,
+  "ms": 1.3,
+  "n": 0,
+  "len": 20,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: Je vais au coiffeur."
+ },
+ {
+  "id": "fr(safe): Je vais au coiffeur.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 0,
+  "len": 20,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): Je vais au coiffeur."
+ },
+ {
+  "id": "fr: Il est sorti dehors pour monter en haut.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 2,
+  "len": 40,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_PLEONASME",
+    "off": 7,
+    "len": 12,
+    "cov": "sorti dehors",
+    "repl": [
+     "sorti"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 25,
+    "len": 14,
+    "cov": "monter en haut",
+    "repl": [
+     "monter"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il est sorti pour monter."
+   }
+  ],
+  "name": "fr: Il est sorti dehors pour monter en haut."
+ },
+ {
+  "id": "fr(safe): Il est sorti dehors pour monter en haut.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 40,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_PLEONASME",
+    2
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Il est sorti dehors pour monter en haut."
+ },
+ {
+  "id": "fr: Si j'aurais su j'aurais pas venu.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 1,
+  "len": 33,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "STYLE_REPEATED_WORD",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "STYLE_REPEATED_WORD",
+    "off": 17,
+    "len": 6,
+    "cov": "aurais",
+    "repl": [],
+    "safe": false
+   }
+  ],
+  "fix": [],
+  "name": "fr: Si j'aurais su j'aurais pas venu."
+ },
+ {
+  "id": "fr(safe): Si j'aurais su j'aurais pas venu.",
+  "ok": true,
+  "ms": 0.2,
+  "n": 1,
+  "len": 33,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "STYLE_REPEATED_WORD",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Si j'aurais su j'aurais pas venu."
+ },
+ {
+  "id": "fr: Voila , c'est fini .Merci !",
+  "ok": true,
+  "ms": 1.2,
+  "n": 2,
+  "len": 27,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 5,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 18,
+    "len": 2,
+    "cov": " .",
+    "repl": [
+     "."
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ".",
+      "repl": [
+       ". "
+      ]
+     }
+    ],
+    "text": "Voila, c'est fini.Merci !"
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Voila, c'est fini. Merci !"
+   }
+  ],
+  "name": "fr: Voila , c'est fini .Merci !"
+ },
+ {
+  "id": "fr(safe): Voila , c'est fini .Merci !",
+  "ok": true,
+  "ms": 0.2,
+  "n": 2,
+  "len": 27,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.55,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    2
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ".",
+      "repl": [
+       ". "
+      ]
+     }
+    ],
+    "text": "Voila, c'est fini.Merci !"
+   },
+   {
+    "it": 1,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Voila, c'est fini. Merci !"
+   }
+  ],
+  "name": "fr(safe): Voila , c'est fini .Merci !"
+ },
+ {
+  "id": "fr: Ceci est un test.Un autre test.",
+  "ok": true,
+  "ms": 1.9,
+  "n": 1,
+  "len": 31,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 16,
+    "len": 1,
+    "cov": ".",
+    "repl": [
+     ". "
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ceci est un test. Un autre test."
+   }
+  ],
+  "name": "fr: Ceci est un test.Un autre test."
+ },
+ {
+  "id": "fr(safe): Ceci est un test.Un autre test.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 31,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ceci est un test. Un autre test."
+   }
+  ],
+  "name": "fr(safe): Ceci est un test.Un autre test."
+ },
+ {
+  "id": "fr: Il y a 3 erreurs ...dans ce texte",
+  "ok": true,
+  "ms": 2.3,
+  "n": 1,
+  "len": 33,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.44,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ELLIPSIS",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "ELLIPSIS",
+    "off": 17,
+    "len": 3,
+    "cov": "...",
+    "repl": [
+     "…"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il y a 3 erreurs …dans ce texte"
+   }
+  ],
+  "name": "fr: Il y a 3 erreurs ...dans ce texte"
+ },
+ {
+  "id": "fr(safe): Il y a 3 erreurs ...dans ce texte",
+  "ok": true,
+  "ms": 0.4,
+  "n": 1,
+  "len": 33,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.44,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "ELLIPSIS",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Il y a 3 erreurs …dans ce texte"
+   }
+  ],
+  "name": "fr(safe): Il y a 3 erreurs ...dans ce texte"
+ },
+ {
+  "id": "fr: Ces erreurs sont dûes au hasard.",
+  "ok": true,
+  "ms": 3.8,
+  "n": 1,
+  "len": 32,
+  "heapDeltaMB": 0.4,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 17,
+    "len": 4,
+    "cov": "dûes",
+    "repl": [
+     "dues",
+     "dû es",
+     "des"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Ces erreurs sont dues au hasard."
+   }
+  ],
+  "name": "fr: Ces erreurs sont dûes au hasard."
+ },
+ {
+  "id": "fr(safe): Ces erreurs sont dûes au hasard.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 1,
+  "len": 32,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Ces erreurs sont dûes au hasard."
+ },
+ {
+  "id": "fr: Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer.",
+  "ok": true,
+  "ms": 2.1,
+  "n": 3,
+  "len": 86,
+  "heapDeltaMB": 0.2,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    2
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 18,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 78,
+    "len": 7,
+    "cov": "rentrer",
+    "repl": [
+     "rentré",
+     "rentrée",
+     "rentrés"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 3,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Je suis allé a l'école avec mon chien, mon chat et mon poisson, puis je suis rentré."
+   }
+  ],
+  "name": "fr: Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer."
+ },
+ {
+  "id": "fr(safe): Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 3,
+  "len": 86,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.8,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    2
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [],
+  "name": "fr(safe): Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer."
+ },
+ {
+  "id": "fr: Elle   s'est   rendue   compte   de   son   erreure.",
+  "ok": true,
+  "ms": 1.7,
+  "n": 7,
+  "len": 52,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.59,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "WHITESPACE_RULE",
+    6
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 4,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 12,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 21,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 30,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 35,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 41,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 44,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 7,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Elle s'est rendue compte de son erreurs."
+   }
+  ],
+  "name": "fr: Elle   s'est   rendue   compte   de   son   erreure."
+ },
+ {
+  "id": "fr(safe): Elle   s'est   rendue   compte   de   son   erreure.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 7,
+  "len": 52,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.59,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "WHITESPACE_RULE",
+    6
+   ],
+   [
+    "FR_SPELLING_RULE",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 6,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "erreure",
+      "repl": [
+       "erreurs",
+       "erre ure"
+      ]
+     }
+    ],
+    "text": "Elle s'est rendue compte de son erreure."
+   }
+  ],
+  "name": "fr(safe): Elle   s'est   rendue   compte   de   son   erreure."
+ },
+ {
+  "id": "fr: L'homme qu'elle a vu hier est partit.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.46,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "fr: L'homme qu'elle a vu hier est partit."
+ },
+ {
+  "id": "fr(safe): L'homme qu'elle a vu hier est partit.",
+  "ok": true,
+  "ms": 0.1,
+  "n": 0,
+  "len": 37,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.46,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "fix": [],
+  "name": "fr(safe): L'homme qu'elle a vu hier est partit."
+ },
+ {
+  "id": "en: Their going to the store tomorrow morning.",
+  "ok": true,
+  "ms": 15,
+  "n": 0,
+  "len": 42,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.96,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "en: Their going to the store tomorrow morning."
+ },
+ {
+  "id": "en: I has a apple in my bag.",
+  "ok": true,
+  "ms": 0.9,
+  "n": 1,
+  "len": 24,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.58,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "EN_A_VS_AN",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "EN_A_VS_AN",
+    "off": 6,
+    "len": 1,
+    "cov": "a",
+    "repl": [
+     "an"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "I has an apple in my bag."
+   }
+  ],
+  "name": "en: I has a apple in my bag."
+ },
+ {
+  "id": "en: This is a very very good idea.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 0,
+  "len": 30,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.74,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "en: This is a very very good idea."
+ },
+ {
+  "id": "en: She dont like coffee at all.",
+  "ok": true,
+  "ms": 1.3,
+  "n": 1,
+  "len": 28,
+  "heapDeltaMB": 0.3,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.56,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_EN_US",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_EN_US",
+    "off": 4,
+    "len": 4,
+    "cov": "dont",
+    "repl": [
+     "don't",
+     "dint",
+     "dong"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "She don't like coffee at all."
+   }
+  ],
+  "name": "en: She dont like coffee at all."
+ },
+ {
+  "id": "en: The quick brown fox jumps over the lazy dog.",
+  "ok": true,
+  "ms": 0.4,
+  "n": 0,
+  "len": 44,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.99,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "en: The quick brown fox jumps over the lazy dog."
+ },
+ {
+  "id": "en: Its a beautiful day outside.",
+  "ok": true,
+  "ms": 0.5,
+  "n": 1,
+  "len": 28,
+  "heapDeltaMB": 0.2,
+  "rssMB": 189.4,
+  "lang": "en-US",
+  "detected": {
+   "name": "English (US)",
+   "code": "en-US",
+   "confidence": 0.42,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "EN_CONFUSION",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "EN_CONFUSION",
+    "off": 0,
+    "len": 3,
+    "cov": "Its",
+    "repl": [
+     "It's"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "It's a beautiful day outside."
+   }
+  ],
+  "name": "en: Its a beautiful day outside."
+ },
+ {
+  "id": "es: El niño esta jugando en el parque.",
+  "ok": true,
+  "ms": 7.1,
+  "n": 0,
+  "len": 34,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.75,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "es: El niño esta jugando en el parque."
+ },
+ {
+  "id": "es: ¿Donde estas tu ahora?",
+  "ok": true,
+  "ms": 0.6,
+  "n": 0,
+  "len": 22,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.4,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "es: ¿Donde estas tu ahora?"
+ },
+ {
+  "id": "es: Me gusta mucho la musica clasica.",
+  "ok": true,
+  "ms": 30.3,
+  "n": 2,
+  "len": 33,
+  "heapDeltaMB": 10.7,
+  "rssMB": 189.4,
+  "lang": "es",
+  "detected": {
+   "name": "Spanish",
+   "code": "es",
+   "confidence": 0.56,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "MORFOLOGIK_RULE_ES",
+    2
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 18,
+    "len": 6,
+    "cov": "musica",
+    "repl": [
+     "música",
+     "muisca",
+     "musida"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "MORFOLOGIK_RULE_ES",
+    "off": 25,
+    "len": 7,
+    "cov": "clasica",
+    "repl": [
+     "clásica",
+     "cacica",
+     "casuca"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Me gusta mucho la música clásica."
+   }
+  ],
+  "name": "es: Me gusta mucho la musica clasica."
+ },
+ {
+  "id": "de: Ich habe das Buch gelessen.",
+  "ok": true,
+  "ms": 7.1,
+  "n": 0,
+  "len": 27,
+  "heapDeltaMB": 0.1,
+  "rssMB": 189.4,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "de: Ich habe das Buch gelessen."
+ },
+ {
+  "id": "de: Das ist ein sehr schönes Hauss.",
+  "ok": true,
+  "ms": 1.6,
+  "n": 1,
+  "len": 31,
+  "heapDeltaMB": 0.4,
+  "rssMB": 189.4,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.83,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "GERMAN_SPELLER_RULE",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "GERMAN_SPELLER_RULE",
+    "off": 25,
+    "len": 5,
+    "cov": "Hauss",
+    "repl": [
+     "Haus",
+     "Hause",
+     "Heuss"
+    ],
+    "safe": false
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 0,
+    "problems": 0,
+    "sample": [],
+    "text": "Das ist ein sehr schönes Haus."
+   }
+  ],
+  "name": "de: Das ist ein sehr schönes Hauss."
+ },
+ {
+  "id": "de: Wir gehen morgen ins Kino.",
+  "ok": true,
+  "ms": 0.3,
+  "n": 0,
+  "len": 26,
+  "heapDeltaMB": 0,
+  "rssMB": 189.4,
+  "lang": "de-DE",
+  "detected": {
+   "name": "German (Germany)",
+   "code": "de-DE",
+   "confidence": 0.69,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [],
+  "matches": [],
+  "fix": [],
+  "name": "de: Wir gehen morgen ins Kino."
+ },
+ {
+  "id": "fr: corpus entier",
+  "ok": true,
+  "ms": 8.4,
+  "n": 69,
+  "len": 2438,
+  "heapDeltaMB": 3.8,
+  "rssMB": 189.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    8
+   ],
+   [
+    "FR_SPELLING_RULE",
+    12
+   ],
+   [
+    "ACCORD_NOMBRE",
+    6
+   ],
+   [
+    "FR_REGISTRE",
+    2
+   ],
+   [
+    "FRENCH_ELISION",
+    2
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    12
+   ],
+   [
+    "FR_PLEONASME",
+    5
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    3
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    4
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    3
+   ],
+   [
+    "WHITESPACE_RULE",
+    8
+   ],
+   [
+    "ELLIPSIS",
+    2
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    2
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 66,
+    "skipped": 1,
+    "remaining": 6,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ",",
+      "repl": [
+       ", "
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     },
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ".",
+      "repl": [
+       ". "
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "erreurs",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l'école hier matin avec mes amis. Les enfants jouent dans le jardin pendant que leur parents discutent. Il faut que tu fais attention a ce que tu dis. Nous avons mangé des pommes et des poires toute la journée. Malgré qu'il pleuvait, nous sommes sortis faire une promenade. C'est une erreurs que beaucoup de gens font sans s'en rendre compte. Elle a acheté une nouvelle voiture la semaine dernière. Le chat dort sur le canapé, il a l'air très fatigué. Quand est-ce que tu viens nous voir ? Aujourd'hui, la technologie évolue très rapidement. Ils se sont rendus compte de leur erreur trop tard. Je vous prie d'agréer mes salutations distinguées. Il y a beau coups de problèmes dans ce texte. La réunion a été reporté a une date ultérieure. On a monté de la tour Eiffel pour voir Paris. Ces livres sont très intéressants mais un peu long. Si j'aurais su, je ne serais pas venu. Les résultats sont plus meilleurs que prévu. Il est parti sans dire au revoir à personne. Voici le rapport que vous m'avez demandé, veuillez le relire. Je pense que c'est une bonne idée, mais il faudrait vérifier. Les élèves ont rendus leurs devoirs en retard. Ça fait longtemps qu'on ne s'est pas vus ! Elle m'a dit qu'elle viendrait demain soir. Le gouvernement a annoncé de nouvelles mesures économiques. Ils ont mangé, boire et dormir. Je les ai vu hier. Les filles et les garçons sont partis. C'est c'est une erreur. Il a dit :\"bonjour\",puis il est partit. Un deux trois. Elle est allée au marché et a ac…"
+   },
+   {
+    "it": 1,
+    "applied": 4,
+    "skipped": 0,
+    "remaining": 3,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "erreurs",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l'école hier matin avec mes amis. Les enfants jouent dans le jardin pendant que leur parents discutent. Il faut que tu fais attention a ce que tu dis. Nous avons mangé des pommes et des poires toute la journée. Bien queil pleuvait, nous sommes sortis faire une promenade. C'est une erreurs que beaucoup de gens font sans s'en rendre compte. Elle a acheté une nouvelle voiture la semaine dernière. Le chat dort sur le canapé, il a l'air très fatigué. Quand est-ce que tu viens nous voir ? Aujourd'hui, la technologie évolue très rapidement. Ils se sont rendus compte de leur erreur trop tard. Je vous prie d'agréer mes salutations distinguées. Il y a beau coups de problèmes dans ce texte. La réunion a été reporté a une date ultérieure. On a monté de la tour Eiffel pour voir Paris. Ces livres sont très intéressants mais un peu long. Si j'aurais su, je ne serais pas venu. Les résultats sont plus meilleurs que prévu. Il est parti sans dire au revoir à personne. Voici le rapport que vous m'avez demandé, veuillez le relire. Je pense que c'est une bonne idée, mais il faudrait vérifier. Les élèves ont rendus leurs devoirs en retard. Ça fait longtemps qu'on ne s'est pas vus ! Elle m'a dit qu'elle viendrait demain soir. Le gouvernement a annoncé de nouvelles mesures économiques. Ils ont mangé, boire et dormir. Je les ai vu hier. Les filles et les garçons sont partis. C'est c'est une erreur. Il a dit :\"bonjour\", puis il est partit. Un deux trois. Elle est allée au marché et a ach…"
+   },
+   {
+    "it": 2,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 2,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "erreurs",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l'école hier matin avec mes amis. Les enfants jouent dans le jardin pendant que leur parents discutent. Il faut que tu fais attention a ce que tu dis. Nous avons mangé des pommes et des poires toute la journée. Bien quel pleuvait, nous sommes sortis faire une promenade. C'est une erreurs que beaucoup de gens font sans s'en rendre compte. Elle a acheté une nouvelle voiture la semaine dernière. Le chat dort sur le canapé, il a l'air très fatigué. Quand est-ce que tu viens nous voir ? Aujourd'hui, la technologie évolue très rapidement. Ils se sont rendus compte de leur erreur trop tard. Je vous prie d'agréer mes salutations distinguées. Il y a beau coups de problèmes dans ce texte. La réunion a été reporté a une date ultérieure. On a monté de la tour Eiffel pour voir Paris. Ces livres sont très intéressants mais un peu long. Si j'aurais su, je ne serais pas venu. Les résultats sont plus meilleurs que prévu. Il est parti sans dire au revoir à personne. Voici le rapport que vous m'avez demandé, veuillez le relire. Je pense que c'est une bonne idée, mais il faudrait vérifier. Les élèves ont rendus leurs devoirs en retard. Ça fait longtemps qu'on ne s'est pas vus ! Elle m'a dit qu'elle viendrait demain soir. Le gouvernement a annoncé de nouvelles mesures économiques. Ils ont mangé, boire et dormir. Je les ai vu hier. Les filles et les garçons sont partis. C'est c'est une erreur. Il a dit :\"bonjour\", puis il est partit. Un deux trois. Elle est allée au marché et a ache…"
+   }
+  ],
+  "name": "fr: corpus entier"
+ },
+ {
+  "id": "fr(safe): corpus entier",
+  "ok": true,
+  "ms": 1.8,
+  "n": 68,
+  "len": 2438,
+  "heapDeltaMB": 0.4,
+  "rssMB": 191.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    8
+   ],
+   [
+    "FR_SPELLING_RULE",
+    12
+   ],
+   [
+    "ACCORD_NOMBRE",
+    6
+   ],
+   [
+    "FR_REGISTRE",
+    2
+   ],
+   [
+    "FRENCH_ELISION",
+    2
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    12
+   ],
+   [
+    "FR_PLEONASME",
+    5
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    3
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    4
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    3
+   ],
+   [
+    "WHITESPACE_RULE",
+    8
+   ],
+   [
+    "ELLIPSIS",
+    2
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    1
+   ]
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 34,
+    "skipped": 0,
+    "remaining": 36,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "aller",
+      "repl": [
+       "allé",
+       "allée"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "ecole",
+      "repl": [
+       "école",
+       "écope"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "enfant",
+      "repl": [
+       "enfants"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "manger",
+      "repl": [
+       "mangé"
+      ]
+     },
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "erreure",
+      "repl": [
+       "erreurs",
+       "erre ure"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "acheter",
+      "repl": [
+       "acheté"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "Au jour d'aujourd'hui",
+      "repl": [
+       "Aujourd'hui"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "beaucoups",
+      "repl": [
+       "beau coups",
+       "beaucoup"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "monté en haut",
+      "repl": [
+       "monté"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "tres",
+      "repl": [
+       "très",
+       "tees"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "interessants",
+      "repl": [
+       "intéressants"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "manger",
+      "repl": [
+       "mangé"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "fille",
+      "repl": [
+       "filles"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "garçon",
+      "repl": [
+       "garçons"
+      ]
+     },
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ",",
+      "repl": [
+       ", "
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "aller",
+      "repl": [
+       "allée",
+       "allées"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "Ca",
+      "repl": [
+       "Ça",
+       "Sa"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "etait",
+      "repl": [
+       "était",
+       "ôtait"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "chateau",
+      "repl": [
+       "château",
+       "chat eau"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "acheter",
+      "repl": [
+       "acheté"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "pomme",
+      "repl": [
+       "pommes"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "poire",
+      "repl": [
+       "poires"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "banane",
+      "repl": [
+       "bananes"
+      ]
+     },
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     }
+    ],
+    "text": "Je suis aller a l'ecole hier matin avec mes amis.\nLes enfant jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons manger des pommes et des poires toute la journée.\nMalgré qu'il pleuvait, nous sommes sortis faire une promenade.\nC'est une erreure que beaucoup de gens font sans s'en rendre compte.\nElle a acheter une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l'air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAu jour d'aujourd'hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d'agréer mes salutations distinguées.\nIl y a beaucoups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté en haut de la tour Eiffel pour voir Paris.\nCes livres sont tres interessants mais un peu long.\nSi j'aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m'avez demandé, veuillez le relire.\nJe pense que c'est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu'on ne s'est pas vus !\nElle m'a dit qu'elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont manger, boire et dormir.\nJe les ai vu hier.\nLes fille et les garçon sont partis.\nC'est c'est une erreur.\nIl a dit :\"bonjour\",puis il est partit.\nUn deux trois.\nElle est aller…"
+   },
+   {
+    "it": 1,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 34,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "aller",
+      "repl": [
+       "allé",
+       "allée"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "ecole",
+      "repl": [
+       "école",
+       "écope"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "enfant",
+      "repl": [
+       "enfants"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "manger",
+      "repl": [
+       "mangé"
+      ]
+     },
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "erreure",
+      "repl": [
+       "erreurs",
+       "erre ure"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "acheter",
+      "repl": [
+       "acheté"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "Au jour d'aujourd'hui",
+      "repl": [
+       "Aujourd'hui"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "beaucoups",
+      "repl": [
+       "beau coups",
+       "beaucoup"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "monté en haut",
+      "repl": [
+       "monté"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "tres",
+      "repl": [
+       "très",
+       "tees"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "interessants",
+      "repl": [
+       "intéressants"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "manger",
+      "repl": [
+       "mangé"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "fille",
+      "repl": [
+       "filles"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "garçon",
+      "repl": [
+       "garçons"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "aller",
+      "repl": [
+       "allée",
+       "allées"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "Ca",
+      "repl": [
+       "Ça",
+       "Sa"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "etait",
+      "repl": [
+       "était",
+       "ôtait"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "chateau",
+      "repl": [
+       "château",
+       "chat eau"
+      ]
+     },
+     {
+      "rule": "FR_AUX_INFINITIF",
+      "cov": "acheter",
+      "repl": [
+       "acheté"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "pomme",
+      "repl": [
+       "pommes"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "poire",
+      "repl": [
+       "poires"
+      ]
+     },
+     {
+      "rule": "ACCORD_NOMBRE",
+      "cov": "banane",
+      "repl": [
+       "bananes"
+      ]
+     },
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "chevals",
+      "repl": [
+       "chevala",
+       "chevale"
+      ]
+     }
+    ],
+    "text": "Je suis aller a l'ecole hier matin avec mes amis.\nLes enfant jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons manger des pommes et des poires toute la journée.\nMalgré qu'il pleuvait, nous sommes sortis faire une promenade.\nC'est une erreure que beaucoup de gens font sans s'en rendre compte.\nElle a acheter une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l'air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAu jour d'aujourd'hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d'agréer mes salutations distinguées.\nIl y a beaucoups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté en haut de la tour Eiffel pour voir Paris.\nCes livres sont tres interessants mais un peu long.\nSi j'aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m'avez demandé, veuillez le relire.\nJe pense que c'est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu'on ne s'est pas vus !\nElle m'a dit qu'elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont manger, boire et dormir.\nJe les ai vu hier.\nLes fille et les garçon sont partis.\nC'est c'est une erreur.\nIl a dit :\"bonjour\", puis il est partit.\nUn deux trois.\nElle est alle…"
+   }
+  ],
+  "name": "fr(safe): corpus entier"
+ },
+ {
+  "id": "fr picky: corpus entier",
+  "ok": true,
+  "ms": 10.3,
+  "n": 100,
+  "len": 2438,
+  "heapDeltaMB": 4,
+  "rssMB": 191.8,
+  "lang": "fr-FR",
+  "detected": {
+   "name": "French (France)",
+   "code": "fr-FR",
+   "confidence": 0.72,
+   "source": "detector"
+  },
+  "problems": [],
+  "problemCount": 0,
+  "rules": [
+   [
+    "FR_AUX_INFINITIF",
+    8
+   ],
+   [
+    "TYPOGRAPHIC_APOSTROPHE",
+    26
+   ],
+   [
+    "FR_SPELLING_RULE",
+    12
+   ],
+   [
+    "ACCORD_NOMBRE",
+    6
+   ],
+   [
+    "FR_REGISTRE",
+    2
+   ],
+   [
+    "FRENCH_ELISION",
+    2
+   ],
+   [
+    "COMMA_PARENTHESIS_WHITESPACE",
+    12
+   ],
+   [
+    "FRENCH_WHITESPACE",
+    8
+   ],
+   [
+    "FR_PLEONASME",
+    5
+   ],
+   [
+    "WORD_REPEAT_RULE",
+    3
+   ],
+   [
+    "UPPERCASE_SENTENCE_START",
+    4
+   ],
+   [
+    "TYPOGRAPHIC_QUOTES",
+    1
+   ],
+   [
+    "WHITESPACE_RULE",
+    8
+   ],
+   [
+    "ELLIPSIS",
+    2
+   ],
+   [
+    "STYLE_REPEATED_WORD",
+    1
+   ]
+  ],
+  "matches": [
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 8,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 17,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 18,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 54,
+    "len": 6,
+    "cov": "enfant",
+    "repl": [
+     "enfants"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 177,
+    "len": 6,
+    "cov": "manger",
+    "repl": [
+     "mangé"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_REGISTRE",
+    "off": 227,
+    "len": 10,
+    "cov": "Malgré que",
+    "repl": [
+     "Bien que",
+     "Quoique"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FRENCH_ELISION",
+    "off": 234,
+    "len": 6,
+    "cov": "que il",
+    "repl": [
+     "qu'il"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 292,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 301,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 341,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 367,
+    "len": 7,
+    "cov": "acheter",
+    "repl": [
+     "acheté"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 443,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 452,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 506,
+    "len": 1,
+    "cov": " ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 509,
+    "len": 21,
+    "cov": "Au jour d'aujourd'hui",
+    "repl": [
+     "Aujourd'hui"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 518,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 526,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 637,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 681,
+    "len": 9,
+    "cov": "beaucoups",
+    "repl": [
+     "beau coups",
+     "beaucoup"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 712,
+    "len": 11,
+    "cov": "texte texte",
+    "repl": [
+     "texte"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 778,
+    "len": 13,
+    "cov": "monté en haut",
+    "repl": [
+     "monté"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 843,
+    "len": 4,
+    "cov": "tres",
+    "repl": [
+     "très",
+     "tees",
+     "tris"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 848,
+    "len": 12,
+    "cov": "interessants",
+    "repl": [
+     "intéressants"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 883,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1035,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1048,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1085,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 1133,
+    "len": 3,
+    "cov": "les",
+    "repl": [
+     "Les"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_ELISION",
+    "off": 1198,
+    "len": 6,
+    "cov": "que on",
+    "repl": [
+     "qu'on"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1209,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1221,
+    "len": 1,
+    "cov": "!",
+    "repl": [
+     " !"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1229,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1238,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 1335,
+    "len": 6,
+    "cov": "manger",
+    "repl": [
+     "mangé"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 1383,
+    "len": 5,
+    "cov": "fille",
+    "repl": [
+     "filles"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 1396,
+    "len": 6,
+    "cov": "garçon",
+    "repl": [
+     "garçons"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 1416,
+    "len": 2,
+    "cov": "c'",
+    "repl": [
+     "C'"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1417,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1423,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 1432,
+    "len": 13,
+    "cov": "erreur erreur",
+    "repl": [
+     "erreur"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1455,
+    "len": 1,
+    "cov": ":",
+    "repl": [
+     " :"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_QUOTES",
+    "off": 1456,
+    "len": 9,
+    "cov": "\"bonjour\"",
+    "repl": [
+     "« bonjour »"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1465,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1485,
+    "len": 2,
+    "cov": " .",
+    "repl": [
+     "."
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 1490,
+    "len": 2,
+    "cov": "  ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 1496,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 1515,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allée",
+     "allées",
+     "allé"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1551,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 1563,
+    "len": 2,
+    "cov": "Ca",
+    "repl": [
+     "Ça",
+     "Sa",
+     "Qua"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1568,
+    "len": 1,
+    "cov": " ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1579,
+    "len": 1,
+    "cov": " ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 1585,
+    "len": 5,
+    "cov": "etait",
+    "repl": [
+     "était",
+     "ôtait",
+     "et ait"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1599,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 1635,
+    "len": 7,
+    "cov": "chateau",
+    "repl": [
+     "château",
+     "chat eau",
+     "chameau"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ELLIPSIS",
+    "off": 1679,
+    "len": 3,
+    "cov": "...",
+    "repl": [
+     "…"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1706,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1743,
+    "len": 1,
+    "cov": " ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1747,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 1751,
+    "len": 7,
+    "cov": "acheter",
+    "repl": [
+     "acheté"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 1763,
+    "len": 5,
+    "cov": "pomme",
+    "repl": [
+     "pommes"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1768,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 1775,
+    "len": 5,
+    "cov": "poire",
+    "repl": [
+     "poires"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "ACCORD_NOMBRE",
+    "off": 1788,
+    "len": 6,
+    "cov": "banane",
+    "repl": [
+     "bananes"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_REGISTRE",
+    "off": 1796,
+    "len": 10,
+    "cov": "Malgré qu'",
+    "repl": [
+     "Bien que",
+     "Quoique"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 1805,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WORD_REPEAT_RULE",
+    "off": 1832,
+    "len": 5,
+    "cov": "de de",
+    "repl": [
+     "de"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 1860,
+    "len": 2,
+    "cov": "il",
+    "repl": [
+     "Il"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "UPPERCASE_SENTENCE_START",
+    "off": 1875,
+    "len": 2,
+    "cov": "on",
+    "repl": [
+     "On"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 1894,
+    "len": 1,
+    "cov": "»",
+    "repl": [
+     " »"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 1895,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 1910,
+    "len": 7,
+    "cov": "chevals",
+    "repl": [
+     "chevala",
+     "chevale",
+     "chevalé"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 2002,
+    "len": 21,
+    "cov": "Au jour d'aujourd'hui",
+    "repl": [
+     "Aujourd'hui"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2011,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2019,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 2066,
+    "len": 12,
+    "cov": "sorti dehors",
+    "repl": [
+     "sorti"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_PLEONASME",
+    "off": 2084,
+    "len": 14,
+    "cov": "monter en haut",
+    "repl": [
+     "monter"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2104,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2116,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "STYLE_REPEATED_WORD",
+    "off": 2117,
+    "len": 6,
+    "cov": "aurais",
+    "repl": [],
+    "safe": false
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 2139,
+    "len": 2,
+    "cov": " ,",
+    "repl": [
+     ","
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2143,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 2152,
+    "len": 2,
+    "cov": " .",
+    "repl": [
+     "."
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FRENCH_WHITESPACE",
+    "off": 2159,
+    "len": 1,
+    "cov": " ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "COMMA_PARENTHESIS_WHITESPACE",
+    "off": 2178,
+    "len": 1,
+    "cov": ".",
+    "repl": [
+     ". "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "ELLIPSIS",
+    "off": 2211,
+    "len": 3,
+    "cov": "...",
+    "repl": [
+     "…"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 2245,
+    "len": 4,
+    "cov": "dûes",
+    "repl": [
+     "dues",
+     "dû es",
+     "des"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 2269,
+    "len": 5,
+    "cov": "aller",
+    "repl": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2278,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 2279,
+    "len": 5,
+    "cov": "ecole",
+    "repl": [
+     "école",
+     "écope",
+     "écale"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "FR_AUX_INFINITIF",
+    "off": 2339,
+    "len": 7,
+    "cov": "rentrer",
+    "repl": [
+     "rentré",
+     "rentrée",
+     "rentrés"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2352,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2356,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2360,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2369,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2378,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2383,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "WHITESPACE_RULE",
+    "off": 2389,
+    "len": 3,
+    "cov": "   ",
+    "repl": [
+     " "
+    ],
+    "safe": true
+   },
+   {
+    "rule": "FR_SPELLING_RULE",
+    "off": 2392,
+    "len": 7,
+    "cov": "erreure",
+    "repl": [
+     "erreurs",
+     "erre ure",
+     "erreur"
+    ],
+    "safe": false
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2402,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   },
+   {
+    "rule": "TYPOGRAPHIC_APOSTROPHE",
+    "off": 2411,
+    "len": 1,
+    "cov": "'",
+    "repl": [
+     "’"
+    ],
+    "safe": true
+   }
+  ],
+  "fix": [
+   {
+    "it": 0,
+    "applied": 94,
+    "skipped": 5,
+    "remaining": 10,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu'",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "TYPOGRAPHIC_APOSTROPHE",
+      "cov": "'",
+      "repl": [
+       "’"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "Au jour d’aujourd’hui",
+      "repl": [
+       "Aujourd’hui"
+      ]
+     },
+     {
+      "rule": "TYPOGRAPHIC_APOSTROPHE",
+      "cov": "'",
+      "repl": [
+       "’"
+      ]
+     },
+     {
+      "rule": "UPPERCASE_SENTENCE_START",
+      "cov": "c’",
+      "repl": [
+       "C’"
+      ]
+     },
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ",",
+      "repl": [
+       ", "
+      ]
+     },
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu’",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "FR_PLEONASME",
+      "cov": "Au jour d’aujourd’hui",
+      "repl": [
+       "Aujourd’hui"
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     },
+     {
+      "rule": "COMMA_PARENTHESIS_WHITESPACE",
+      "cov": ".",
+      "repl": [
+       ". "
+      ]
+     }
+    ],
+    "text": "Je suis allé a l’école hier matin avec mes amis.\nLes enfants jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons mangé des pommes et des poires toute la journée.\nMalgré qu'il pleuvait, nous sommes sortis faire une promenade.\nC’est une erreurs que beaucoup de gens font sans s’en rendre compte.\nElle a acheté une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l’air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAu jour d’aujourd’hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d’agréer mes salutations distinguées.\nIl y a beau coups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté de la tour Eiffel pour voir Paris.\nCes livres sont très intéressants mais un peu long.\nSi j’aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m’avez demandé, veuillez le relire.\nJe pense que c’est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu'on ne s’est pas vus !\nElle m’a dit qu’elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont mangé, boire et dormir.\nJe les ai vu hier.\nLes filles et les garçons sont partis.\nc’est c’est une erreur.\nIl a dit :« bonjour »,puis il est partit.\nUn deux trois.\nElle est allée au ma…"
+   },
+   {
+    "it": 1,
+    "applied": 8,
+    "skipped": 1,
+    "remaining": 3,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_REGISTRE",
+      "cov": "Malgré qu’",
+      "repl": [
+       "Bien que",
+       "Quoique"
+      ]
+     },
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l’école hier matin avec mes amis.\nLes enfants jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons mangé des pommes et des poires toute la journée.\nMalgré qu’il pleuvait, nous sommes sortis faire une promenade.\nC’est une erreurs que beaucoup de gens font sans s’en rendre compte.\nElle a acheté une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l’air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAujourd’hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d’agréer mes salutations distinguées.\nIl y a beau coups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté de la tour Eiffel pour voir Paris.\nCes livres sont très intéressants mais un peu long.\nSi j’aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m’avez demandé, veuillez le relire.\nJe pense que c’est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu’on ne s’est pas vus !\nElle m’a dit qu’elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont mangé, boire et dormir.\nJe les ai vu hier.\nLes filles et les garçons sont partis.\nC’est c’est une erreur.\nIl a dit :« bonjour », puis il est partit.\nUn deux trois.\nElle est allée au marché et a…"
+   },
+   {
+    "it": 2,
+    "applied": 2,
+    "skipped": 0,
+    "remaining": 2,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "FR_SPELLING_RULE",
+      "cov": "queil",
+      "repl": [
+       "quel",
+       "que il"
+      ]
+     },
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l’école hier matin avec mes amis.\nLes enfants jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons mangé des pommes et des poires toute la journée.\nBien queil pleuvait, nous sommes sortis faire une promenade.\nC’est une erreurs que beaucoup de gens font sans s’en rendre compte.\nElle a acheté une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l’air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAujourd’hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d’agréer mes salutations distinguées.\nIl y a beau coups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté de la tour Eiffel pour voir Paris.\nCes livres sont très intéressants mais un peu long.\nSi j’aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m’avez demandé, veuillez le relire.\nJe pense que c’est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu’on ne s’est pas vus !\nElle m’a dit qu’elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont mangé, boire et dormir.\nJe les ai vu hier.\nLes filles et les garçons sont partis.\nC’est c’est une erreur.\nIl a dit :« bonjour », puis il est partit.\nUn deux trois.\nElle est allée au marché et a a…"
+   },
+   {
+    "it": 3,
+    "applied": 1,
+    "skipped": 0,
+    "remaining": 1,
+    "problems": 0,
+    "sample": [
+     {
+      "rule": "STYLE_REPEATED_WORD",
+      "cov": "aurais",
+      "repl": []
+     }
+    ],
+    "text": "Je suis allé a l’école hier matin avec mes amis.\nLes enfants jouent dans le jardin pendant que leur parents discutent.\nIl faut que tu fais attention a ce que tu dis.\nNous avons mangé des pommes et des poires toute la journée.\nBien quel pleuvait, nous sommes sortis faire une promenade.\nC’est une erreurs que beaucoup de gens font sans s’en rendre compte.\nElle a acheté une nouvelle voiture la semaine dernière.\nLe chat dort sur le canapé, il a l’air très fatigué.\nQuand est-ce que tu viens nous voir ?\nAujourd’hui, la technologie évolue très rapidement.\nIls se sont rendus compte de leur erreur trop tard.\nJe vous prie d’agréer mes salutations distinguées.\nIl y a beau coups de problèmes dans ce texte.\nLa réunion a été reporté a une date ultérieure.\nOn a monté de la tour Eiffel pour voir Paris.\nCes livres sont très intéressants mais un peu long.\nSi j’aurais su, je ne serais pas venu.\nLes résultats sont plus meilleurs que prévu.\nIl est parti sans dire au revoir à personne.\nVoici le rapport que vous m’avez demandé, veuillez le relire.\nJe pense que c’est une bonne idée, mais il faudrait vérifier.\nLes élèves ont rendus leurs devoirs en retard.\nÇa fait longtemps qu’on ne s’est pas vus !\nElle m’a dit qu’elle viendrait demain soir.\nLe gouvernement a annoncé de nouvelles mesures économiques.\nIls ont mangé, boire et dormir.\nJe les ai vu hier.\nLes filles et les garçons sont partis.\nC’est c’est une erreur.\nIl a dit :« bonjour », puis il est partit.\nUn deux trois.\nElle est allée au marché et a ac…"
+   }
+  ],
+  "name": "fr picky: corpus entier"
+ }
+]
