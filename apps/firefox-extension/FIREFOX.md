@@ -19,6 +19,8 @@ Firefox démarre avec un profil neuf (vos données ne sont pas touchées) et rec
 
 **Éditeur et tableau de bord embarqués** : l'icône Relis → **Ouvrir l'éditeur Relis**, ou dans un champ, la pastille → **Ouvrir dans l'éditeur Relis ↗** (le texte du champ y est transmis). C'est l'éditeur web (`apps/web`), construit dans `dist/editor/` par `npm run build:extension` ; il fonctionne sans serveur avec le moteur intégré. Note de relecture, alertes par catégorie, statistiques, **Tout corriger** (annulable), thème sombre. Le linter Mozilla signale 2 avertissements `UNSAFE_VAR_ASSIGNMENT` venant du code de React (`innerHTML` interne) ; Relis n'utilise pas `dangerouslySetInnerHTML`.
 
+**Reformuler avec Ollama** (onglet Reformuler de l'éditeur embarqué) : Ollama refuse par défaut l'origine `moz-extension://` (403). L'arrière-plan retire l'en-tête `Origin` des requêtes que **Relis** envoie vers `localhost`, `127.0.0.1` ou `[::1]` sur `/api/…` (permission `webRequestBlocking`) ; les requêtes des sites web ne sont pas touchées. Vérifié par `npm run test:firefox` avec un faux Ollama.
+
 **Tout corriger dans les champs** : la liste de la pastille (2 alertes ou plus) propose **Tout corriger (N)** — première suggestion de chaque alerte, sans chevauchement — puis **Annuler** pendant 6 secondes (Ctrl+Z fonctionne aussi).
 
 **Option B — manuelle, dans votre Firefox habituel** :
@@ -74,7 +76,7 @@ Préparation :
 3. Servir la page de test : `python3 -m http.server 8000 --directory apps/firefox-extension/test-pages` puis ouvrir `http://localhost:8000/champs-complexes.html` (ou l'ouvrir en `file://`).
 
 Chargement :
-- [ ] Firefox ≥ 128 → `about:debugging` → **Ce Firefox** → **Charger un module complémentaire temporaire…** → `apps/firefox-extension/dist/manifest.json`.
+- [ ] Firefox ≥ 140 → `about:debugging` → **Ce Firefox** → **Charger un module complémentaire temporaire…** → `apps/firefox-extension/dist/manifest.json`.
 - [ ] Aucune erreur dans la carte de l'extension ; cliquer **Examiner** : la console de l'arrière-plan est vide.
 - [ ] Cliquer l'icône Relis : si « Relis n'a pas encore accès aux pages web » apparaît, cliquer **Autoriser l'accès** et accepter.
 - [ ] **Recharger** les onglets déjà ouverts (le content script ne s'injecte que dans les pages chargées après l'installation).

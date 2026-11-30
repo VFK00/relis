@@ -55,6 +55,16 @@ describe('reformulation — Ollama (local, par défaut)', () => {
     expect((error as RephraseError).message).toMatch(/Ollama ne répond pas/);
     expect((error as RephraseError).hint).toMatch(/ollama pull/);
   });
+
+  it('origine refusée par Ollama (403) : explique OLLAMA_ORIGINS au lieu de « modèle absent »', async () => {
+    for (const refuseTags of [false, true]) {
+      stubFetch((url) => (url.endsWith('/api/tags') && !refuseTags ? json({ models: [{ name: 'qwen2.5:7b' }] }) : new Response(null, { status: 403 })));
+      const error = await rephrase(PASSAGE, 'fluide', 'fr', DEFAULT_REPHRASE).catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(RephraseError);
+      expect((error as RephraseError).message).toMatch(/403/);
+      expect((error as RephraseError).hint).toMatch(/OLLAMA_ORIGINS/);
+    }
+  });
 });
 
 describe('reformulation — Claude (SDK Anthropic)', () => {

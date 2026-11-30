@@ -196,3 +196,21 @@ browser.storage.onChanged.addListener((changes, area) => {
     apiState = 'unknown';
   }
 });
+
+/**
+ * Reformulation avec Ollama depuis l'éditeur embarqué. Ollama refuse (403) toute requête dont
+ * l'en-tête `Origin` n'est pas dans sa liste, et `moz-extension://` n'y figure pas par défaut :
+ * sans ce correctif, il faudrait lancer Ollama avec OLLAMA_ORIGINS. On retire donc `Origin`, mais
+ * seulement pour les requêtes émises par Relis lui-même vers Ollama sur cet ordinateur : la
+ * protection d'Ollama contre les sites web reste entière.
+ */
+const OWN_ORIGIN = browser.runtime.getURL('').replace(/\/$/, '');
+browser.webRequest.onBeforeSendHeaders.addListener(
+  (details) => {
+    const from = details.originUrl ?? details.documentUrl ?? '';
+    if (!from.startsWith(`${OWN_ORIGIN}/`) || !new URL(details.url).pathname.startsWith('/api/')) return {};
+    return { requestHeaders: details.requestHeaders?.filter((h) => h.name.toLowerCase() !== 'origin') };
+  },
+  { urls: ['http://localhost/*', 'http://127.0.0.1/*', 'http://[::1]/*'] },
+  ['blocking', 'requestHeaders'],
+);

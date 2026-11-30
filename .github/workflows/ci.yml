@@ -1,9 +1,14 @@
 name: CI
 
+# Lancement manuel seulement (onglet Actions → CI → Run workflow) : sur un dépôt privé, chaque
+# exécution consomme des minutes GitHub Actions, et le budget du compte est actuellement à zéro.
+# Pour la lancer à chaque envoi, remplacer « workflow_dispatch: » par :
+#   push:
+#     branches: [main]
+#   pull_request:
+# En local, la même vérification : npm run verify
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -15,5 +20,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run build:all
+      - run: npm run verify

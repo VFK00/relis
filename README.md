@@ -259,13 +259,14 @@ Trois moteurs au choix, dans **Réglages → Reformulation** :
 | **Claude** | Envoyé à Anthropic. | Clé API Anthropic (stockée dans le navigateur, envoyée seulement à Anthropic). Modèle `claude-opus-5-5` par défaut, ou Sonnet 5.5, Haiku 5.5. SDK officiel `@anthropic-ai/sdk`, chargé à la demande, sortie JSON structurée. |
 | **Autre API compatible OpenAI** | Envoyé au serveur indiqué. | URL, clé et modèle : LM Studio, vLLM, etc. |
 
-Depuis l'extension, si Ollama refuse la requête (erreur CORS), lancez-le avec `OLLAMA_ORIGINS="moz-extension://*" ollama serve`.
+Ollama n'accepte par défaut que les pages servies depuis cet ordinateur (`localhost`) : l'éditeur lancé avec `npm run dev` ou Docker fonctionne tel quel. **Dans l'extension**, Ollama refuserait les requêtes (origine `moz-extension://`, erreur 403) ; l'extension retire donc l'en-tête `Origin` de ses propres requêtes vers Ollama sur cet ordinateur, et seulement des siennes : aucune configuration n'est nécessaire, et les sites web restent filtrés par Ollama. **Éditeur publié sur un domaine** : lancez Ollama avec `OLLAMA_ORIGINS="https://votre-domaine" ollama serve` (le message d'erreur donne la commande exacte).
 
 ## 9. L'extension Firefox (`apps/firefox-extension`)
 
 - **Champs pris en charge** : `textarea`, `input` de type texte (jamais `password`), éditeurs `contenteditable` (Gmail, messageries, forums), Shadow DOM, iframes `srcdoc` et `designMode`. **Ignorés** : `spellcheck="false"` (éditeurs de code), `data-relis="off"`, lecture seule, champs trop petits.
 - **Interface** : soulignements, pastille en bas à droite du champ (nombre d'alertes), bulle de correction, **Tout corriger (N)** puis **Annuler** pendant 6 secondes, lien **Ouvrir dans l'éditeur Relis ↗** qui transmet le texte du champ à l'éditeur embarqué.
 - **Corrections** appliquées par `execCommand('insertText')` : l'historique Ctrl+Z est conservé et React, Vue ou Angular voient la modification. Dans un éditeur riche, seuls les caractères modifiés sont remplacés (la mise en forme est préservée).
+- **Permissions** : `storage`, `activeTab`, accès aux sites (pour corriger leurs champs) et `webRequest` / `webRequestBlocking`, utilisées uniquement pour la reformulation avec Ollama (voir § 8).
 - **Réseau** uniquement depuis l'arrière-plan (la CSP des sites ne bloque pas l'API). Sans serveur, le moteur intégré prend le relais dans un Web Worker : tout fonctionne hors ligne.
 - **Performances** : champs instrumentés seulement au premier focus, un rendu par image, mesures groupées, champs hors écran ignorés. Redimensionner une page de 500 champs : 36 ms.
 - Texte de plus de 20 000 caractères : signalé par une pastille « … » au lieu d'un faux « aucune erreur ».
@@ -273,7 +274,7 @@ Depuis l'extension, si Ollama refuse la requête (erreur CORS), lancez-le avec `
 
 ### Installer l'extension
 
-Le plus simple : `npm run firefox` ouvre un Firefox jetable avec l'extension déjà chargée.
+Firefox 140 ou plus récent (142 sur Android). Le plus simple : `npm run firefox` ouvre un Firefox jetable avec l'extension déjà chargée.
 
 Dans votre Firefox habituel :
 
@@ -303,13 +304,15 @@ Détails techniques (divergences Gecko, positionnement, latence) et checklist de
 | `npm run build:all` | Éditeur, extension et vérification des types. |
 | `npm run firefox` | Lance Firefox avec l'extension et la page de test (`-- --verbose`, `-- --firefox=deved`). |
 | `npm test` | Tests unitaires (moteur, API, éditeur). |
+| `npm run verify` | Tests, construction de tout et vérification des types : ce que lance la vérification GitHub. |
 | `npm run test:firefox` | Vérification automatique de l'extension dans le vrai Firefox, sans fenêtre. |
 | `npm run typecheck` | Vérification TypeScript de tous les paquets. |
 
 ## 11. Tests et qualité
 
-- **`npm test`** : 133 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
-- **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
+- **`npm test`** : 134 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
+- **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, reformulation avec Ollama depuis l'extension (avec un faux Ollama qui applique la même règle d'origine que le vrai), Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
+- **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify`. Elle est réglée en lancement manuel (onglet *Actions* → *CI* → *Run workflow*), car sur un dépôt privé chaque exécution consomme des minutes GitHub Actions ; le fichier explique comment la lancer à chaque envoi.
 - **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
 
 ### Stress test

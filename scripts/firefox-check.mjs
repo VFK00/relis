@@ -21,6 +21,8 @@ const pages = path.join(root, 'apps/firefox-extension/test-pages');
 const show = process.argv.includes('--show');
 const firefoxBin = process.env.FIREFOX_BIN || (process.platform === 'darwin' ? '/Applications/Firefox.app/Contents/MacOS/firefox' : 'firefox');
 const PAGE_PORT = 8765;
+const EXT_UUID = '7e1a5c3b-2f4d-4e6a-9b8c-0d1e2f3a4b5c';
+const FAKE_OLLAMA_PORT = 11498;
 const BIDI_PORT = 9333 + Math.floor(Math.random() * 500);
 
 if (!existsSync(path.join(dist, 'manifest.json'))) {
@@ -39,6 +41,8 @@ writeFileSync(
     'user_pref("browser.startup.homepage_override.mstone", "ignore");',
     'user_pref("datareporting.policy.dataSubmissionEnabled", false);',
     'user_pref("app.normandy.enabled", false);',
+    // Adresse fixe de l'extension, pour ouvrir l'éditeur embarqué directement.
+    `user_pref("extensions.webextensions.uuids", ${JSON.stringify(JSON.stringify({ 'relis-correcteur@relis.local': EXT_UUID }))});`,
     ...(process.env.RELIS_GRANT ? ['user_pref("extensions.originControls.grantByDefault", true);'] : []),
   ].join('\n'),
 );
@@ -419,6 +423,54 @@ async function moreChecks() {
       }
     }
     expect('Ouvrir dans l’éditeur Relis (éditeur embarqué)', ok, detail);
+  }
+
+  // Reformuler avec Ollama depuis l'éditeur embarqué. Ollama refuse (403) les origines hors de sa
+  // liste, dont moz-extension:// : l'extension retire l'en-tête Origin de SES requêtes vers Ollama
+  // local, et seulement des siennes. Faux Ollama qui applique la même règle que le vrai.
+  {
+    const seen = [];
+    const allowed = (o) => /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?$/.test(o);
+    const fake = createServer((req, res) => {
+      const origin = req.headers.origin;
+      seen.push({ path: req.url, origin: origin ?? null });
+      if (origin && !allowed(origin)) return res.writeHead(403).end();
+      const cors = origin ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST' } : {};
+      if (req.method === 'OPTIONS') return res.writeHead(204, cors).end();
+      if (req.url === '/api/tags') return res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }).end(JSON.stringify({ models: [{ name: 'qwen2.5:7b' }] }));
+      req.resume();
+      req.on('end', () => res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }).end(JSON.stringify({ message: { content: JSON.stringify({ variants: ['Si j’avais su, je serais venu.', 'Je serais venu si j’avais su.', 'Averti, je serais venu.'] }) } })));
+    }).listen(FAKE_OLLAMA_PORT, '127.0.0.1');
+    const tab = (await send('browsingContext.create', { type: 'tab' })).context;
+    const inTab = async (expression) => (await send('script.evaluate', { expression, target: { context: tab }, awaitPromise: true })).result?.value;
+    const editorUrl = `moz-extension://${EXT_UUID}/editor/index.html`;
+    let detail = '';
+    let ok = false;
+    try {
+      await send('browsingContext.navigate', { context: tab, url: editorUrl, wait: 'complete' });
+      await inTab(`(() => { const s = JSON.parse(localStorage.getItem('relis:settings:v1') || '{}'); s.rephrase = { ...(s.rephrase || {}), provider: 'ollama', ollamaUrl: 'http://localhost:${FAKE_OLLAMA_PORT}' }; localStorage.setItem('relis:settings:v1', JSON.stringify(s)); return true; })()`);
+      await send('browsingContext.navigate', { context: tab, url: editorUrl, wait: 'complete' });
+      await sleep(1500);
+      await inTab(`(() => { const t = document.querySelector('textarea'); t.focus(); t.select(); document.execCommand('insertText', false, "Si j'aurais su, je serais venu."); t.setSelectionRange(3, 3); [...document.querySelectorAll('[role=tab]')].find((b) => b.textContent.includes('Reformuler')).click(); return true; })()`);
+      await sleep(500);
+      await inTab(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Reformuler').click(), true`);
+      let state = { variants: 0, error: null };
+      for (let i = 0; i < 40 && !state.variants && !state.error; i++) {
+        await sleep(250);
+        state = JSON.parse(await inTab(`JSON.stringify({ variants: document.querySelectorAll('article').length, error: document.querySelector('.bg-spelling-soft p')?.textContent ?? null })`));
+      }
+      // Une page web ordinaire doit toujours envoyer son Origin : la protection d'Ollama reste entière.
+      await evaluate(`fetch('http://localhost:${FAKE_OLLAMA_PORT}/api/tags').then(() => 1, () => 0)`);
+      const chat = seen.find((r) => r.path === '/api/chat');
+      const pageKeepsOrigin = seen.some((r) => r.origin === `http://localhost:${PAGE_PORT}`);
+      ok = state.variants === 3 && chat?.origin === null && pageKeepsOrigin;
+      detail = `propositions=${state.variants}${state.error ? `, erreur « ${state.error} »` : ''} ; Origin de l’extension vers Ollama : ${chat ? chat.origin ?? 'retiré' : 'aucune requête'} ; Origin d’une page web conservé : ${pageKeepsOrigin}`;
+    } finally {
+      await send('browsingContext.close', { context: tab }).catch(() => undefined);
+      await send('browsingContext.activate', { context }).catch(() => undefined);
+      fake.close();
+    }
+    expect('Reformuler avec Ollama depuis l’éditeur embarqué', ok, detail);
   }
 
   // Éditeur riche AVEC mise en forme (régression du stress test : espace avalée après </b>,

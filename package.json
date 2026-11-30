@@ -22,6 +22,7 @@
     "build:all": "npm run build && npm run build -w @relis/firefox-extension && npm run typecheck",
     "typecheck": "tsc -p packages/engine --noEmit && tsc -p services/api --noEmit && tsc -p apps/web --noEmit && tsc -p apps/firefox-extension --noEmit",
     "test": "npm run dicts && vitest run",
+    "verify": "npm test && npm run build:all",
     "api": "npm run dicts && npm run start -w @relis/api",
     "dev:api": "npm run dicts && npm run dev -w @relis/api",
     "dev:web": "npm run dicts && npm run dev -w @relis/web",

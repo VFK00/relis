@@ -116,21 +116,36 @@ function withTimeout(signal: AbortSignal | undefined, ms: number): AbortSignal {
 
 const trimSlash = (url: string) => url.trim().replace(/\/+$/, '');
 
-/** Modèles installés dans Ollama (vide si Ollama ne répond pas). */
-export async function listOllamaModels(url: string, signal?: AbortSignal): Promise<string[]> {
+/** Modèles installés dans Ollama ; `status` 0 si Ollama ne répond pas. */
+async function ollamaTags(url: string, signal?: AbortSignal): Promise<{ models: string[]; status: number }> {
   try {
     const response = await fetch(`${trimSlash(url)}/api/tags`, { signal: withTimeout(signal, 3000) });
-    if (!response.ok) return [];
+    if (!response.ok) return { models: [], status: response.status };
     const data = (await response.json()) as { models?: Array<{ name?: string }> };
-    return (data.models ?? []).map((m) => m.name ?? '').filter(Boolean);
+    return { models: (data.models ?? []).map((m) => m.name ?? '').filter(Boolean), status: response.status };
   } catch {
-    return [];
+    return { models: [], status: 0 };
   }
+}
+
+/** Modèles installés dans Ollama (vide si Ollama ne répond pas). */
+export async function listOllamaModels(url: string, signal?: AbortSignal): Promise<string[]> {
+  return (await ollamaTags(url, signal)).models;
+}
+
+/** Ollama refuse les origines hors de sa liste (OLLAMA_ORIGINS) : cas d'un éditeur publié sur un domaine. */
+function originRefused(): RephraseError {
+  const origin = typeof location !== 'undefined' ? location.origin : '';
+  return new RephraseError(
+    'Ollama refuse les requêtes de cette page (403).',
+    `Relancez Ollama en autorisant cette adresse : OLLAMA_ORIGINS="${origin}" ollama serve`,
+  );
 }
 
 async function viaOllama(passage: string, tone: Tone, language: string, s: RephraseSettings, signal?: AbortSignal): Promise<string[]> {
   const base = trimSlash(s.ollamaUrl || DEFAULT_REPHRASE.ollamaUrl);
-  const installed = await listOllamaModels(base, signal);
+  const { models: installed, status } = await ollamaTags(base, signal);
+  if (status === 403) throw originRefused();
   if (!installed.length) {
     throw new RephraseError(
       'Ollama ne répond pas sur cet ordinateur.',
@@ -160,6 +175,7 @@ async function viaOllama(passage: string, tone: Tone, language: string, s: Rephr
     if (signal?.aborted) throw error;
     throw new RephraseError('Ollama n’a pas répondu à temps.', 'Un premier appel charge le modèle en mémoire : réessayez dans quelques secondes.');
   }
+  if (response.status === 403) throw originRefused();
   if (!response.ok) throw new RephraseError(`Ollama a refusé la demande (${response.status}).`, `Vérifiez que le modèle « ${model} » est bien installé.`);
   const data = (await response.json()) as { message?: { content?: string } };
   return cleanVariants(parseJsonContent(data.message?.content ?? ''), passage);
