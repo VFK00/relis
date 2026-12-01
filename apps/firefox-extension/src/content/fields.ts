@@ -271,7 +271,7 @@ export class ContentEditableAdapter implements FieldAdapter {
 
   /**
    * Ordre d'essai :
-   * 1. execCommand('insertText') — chemin natif (beforeinput + input, Ctrl+Z) ; s'il renvoie true,
+   * 1. execCommand('insertText') - chemin natif (beforeinput + input, Ctrl+Z) ; s'il renvoie true,
    *    on NE rejoue PAS de repli : les éditeurs à modèle (Lexical, ProseMirror, Slate) peuvent
    *    appliquer la modification de façon asynchrone et un second ajout doublerait le texte ;
    * 2. beforeinput synthétique (insertReplacementText) : certains éditeurs l'interceptent ;

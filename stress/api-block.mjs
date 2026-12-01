@@ -21,7 +21,7 @@ setTimeout(() => ac.abort(), 200);
 await p;
 await new Promise((r) => setTimeout(r, 50));
 console.log('health juste après annulation client (mot 2400 lettres) :', await health(), 'ms');
-// 3) 100k car. faits de 60 mots de 1600 lettres : temps de blocage estimé — on mesure 5 mots
+// 3) 100k car. faits de 60 mots de 1600 lettres : temps de blocage estimé - on mesure 5 mots
 const five = Array.from({ length: 5 }, (_, i) => rnd(1600 + i)).join(' ');
 let t = performance.now();
 const r3 = await fetch(BASE + '/v2/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: five, language: 'fr-FR' }) });

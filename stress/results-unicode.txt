@@ -1,188 +1,188 @@
-## emoji avant faute — 85.7 ms, 3 matches fr-FR (détecté fr-FR 0.33 detector)
+## emoji avant faute - 85.7 ms, 3 matches fr-FR (détecté fr-FR 0.33 detector)
     FR_AUX_INFINITIF 11 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 21 5 "ecole" → ["école","écope","écale"] 
     FRENCH_WHITESPACE 26 1 "!" → [" !"] safe
    [fix it0] appliquées=3 sautées=0 restantes=0 pb=0 → "😀 Je suis allé a l'école !"
-## emoji collé au mot — 30.2 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
+## emoji collé au mot - 30.2 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
     FR_SPELLING_RULE 9 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "J'ai une erreurs😀 ici."
-## emoji collé avant mot — 0.8 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
+## emoji collé avant mot - 0.8 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
     FR_SPELLING_RULE 11 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "J'ai une 😀erreurs ici."
-## ZWJ dans mot — 0.5 ms, 0 matches fr-FR (détecté fr-FR 0.55 detector)
-## ZWJ famille + faute — 0.9 ms, 1 matches fr-FR (détecté fr-FR 0.19 detector)
+## ZWJ dans mot - 0.5 ms, 0 matches fr-FR (détecté fr-FR 0.55 detector)
+## ZWJ famille + faute - 0.9 ms, 1 matches fr-FR (détecté fr-FR 0.19 detector)
     ACCORD_NOMBRE 16 6 "enfant" → ["enfants"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "👨‍👩‍👧‍👦 Les enfants jouent."
-## drapeau + faute — 0.8 ms, 0 matches fr-FR (détecté fr-FR 0.56 detector)
-## skin tone — 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
+## drapeau + faute - 0.8 ms, 0 matches fr-FR (détecté fr-FR 0.56 detector)
+## skin tone - 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.55 detector)
     FR_SPELLING_RULE 15 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "👍🏽 c est une erreurs"
-## NFD accents — 1.8 ms, 1 matches fr-FR (détecté fr-FR 0.52 detector)
+## NFD accents - 1.8 ms, 1 matches fr-FR (détecté fr-FR 0.52 detector)
     FR_SPELLING_RULE 37 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Je suis allé à l'école, c'est une erreurs évidente. Ça marche très bien."
-## NFD faute accentuée — 2 ms, 2 matches fr-FR (détecté fr-FR 0.57 detector)
+## NFD faute accentuée - 2 ms, 2 matches fr-FR (détecté fr-FR 0.57 detector)
     FR_SPELLING_RULE 22 4 "tres" → ["très","tees","tris"] 
     FR_SPELLING_RULE 47 4 "tres" → ["très","tees","tris"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Il a mangé une pomme très mure et des fraises très bonnes."
-## NFD mot correct seul — 0.5 ms, 1 matches fr-FR (détecté es 0.25 detector)
+## NFD mot correct seul - 0.5 ms, 1 matches fr-FR (détecté es 0.25 detector)
     UPPERCASE_SENTENCE_START 0 7 "élève" → ["Élève"] safe
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Élève"
-## NFC vs NFD même texte (NFC) — 44.5 ms, 0 matches fr-FR (détecté fr-FR 0.66 detector)
-## NFC vs NFD même texte (NFD) — 0.9 ms, 0 matches fr-FR (détecté es 0.71 detector)
-## combinant isolé en début — 30 ms, 1 matches fr-FR (détecté fr-FR 0 request)
+## NFC vs NFD même texte (NFC) - 44.5 ms, 0 matches fr-FR (détecté fr-FR 0.66 detector)
+## NFC vs NFD même texte (NFD) - 0.9 ms, 0 matches fr-FR (détecté es 0.71 detector)
+## combinant isolé en début - 30 ms, 1 matches fr-FR (détecté fr-FR 0 request)
     FR_SPELLING_RULE 0 8 "́erreure" → ["ferreurs","terreurs","vergeure"] 
    !! PROBLÈME {"rule":"FR_SPELLING_RULE","offset":0,"length":8,"covered":"́erreure","repl":["ferreurs","terreurs","vergeure"],"problems":["commence par un diacritique combinant"]}
    [fix it0] appliquées=1 sautées=0 restantes=1 pb=0 → "ferreurs ici." | [{"rule":"UPPERCASE_SENTENCE_START","cov":"ferreurs","repl":["Ferreurs"]}]
    [fix it1] appliquées=1 sautées=0 restantes=0 pb=0 → "Ferreurs ici." | []
-## Zalgo léger — 53.9 ms, 3 matches fr-FR (détecté es 0.96 detector)
+## Zalgo léger - 53.9 ms, 3 matches fr-FR (détecté es 0.96 detector)
     FR_SPELLING_RULE 0 5 "U̶n̶e" → ["Unie","Une"] 
     FR_SPELLING_RULE 6 7 "erreure" → ["erreurs","erre ure","erreur"] 
     FR_SPELLING_RULE 14 5 "i̶c̶i" → ["ici"] 
    [fix it0] appliquées=3 sautées=0 restantes=0 pb=0 → "Unie erreurs ici."
-## RTL mélange — 0.6 ms, 1 matches fr-FR (détecté fr-FR 0.8 detector)
+## RTL mélange - 0.6 ms, 1 matches fr-FR (détecté fr-FR 0.8 detector)
     FR_SPELLING_RULE 27 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Le mot مرحبا est arabe, et erreurs est faux."
-## RLO override — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.19 detector)
+## RLO override - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.19 detector)
     FR_SPELLING_RULE 4 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Un ‮erreurs‬ texte."
-## CJK mélange — 0.6 ms, 1 matches fr-FR (détecté fr-FR 0.75 detector)
+## CJK mélange - 0.6 ms, 1 matches fr-FR (détecté fr-FR 0.75 detector)
     FR_SPELLING_RULE 34 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Le mot 你好 veut dire bonjour, mais erreurs est faux."
-## tabulations — 0.6 ms, 2 matches fr-FR (détecté fr-FR 0.33 detector)
+## tabulations - 0.6 ms, 2 matches fr-FR (détecté fr-FR 0.33 detector)
     FR_AUX_INFINITIF 8 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 18 5 "ecole" → ["école","écope","écale"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Je\tsuis\tallé\ta\tl'école."
-## \r\n — 0.8 ms, 2 matches fr-FR (détecté fr-FR 0.83 detector)
+## \r\n - 0.8 ms, 2 matches fr-FR (détecté fr-FR 0.83 detector)
     FR_AUX_INFINITIF 8 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 42 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Je suis allé.\r\nIl faut que tu fais.\r\nUne erreurs."
-## \r seul — 0.2 ms, 2 matches fr-FR (détecté fr-FR 0.83 detector)
+## \r seul - 0.2 ms, 2 matches fr-FR (détecté fr-FR 0.83 detector)
     FR_AUX_INFINITIF 8 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 40 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Je suis allé.\rIl faut que tu fais.\rUne erreurs."
-## U+2028 — 0.3 ms, 2 matches fr-FR (détecté fr-FR 0.69 detector)
+## U+2028 - 0.3 ms, 2 matches fr-FR (détecté fr-FR 0.69 detector)
     FR_AUX_INFINITIF 8 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 19 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Je suis allé. Une erreurs."
-## nul au milieu du mot — 3.8 ms, 2 matches fr-FR (détecté fr-FR 0.55 detector)
+## nul au milieu du mot - 3.8 ms, 2 matches fr-FR (détecté fr-FR 0.55 detector)
     FR_SPELLING_RULE 4 3 "err" → ["erg","air","ers"] 
     FR_SPELLING_RULE 8 4 "eure" → ["Eure","dure","sure"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Une erg\u0000Eure ici."
-## nul entre mots — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
+## nul entre mots - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
     FR_SPELLING_RULE 4 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Une\u0000erreurs\u0000ici."
-## surrogate haut isolé avant mot — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
+## surrogate haut isolé avant mot - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
     FR_SPELLING_RULE 5 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Une \ud83derreurs ici."
-## surrogate bas isolé après mot — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
+## surrogate bas isolé après mot - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
     FR_SPELLING_RULE 4 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Une erreurs\ude00 ici."
-## surrogates inversés — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.28 detector)
+## surrogates inversés - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.28 detector)
     FR_SPELLING_RULE 7 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Une \ude00\ud83d erreurs."
-## espace insécable fine — 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.69 detector)
+## espace insécable fine - 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.69 detector)
     FR_SPELLING_RULE 22 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Bonjour ! Ça va ? Une erreurs ;"
-## guillemets imbriqués — 0.8 ms, 2 matches fr-FR (détecté fr-FR 0.5 detector)
+## guillemets imbriqués - 0.8 ms, 2 matches fr-FR (détecté fr-FR 0.5 detector)
     FR_AUX_INFINITIF 23 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 38 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "« Il a dit : « je suis allé » puis « erreurs » »"
-## guillemets mixtes — 0.6 ms, 0 matches fr-FR (détecté fr-FR 0.17 detector)
-## apostrophe typographique — 1 ms, 2 matches fr-FR (détecté fr-FR 0.55 detector)
+## guillemets mixtes - 0.6 ms, 0 matches fr-FR (détecté fr-FR 0.17 detector)
+## apostrophe typographique - 1 ms, 2 matches fr-FR (détecté fr-FR 0.55 detector)
     FR_SPELLING_RULE 2 5 "ecole" → ["école","écope","écale"] 
     FR_SPELLING_RULE 18 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "L’école c’est une erreurs."
-## mathématiques 𝐞𝐫𝐫𝐞𝐮𝐫𝐞 — 27.8 ms, 1 matches fr-FR (détecté fr-FR 0.42 detector)
+## mathématiques 𝐞𝐫𝐫𝐞𝐮𝐫𝐞 - 27.8 ms, 1 matches fr-FR (détecté fr-FR 0.42 detector)
     FR_SPELLING_RULE 7 14 "𝐞𝐫𝐫𝐞𝐮𝐫𝐞" → [] 
-## lettres hors BMP + faute — 52.1 ms, 3 matches fr-FR (détecté fr-FR 0 request)
+## lettres hors BMP + faute - 52.1 ms, 3 matches fr-FR (détecté fr-FR 0 request)
     FR_SPELLING_RULE 0 6 "𝔘𝔫𝔢" → [] 
     FR_SPELLING_RULE 7 7 "erreure" → ["erreurs","erre ure","erreur"] 
     FR_SPELLING_RULE 15 6 "𝔦𝔠𝔦" → [] 
    [fix it0] appliquées=1 sautées=0 restantes=2 pb=0 → "𝔘𝔫𝔢 erreurs 𝔦𝔠𝔦." | [{"rule":"FR_SPELLING_RULE","cov":"𝔘𝔫𝔢","repl":[]},{"rule":"FR_SPELLING_RULE","cov":"𝔦𝔠𝔦","repl":[]}]
-## variation selector — 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.38 detector)
+## variation selector - 0.5 ms, 1 matches fr-FR (détecté fr-FR 0.38 detector)
     FR_SPELLING_RULE 13 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Un ❤️ et une erreurs."
-## ligature œ/Œ — 59.7 ms, 2 matches fr-FR (détecté fr-FR 0.48 detector)
+## ligature œ/Œ - 59.7 ms, 2 matches fr-FR (détecté fr-FR 0.48 detector)
     FR_SPELLING_RULE 3 6 "oeuvre" → ["œuvre","ouvre","levure"] 
     FR_SPELLING_RULE 16 5 "coeur" → ["cœur","codeur","cour"] 
    [fix it0] appliquées=2 sautées=0 restantes=1 pb=0 → "Un œuvre et un cœur, Œuvre." | [{"rule":"STYLE_REPEATED_WORD","cov":"Œuvre","repl":[]}]
-## majuscules accentuées — 29 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
+## majuscules accentuées - 29 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
     FR_SPELLING_RULE 6 7 "ERREURE" → ["ERREURS","ERRE URE","ERREUR"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "ÉCOLE ERREURS ÇA"
-## chiffres arabes-indiens — 31.4 ms, 1 matches fr-FR (détecté fr-FR 0.13 detector)
+## chiffres arabes-indiens - 31.4 ms, 1 matches fr-FR (détecté fr-FR 0.13 detector)
     FR_SPELLING_RULE 7 8 "erreures" → ["erre ures","erreur es","erreurs"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Il a ٣ erre ures."
-## soft hyphen — 28.2 ms, 2 matches fr-FR (détecté fr-FR 0.25 detector)
+## soft hyphen - 28.2 ms, 2 matches fr-FR (détecté fr-FR 0.25 detector)
     FR_SPELLING_RULE 4 2 "er" → ["re","e","et"] 
     FR_SPELLING_RULE 7 5 "reure" → ["re ure","heure","meure"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "Une re­re ure ici."
-## ZWSP — 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
+## ZWSP - 0.4 ms, 1 matches fr-FR (détecté fr-FR 0.41 detector)
     FR_SPELLING_RULE 4 7 "erreure" → ["erreurs","erre ure","erreur"] 
    [fix it0] appliquées=1 sautées=0 restantes=0 pb=0 → "Une​erreurs​ici."
-## BOM en tête — 0.5 ms, 2 matches fr-FR (détecté fr-FR 0.33 detector)
+## BOM en tête - 0.5 ms, 2 matches fr-FR (détecté fr-FR 0.33 detector)
     FR_AUX_INFINITIF 9 5 "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE 19 5 "ecole" → ["école","écope","écale"] 
    [fix it0] appliquées=2 sautées=0 restantes=0 pb=0 → "﻿Je suis allé a l'école."
-## chaîne vide — 0.1 ms, 0 matches fr-FR (détecté fr-FR 0 request)
-## un espace — 0.1 ms, 0 matches fr-FR (détecté fr-FR 0 request)
-## un émoji seul — 0.2 ms, 0 matches fr-FR (détecté fr-FR 0 request)
-## seulement ponctuation — 0.5 ms, 0 matches fr-FR (détecté fr-FR 0 request)
-## auto: "Bonjour" — 41.1 ms, 1 matches en-US (détecté en-US 0 fallback)
+## chaîne vide - 0.1 ms, 0 matches fr-FR (détecté fr-FR 0 request)
+## un espace - 0.1 ms, 0 matches fr-FR (détecté fr-FR 0 request)
+## un émoji seul - 0.2 ms, 0 matches fr-FR (détecté fr-FR 0 request)
+## seulement ponctuation - 0.5 ms, 0 matches fr-FR (détecté fr-FR 0 request)
+## auto: "Bonjour" - 41.1 ms, 1 matches en-US (détecté en-US 0 fallback)
     MORFOLOGIK_RULE_EN_US 0 7 "Bonjour" → ["Contour"] 
-## auto: "Hello" — 0.6 ms, 0 matches en-US (détecté en-US 0 fallback)
-## auto: "ok" — 1.2 ms, 1 matches en-US (détecté en-US 0 fallback)
+## auto: "Hello" - 0.6 ms, 0 matches en-US (détecté en-US 0 fallback)
+## auto: "ok" - 1.2 ms, 1 matches en-US (détecté en-US 0 fallback)
     UPPERCASE_SENTENCE_START 0 2 "ok" → ["Ok"] safe
-## auto: "Merci beaucoup" — 1 ms, 0 matches fr-FR (détecté fr-FR 0.28 detector)
-## auto: "the" — 0.5 ms, 1 matches en-US (détecté en-US 0.14 detector)
+## auto: "Merci beaucoup" - 1 ms, 0 matches fr-FR (détecté fr-FR 0.28 detector)
+## auto: "the" - 0.5 ms, 1 matches en-US (détecté en-US 0.14 detector)
     UPPERCASE_SENTENCE_START 0 3 "the" → ["The"] safe
-## auto: "a" — 0.5 ms, 1 matches en-US (détecté en-US 0.06 detector)
+## auto: "a" - 0.5 ms, 1 matches en-US (détecté en-US 0.06 detector)
     UPPERCASE_SENTENCE_START 0 1 "a" → ["A"] safe
-## auto: "Hola" — 1.3 ms, 1 matches en-US (détecté en-US 0 fallback)
+## auto: "Hola" - 1.3 ms, 1 matches en-US (détecté en-US 0 fallback)
     MORFOLOGIK_RULE_EN_US 0 4 "Hola" → ["Hols","Bola","Nola"] 
-## auto: "Danke" — 1.3 ms, 1 matches en-US (détecté en-US 0 fallback)
+## auto: "Danke" - 1.3 ms, 1 matches en-US (détecté en-US 0 fallback)
     MORFOLOGIK_RULE_EN_US 0 5 "Danke" → ["Dance","Dank","Danker"] 
-## auto: "Je" — 0.3 ms, 0 matches fr-FR (détecté fr-FR 0.14 detector)
-## auto: "Die" — 7 ms, 0 matches de-DE (détecté de-DE 0.14 detector)
-## auto: "este" — 7 ms, 1 matches es (détecté es 0.14 detector)
+## auto: "Je" - 0.3 ms, 0 matches fr-FR (détecté fr-FR 0.14 detector)
+## auto: "Die" - 7 ms, 0 matches de-DE (détecté de-DE 0.14 detector)
+## auto: "este" - 7 ms, 1 matches es (détecté es 0.14 detector)
     UPPERCASE_SENTENCE_START 0 4 "este" → ["Este"] safe
-## auto: "Ich bin müde" — 0.3 ms, 0 matches de-DE (détecté de-DE 0.41 detector)
-## auto: "Je suis fatigué" — 1 ms, 0 matches fr-FR (détecté fr-FR 0.41 detector)
-## auto: "I am tired" — 28 ms, 1 matches de-DE (détecté de-DE 0.41 detector)
+## auto: "Ich bin müde" - 0.3 ms, 0 matches de-DE (détecté de-DE 0.41 detector)
+## auto: "Je suis fatigué" - 1 ms, 0 matches fr-FR (détecté fr-FR 0.41 detector)
+## auto: "I am tired" - 28 ms, 1 matches de-DE (détecté de-DE 0.41 detector)
     GERMAN_SPELLER_RULE 5 5 "tired" → ["trier","trieb","toren"] 
-## auto: "Estoy cansado" — 52.8 ms, 2 matches en-US (détecté en-US 0 fallback)
+## auto: "Estoy cansado" - 52.8 ms, 2 matches en-US (détecté en-US 0 fallback)
     MORFOLOGIK_RULE_EN_US 0 5 "Estoy" → ["Es toy","Sepoy","Seton"] 
     MORFOLOGIK_RULE_EN_US 6 7 "cansado" → ["cans ado"] 
-## auto: mélange fr/en — 62.1 ms, 3 matches fr-FR (détecté fr-FR 0.33 detector)
+## auto: mélange fr/en - 62.1 ms, 3 matches fr-FR (détecté fr-FR 0.33 detector)
     FR_SPELLING_RULE 21 2 "is" → ["si","id","ks"] 
     FR_SPELLING_RULE 24 9 "cancelled" → ["mancelles","mancelle"] 
     FR_SPELLING_RULE 35 5 "sorry" → ["lorry","Corey","tory"] 
-## auto: code — 27 ms, 1 matches en-US (détecté en-US 0 fallback)
+## auto: code - 27 ms, 1 matches en-US (détecté en-US 0 fallback)
     UPPERCASE_SENTENCE_START 0 5 "const" → ["Const"] safe
-## auto: emojis — 17.5 ms, 0 matches en-US (détecté en-US 0 fallback)
-## auto: chiffres — 0.2 ms, 0 matches en-US (détecté en-US 0 fallback)
-## auto: anglais avec accents — 104.7 ms, 4 matches en-US (détecté en-US 0.39 detector)
+## auto: emojis - 17.5 ms, 0 matches en-US (détecté en-US 0 fallback)
+## auto: chiffres - 0.2 ms, 0 matches en-US (détecté en-US 0 fallback)
+## auto: anglais avec accents - 104.7 ms, 4 matches en-US (détecté en-US 0.39 detector)
     MORFOLOGIK_RULE_EN_US 4 4 "café" → ["cafe","caff","cage"] 
     MORFOLOGIK_RULE_EN_US 16 5 "crème" → ["creme","crime","crepe"] 
     MORFOLOGIK_RULE_EN_US 22 6 "brûlée" → [] 
     MORFOLOGIK_RULE_EN_US 35 6 "piñata" → ["pinata","pitta","pita"] 
-## auto: français sans accents — 1.1 ms, 1 matches fr-FR (détecté fr-FR 0.67 detector)
+## auto: français sans accents - 1.1 ms, 1 matches fr-FR (détecté fr-FR 0.67 detector)
     UPPERCASE_SENTENCE_START 0 2 "il" → ["Il"] safe
-## auto: SMS fr — 29.2 ms, 4 matches fr-FR (détecté fr-FR 0.58 detector)
+## auto: SMS fr - 29.2 ms, 4 matches fr-FR (détecté fr-FR 0.58 detector)
     UPPERCASE_SENTENCE_START 0 3 "slt" → ["Slt"] safe
     FR_SPELLING_RULE 4 2 "cv" → ["Sv","cd","cf"] 
     UPPERCASE_SENTENCE_START 9 3 "tkt" → ["Tkt"] safe
     FR_SPELLING_RULE 13 5 "jsuis" → ["jouis","suis","usais"] 
-## auto: espagnol sans accents — 0.4 ms, 1 matches es (détecté es 0.66 detector)
+## auto: espagnol sans accents - 0.4 ms, 1 matches es (détecté es 0.66 detector)
     UPPERCASE_SENTENCE_START 0 4 "hola" → ["Hola"] safe
-## auto: allemand sans umlaut — 0.3 ms, 1 matches de-DE (détecté de-DE 0.96 detector)
+## auto: allemand sans umlaut - 0.3 ms, 1 matches de-DE (détecté de-DE 0.96 detector)
     UPPERCASE_SENTENCE_START 0 3 "ich" → ["Ich"] safe
-## auto: italien (non pris en charge) — 53.5 ms, 5 matches en-US (détecté en-US 0 fallback)
+## auto: italien (non pris en charge) - 53.5 ms, 5 matches en-US (détecté en-US 0 fallback)
     MORFOLOGIK_RULE_EN_US 11 4 "stai" → ["stay","stab","stag"] 
     MORFOLOGIK_RULE_EN_US 20 3 "sto" → ["sot","sty","Sta"] 
     MORFOLOGIK_RULE_EN_US 24 4 "bene" → ["been","bend","gene"] 
     MORFOLOGIK_RULE_EN_US 30 6 "grazie" → ["Gracie","graze","braze"] 
     MORFOLOGIK_RULE_EN_US 37 5 "mille" → ["mile","mills","mill"] 
-## auto: portugais (non pris en charge) — 56.2 ms, 8 matches es (détecté es 0.99 detector)
+## auto: portugais (non pris en charge) - 56.2 ms, 8 matches es (détecté es 0.99 detector)
     ES_SIGNOS_APERTURA 0 3 "Olá" → ["¿Olá"] 
     MORFOLOGIK_RULE_ES 5 4 "tudo" → ["tuco","tufo","tuvo"] 
     MORFOLOGIK_RULE_ES 10 3 "bem" → ["ben","bum","bel"] 
@@ -191,9 +191,9 @@
     MORFOLOGIK_RULE_ES 24 5 "muito" → ["multo","muido","guito"] 
     MORFOLOGIK_RULE_ES 30 3 "bem" → ["ben","bum","bel"] 
     MORFOLOGIK_RULE_ES 35 8 "obrigado" → ["abrigado","obligado","orbitado"] 
-## auto: phrase EN 1re puis FR — 27.5 ms, 1 matches fr-FR (détecté fr-FR 0.77 detector)
+## auto: phrase EN 1re puis FR - 27.5 ms, 1 matches fr-FR (détecté fr-FR 0.77 detector)
     FR_SPELLING_RULE 6 5 "world" → ["orle","bord","gord"] 
-## fr-FR sur texte anglais — 108 ms, 8 matches fr-FR (détecté en-US 0.99 detector)
+## fr-FR sur texte anglais - 108 ms, 8 matches fr-FR (détecté en-US 0.99 detector)
     FR_SPELLING_RULE 0 3 "The" → ["Thé","Te","Té"] 
     FR_SPELLING_RULE 4 5 "quick" → ["kick","Buick","stick"] 
     FR_SPELLING_RULE 10 5 "brown" → ["Brown","Bron","groin"] 
@@ -202,4 +202,4 @@
     FR_SPELLING_RULE 31 3 "the" → ["thé","te","té"] 
     FR_SPELLING_RULE 35 4 "lazy" → ["lady","Laly","Ally"] 
     FR_SPELLING_RULE 40 3 "dog" → ["don","dot","dag"] 
-## auto preferredVariants de-CH — 51 ms, 0 matches de-CH (détecté de-CH 0.89 detector)
+## auto preferredVariants de-CH - 51 ms, 0 matches de-CH (détecté de-CH 0.89 detector)

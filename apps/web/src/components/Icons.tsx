@@ -129,13 +129,7 @@ export const IconSun = (p: IconProps) => (
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <linearGradient id="relis-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--color-brand)" />
-          <stop offset="1" stopColor="var(--color-iris)" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="18" fill="url(#relis-logo)" />
+      <rect width="64" height="64" rx="16" fill="var(--color-brand)" />
       <path d="M18 34.5l9 9 19-21" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

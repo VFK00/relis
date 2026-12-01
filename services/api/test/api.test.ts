@@ -116,7 +116,7 @@ describe('API /v2', () => {
   });
 });
 
-describe('API — entrées refusées (stress test)', () => {
+describe('API - entrées refusées (stress test)', () => {
   it('refuse un paramètre text en tableau ou en nombre', async () => {
     const arr = await app.inject({ method: 'POST', url: '/v2/check', payload: { text: ['a', 'b'], language: 'fr-FR' } });
     expect(arr.statusCode).toBe(400);

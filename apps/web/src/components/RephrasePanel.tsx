@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { pickPassage, providerLabel, rephrase, RephraseError, TONES, wordDiff, type RephraseSettings, type Tone } from '../lib/rephrase.ts';
-import { IconCheck, IconCopy, IconRefresh, IconSettings, IconSparkle, IconX } from './Icons.tsx';
+import { IconCheck, IconCopy, IconRefresh, IconSettings, IconX } from './Icons.tsx';
 
 interface Props {
   header: ReactNode;
@@ -73,9 +73,9 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
     <aside className="card flex min-h-0 flex-col lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-100px)]">
       {header}
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
-        <div className="rounded-xl border border-line bg-canvas/60 p-3.5">
+        <div className="border-l-2 border-line-strong py-0.5 pl-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11.5px] font-semibold tracking-[0.06em] text-faint uppercase">
+            <span className="text-[12.5px] font-semibold text-ink-soft">
               {whole ? 'Tout le texte' : selection.end > selection.start ? 'Sélection' : 'Phrase sous le curseur'}
             </span>
             <label className="flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-ink-soft select-none">
@@ -101,8 +101,8 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
                 role="radio"
                 aria-checked={tone === t.id}
                 onClick={() => setTone(t.id)}
-                className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
-                  tone === t.id ? 'border-transparent bg-ink text-surface' : 'border-line bg-surface text-ink-soft hover:border-line-strong'
+                className={`rounded-md border px-2.5 py-1 text-[13px] font-medium transition-colors ${
+                  tone === t.id ? 'border-ink bg-ink text-surface' : 'border-line text-ink-soft hover:border-line-strong hover:text-ink'
                 }`}
               >
                 {t.label}
@@ -112,32 +112,31 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
         </div>
 
         {state.kind === 'loading' ? (
-          <button type="button" onClick={cancel} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-[14px] font-semibold text-ink-soft hover:border-line-strong">
+          <button type="button" onClick={cancel} className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-[14px] font-semibold text-ink-soft hover:border-line-strong">
             <IconX size={16} /> Annuler · <Elapsed since={state.startedAt} />
           </button>
         ) : (
-          <button type="button" onClick={run} disabled={!range || tooLong} className="cta mt-4 flex w-full items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-[14.5px] font-semibold text-white disabled:cursor-not-allowed">
-            <IconSparkle size={18} /> {state.kind === 'done' ? 'Nouvelles propositions' : 'Reformuler'}
+          <button type="button" onClick={run} disabled={!range || tooLong} className="mt-4 flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-track disabled:text-muted">
+            {state.kind === 'done' ? 'Nouvelles propositions' : 'Reformuler'}
           </button>
         )}
         <button
           type="button"
           onClick={onOpenSettings}
-          className="mx-auto mt-2 flex max-w-full items-center gap-1.5 text-[11.5px] whitespace-nowrap text-faint hover:text-ink-soft"
+          className="mx-auto mt-2 flex max-w-full items-center gap-1.5 text-[12px] whitespace-nowrap text-muted hover:text-ink"
           title={local ? 'Modèle local : rien ne quitte votre ordinateur. Cliquer pour changer de moteur.' : 'Le passage est envoyé à ce service. Cliquer pour changer de moteur.'}
         >
-          <span className={`size-1.5 shrink-0 rounded-full ${local ? 'bg-ok' : 'bg-brand'}`} aria-hidden="true" />
           <span className="truncate">{providerLabel(settings)}</span>
-          <span className="shrink-0">· {local ? 'privé' : 'en ligne'}</span>
+          <span className={`shrink-0 ${local ? 'text-ok' : ''}`}>· {local ? 'reste sur votre ordinateur' : 'envoyé en ligne'}</span>
           <IconSettings size={12} className="shrink-0" />
         </button>
 
-        <div className="mt-4 space-y-2.5" aria-live="polite">
+        <div className="mt-5 space-y-3" aria-live="polite">
           {state.kind === 'loading' && (
             <>
-              <p className="text-center text-[12px] text-muted">{local ? 'Le modèle local rédige… le premier appel le charge en mémoire.' : 'Claude rédige vos propositions…'}</p>
+              <p className="text-center text-[12px] text-muted">{local ? 'Le modèle local rédige. Le premier appel le charge en mémoire, ce qui prend un peu plus de temps.' : 'Rédaction des propositions…'}</p>
               {[0, 1, 2].map((i) => (
-                <div key={i} className="shimmer rounded-xl border border-line p-4">
+                <div key={i} className="shimmer rounded-lg border border-line p-4">
                   <div className="h-3 w-11/12 rounded bg-track" />
                   <div className="mt-2.5 h-3 w-4/5 rounded bg-track" />
                   <div className="mt-2.5 h-3 w-2/3 rounded bg-track" />
@@ -147,7 +146,7 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
           )}
 
           {state.kind === 'error' && (
-            <div className="rounded-xl border border-spelling/30 bg-spelling-soft p-4">
+            <div className="rounded-lg border border-spelling/30 bg-spelling-soft p-4">
               <p className="text-[13.5px] font-semibold text-spelling">{state.message}</p>
               {state.hint && <p className="mt-1 text-[12.5px] leading-relaxed text-ink-soft">{state.hint}</p>}
               <div className="mt-3 flex gap-3 text-[12.5px] font-semibold">
@@ -163,7 +162,7 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
 
           {state.kind === 'done' &&
             state.variants.map((variant, i) => (
-              <article key={`${i}-${variant}`} className="card-enter group rounded-xl border border-line bg-surface p-4 transition-shadow hover:border-line-strong hover:shadow-[var(--shadow-card)]" style={{ animationDelay: `${i * 60}ms` }}>
+              <article key={`${i}-${variant}`} className="border-t border-line pt-3 first:border-t-0 first:pt-0">
                 <p className="font-[family-name:var(--font-editor)] text-[14.5px] leading-relaxed text-ink">
                   {wordDiff(state.original, variant).map((part, k) =>
                     part.added ? (
@@ -185,14 +184,14 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
                       onToast('Passage remplacé · Ctrl+Z pour revenir');
                     }}
                     title={stillThere ? 'Remplacer le passage par cette version' : 'Le texte a changé depuis : relancez la reformulation'}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[13px] font-semibold text-white shadow-sm hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <IconCheck size={15} strokeWidth={2.2} /> Remplacer
                   </button>
                   <button
                     type="button"
                     onClick={() => void navigator.clipboard?.writeText(variant).then(() => onToast('Proposition copiée'), () => onToast('Copie impossible'))}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-muted hover:bg-canvas hover:text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium text-muted hover:bg-canvas hover:text-ink"
                   >
                     <IconCopy size={14} /> Copier
                   </button>
@@ -201,7 +200,7 @@ export function RephrasePanel({ header, text, selection, language, settings, onR
             ))}
 
           {state.kind === 'idle' && range && (
-            <p className="px-2 pt-2 text-center text-[12px] leading-relaxed text-faint">Trois propositions apparaîtront ici. Les mots modifiés sont surlignés en vert.</p>
+            <p className="px-2 pt-2 text-center text-[12.5px] leading-relaxed text-muted">Trois propositions apparaîtront ici. Les mots modifiés sont surlignés en vert.</p>
           )}
         </div>
       </div>

@@ -102,7 +102,7 @@ const ELIDABLE: Record<string, string> = {
   si: 's',
 };
 
-/** Mots commençant par un h aspiré (pas d'élision) — formes courantes. */
+/** Mots commençant par un h aspiré (pas d'élision) - formes courantes. */
 const H_ASPIRE = new Set(
   (
     'hache haches hacher haché haie haies haillon haillons haine haïr hais hait haïssent hall halle halles halte haltes hamac hamacs hameau hameaux ' +

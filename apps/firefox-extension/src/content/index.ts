@@ -199,7 +199,7 @@ class FieldController {
     this.layer = el('div', 'relis-layer');
     this.badge = el('div', 'relis-badge');
     this.badge.setAttribute('role', 'button');
-    this.badge.title = 'Relis — cliquer pour voir les suggestions';
+    this.badge.title = 'Relis - cliquer pour voir les suggestions';
     keepFocus(this.badge);
     this.badge.addEventListener('click', (event) => {
       event.stopPropagation();

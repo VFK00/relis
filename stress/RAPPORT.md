@@ -1,6 +1,6 @@
-# Stress test « hardcore » de Relis — rapport
+# Stress test « hardcore » de Relis - rapport
 
-> **Suivi des corrections (30/11/2026)** — corrigé et couvert par des tests :
+> **Suivi des corrections (30/11/2026)** - corrigé et couvert par des tests :
 > - **B1** mot très long : plus de vérification au-delà de 45 caractères, plus de suggestions au-delà de 30, génération des variantes sans reconstruction de chaînes (10 000 lettres : > 20 s → 3 ms). Expression des e-mails bornée (« a.a.a… » ×50 000 : 12 s → 0,5 s).
 > - **B2** taille de réponse : phrase recopiée bornée à 600 caractères autour de l'alerte, 2 000 alertes au plus (`incompleteResults: true`).
 > - **B3** éditeur riche mis en forme : on ne remplace que les caractères qui changent ; « Tout corriger » et « Annuler » s'arrêtent net si le champ réagit autrement que prévu.
@@ -10,8 +10,8 @@
 >   - G6 détection de langue : normalisation NFC, lexique de mots caractéristiques pour les textes courts ; portugais et italien reconnus comme non pris en charge (pas de correcteur étranger, `incompleteResults`).
 >   - G10/M3 : trait d'union conditionnel, chasse nulle et caractère nul tolérés dans les mots ; un mot ne commence plus par un accent isolé.
 >   - G9 grammaire : subjonctif (« il faut que tu fais »), « a » → « à » après participe ou infinitif, « si j'aurais », « est partit », « plus meilleur », « c'est c'est », « Their going », « She dont » ; pléonasme « monté en haut de » corrigé ; « erreures » → « erreurs ».
->   - G3 éditeur web : 100 cartes affichées (bouton « Afficher plus »), tableau de bord en rendu différé — frappe à 99 000 caractères : 220 → 36 ms par touche.
->   - G4 extension : miroir synchronisé une fois par rendu, champs hors écran ignorés, lectures avant écritures — redimensionnement avec 500 champs : 722 → 36 ms.
+>   - G3 éditeur web : 100 cartes affichées (bouton « Afficher plus »), tableau de bord en rendu différé - frappe à 99 000 caractères : 220 → 36 ms par touche.
+>   - G4 extension : miroir synchronisé une fois par rendu, champs hors écran ignorés, lectures avant écritures - redimensionnement avec 500 champs : 722 → 36 ms.
 >   - G7 : liste triée en cache, écriture disque regroupée. G8 : `interpretAs` non textuel → 400. M1 : origine refusée → 403 sans calcul. M2 : tableaux et nombres refusés pour text/language. M4 : symboles appariés en temps linéaire (2,3 s → 0,24 s). M5 : nouvel essai du serveur espacé (30 s → 10 min). M6 : cache du moteur réduit à 1 000 segments dans le navigateur.
 >   - Non traités : M7 (comportement normal de Node), M8 (pas de suggestion possible pour une répétition de style), « Je les ai vu » (accord du participe avec le COD placé avant, trop d'ambiguïtés pour une règle simple).
 
@@ -43,13 +43,13 @@ Légende : **[OBSERVÉ]** = mesuré ou reproduit ; **[SUPPOSÉ]** = déduit de l
 | G8 | gênant | `interpretAs` non-chaîne accepté → offsets faux et une alerte de longueur 0 | moteur / API |
 | G9 | gênant | Classement des suggestions et faux positifs qui rendent les corrections automatiques dangereuses | moteur |
 | G10 | gênant | Trait d'union conditionnel (U+00AD) et caractère nul coupent les mots (fausses fautes, correction qui casse le mot) | moteur |
-| M1–M8 | mineur | Voir la section « Mineurs » | divers |
+| M1 à M8 | mineur | Voir la section « Mineurs » | divers |
 
 ---
 
 ## Bloquants
 
-### B1 — Mots longs : temps quadratique et explosion mémoire dans le correcteur orthographique (déni de service sur l'API)
+### B1 - Mots longs : temps quadratique et explosion mémoire dans le correcteur orthographique (déni de service sur l'API)
 
 **[OBSERVÉ] Reproduction minimale (moteur seul)** : `check('Le ' + 'a'.repeat(10000) + ' est long.', 'fr-FR')` → plus de 20 s (le délai du test a coupé). Même chose avec `'你好世界'.repeat(12500)`, `'é'.repeat(50000)`, `"l'".repeat(50000)` et du Zalgo.
 
@@ -58,10 +58,10 @@ Mesures (un seul mot, `fr-FR`) :
 | longueur du mot | `a…a` | lettres variées | CJK | lettres variées, catégorie TYPOS désactivée |
 |---|---|---|---|---|
 | 200 | 67 ms | 163 ms | 85 ms | 0,4 ms |
-| 400 | 199 ms | 278 ms | 290 ms | — |
+| 400 | 199 ms | 278 ms | 290 ms | - |
 | 800 | 658 ms | 1 012 ms | 983 ms | 0,7 ms |
 | 1 600 | 2 450 ms | 3 690 ms | 3 553 ms | 1,1 ms |
-| 10 000 | > 20 s | > 20 s | > 20 s | — |
+| 10 000 | > 20 s | > 20 s | > 20 s | - |
 
 Ces temps sont quadratiques. Sans la catégorie TYPOS, la vérification reste instantanée : la cause est donc le correcteur orthographique.
 Cas réalistes mesurés : une chaîne base64 de 30 000 caractères prend 3,0 s, une chaîne hexadécimale de 10 000 caractères 2,7 s, et `"l'".repeat(1000)+'arbre'` 5,4 s (602 Mo de tas).
@@ -76,7 +76,7 @@ Attendu : un temps borné par mot, par exemple pas de suggestions au-delà d'env
 Piste [SUPPOSÉ, lecture de `spell/speller.ts`] : `edits(base, alphabet)` (niveau 1) et `phoneticVariants` n'ont aucune limite de longueur. Ils produisent environ n × |alphabet| × 2 chaînes de n caractères (environ 240 Mo pour n = 1 600). La boucle de découpage des mots composés dans `isCorrect` est elle aussi en O(n²).
 [SUPPOSÉ] Dans l'extension et l'éditeur, le Web Worker local serait gelé de la même façon. La page ne serait pas bloquée, mais toutes les vérifications suivantes attendraient. Ce cas n'a pas été mesuré dans Firefox.
 
-### B2 — Réponse de taille quadratique : erreur 500 « Invalid string length »
+### B2 - Réponse de taille quadratique : erreur 500 « Invalid string length »
 
 **[OBSERVÉ] Reproduction** :
 ```
@@ -89,7 +89,7 @@ curl -s -o /dev/null -w '%{http_code} %{time_total}\n' -H 'content-type: applica
 - Attendu : une réponse dont la taille croît avec le texte, par exemple en tronquant `sentence` (LanguageTool tronque) ou en ne la renvoyant qu'une fois.
 - Un paragraphe sans point final et plein d'erreurs (dictée, texte collé sans ponctuation) déclenche la même chose. `phrase sans ponct 100k` donne 7 408 alertes ; la taille JSON n'a pas été mesurée pour ce cas.
 
-### B3 — Extension, contenteditable mis en forme : une correction mange l'espace, et « Annuler » détruit le texte
+### B3 - Extension, contenteditable mis en forme : une correction mange l'espace, et « Annuler » détruit le texte
 
 **[OBSERVÉ] Reproduction minimale** (Firefox 161 réel, vrais clics) : `<div contenteditable><p>Je suis <b>aller</b> a la plage.</p></div>`. On clique dans le champ, puis sur la pastille, puis sur la suggestion « allé ».
 - Observé : `<p>Je suis <b>allé</b>a la plage.</p>`. L'espace après `</b>` a disparu.
@@ -101,7 +101,7 @@ curl -s -o /dev/null -w '%{http_code} %{time_total}\n' -H 'content-type: applica
 - Après **Annuler** (texte de la page) : `Je suis allera l'éecole😀 . C'est une eerreure / AuAu jour d'aujourd'hui ,l faut que tu fais attention. / BiMalgré qu' soit tard,  ,etexte texteUnunererreureedeuxrreurs`. Les paragraphes sont fusionnés, la liste a disparu et le texte est mélangé : **perte de données**.
 - En revanche, 12 × Ctrl+Z restaurent exactement le HTML d'origine. Dans un `<textarea>` ou un contenteditable sans mise en forme (`#ce-plain`), « Annuler » restaure correctement (7 cas sur 7).
 
-### B4 — « Tout corriger » applique les corrections non sûres et casse le texte (extension et éditeur web)
+### B4 - « Tout corriger » applique les corrections non sûres et casse le texte (extension et éditeur web)
 
 Le README annonce : « **Tout corriger** (corrections sûres uniquement) ». **[OBSERVÉ]** L'extension (`fixableMatches`) et l'éditeur web appliquent la première suggestion de **toutes** les alertes. Résultats obtenus par vrais clics dans Firefox :
 
@@ -121,38 +121,38 @@ Le README annonce : « **Tout corriger** (corrections sûres uniquement) ». **[
 
 ## Gênants
 
-### G1 — Faux « aucune erreur » au-delà des limites
+### G1 - Faux « aucune erreur » au-delà des limites
 **[OBSERVÉ]**
-- Extension (`MAX_LENGTH = 20_000` dans `content/index.ts`) : un `<textarea>` de 100 000 caractères, un de **20 001** caractères et un contenteditable de 81 600 caractères affichent une pastille verte **« ✓ — Relis : aucune erreur »**, alors que les textes contiennent des centaines de fautes (19 900 caractères → 312 alertes).
+- Extension (`MAX_LENGTH = 20_000` dans `content/index.ts`) : un `<textarea>` de 100 000 caractères, un de **20 001** caractères et un contenteditable de 81 600 caractères affichent une pastille verte **« ✓ - Relis : aucune erreur »**, alors que les textes contiennent des centaines de fautes (19 900 caractères → 312 alertes).
 - Éditeur web : à **100 001** caractères, 0 surlignage et le bouton affiche **« Tout est correct »**. Aucun message de limite trouvé dans la page (recherche de « limite / exceeds / too long / maximum / 413 »). À 100 000 caractères : 1 451 surlignages.
 - Attendu : un état explicite du type « texte trop long, non vérifié ».
 
-### G2 — Tokeniseur quadratique (alternative `email` de `TOKEN_RE`)
+### G2 - Tokeniseur quadratique (alternative `email` de `TOKEN_RE`)
 **[OBSERVÉ]** Délais mesurés avec la catégorie TYPOS active, puis confirmés avec TYPOS désactivé (le tokeniseur seul est en cause) :
 `'a.'.repeat(50000)` 12,7 s ; `'a_'`, `'a+'`, `'a%'` × 50 000 : 12,6 à 12,9 s ; `'mot.'.repeat(25000)` 6,5 s ; `'x@'+'a.'×49 990` 12,5 s ; `'a.'×16 000` (TYPOS désactivé) 1,36 s.
 [SUPPOSÉ] `[\p{L}\p{N}._%+\-]+@` relit toute la suite de caractères autorisés à chaque début de mot qui ne contient pas de `@`. Dans l'API, ces cas bloquent la boucle d'événements comme B1.
 
-### G3 — Éditeur web : frappe très lente dans un gros document
+### G3 - Éditeur web : frappe très lente dans un gros document
 **[OBSERVÉ]** (`vite preview` sur la copie figée, Firefox sans fenêtre, sans extension)
 - Collage de 100 000 caractères : stable en 3,0 s (moteur local) ou 2,6 s (API), avec un gel maximal de 579 ms. C'est correct.
 - **Frappe de 98 caractères au milieu de ce texte : 73 s en moteur local, soit 749 ms par touche, et 80 s en mode API, soit 816 ms par touche.** Gels jusqu'à 1,8 s ; 191 échantillons sur 199 au-dessus de 50 ms. La RSS de Firefox atteint 2,8 Go. Aucune frappe perdue (insertion exacte).
 - Frappe rapide de 2 000 caractères dans un éditeur vide : correcte (gel maximal de 33 ms, texte identique).
 - [SUPPOSÉ] Cause : tout le calque de surlignage (1 451 `<mark>`) et le panneau (environ 1 500 cartes) sont recalculés et redessinés à chaque touche.
 
-### G4 — Extension : saccades
+### G4 - Extension : saccades
 **[OBSERVÉ]**
 - Frappe de 50 caractères à la fin d'un `<textarea>` de 19 900 caractères (312 alertes) : 30 échantillons sur 39 au-dessus de 50 ms (max 80 ms), soit 2,7 s pour 50 touches. [SUPPOSÉ] Chaque touche relance `rangeRects` pour toutes les alertes.
 - Page à 500 `<textarea>` cliqués un par un : 500 pastilles, 880 alertes, 2 380 nœuds de calque. Le défilement reste fluide (gel max 50 ms), mais **4 redimensionnements de la fenêtre provoquent 4 gels de plus de 200 ms, jusqu'à 1 063 ms**. RSS : 1 164 → 1 446 Mo.
 - Frappe très rapide (3 000 touches à 972 touches/s, 2 000 dans un `<input>`) : aucune touche perdue, gel max 21 ms, pastille juste (45 = API, 28 = API).
 
-### G5 — Extension : changement de valeur par script pendant une vérification
+### G5 - Extension : changement de valeur par script pendant une vérification
 **[OBSERVÉ]** On tape `Je suis aller a l'ecole. C'est une erreure.`, on attend 380 ms, puis `textarea.value = 'Bonjour à tous, ceci est un texte correct.'` (sans événement `input`, comme le fait React quand il vide un champ).
 - 2,5 s plus tard, la pastille indique toujours **« 3 suggestions »** et la bulle liste « aller / ecole / erreure », absents du texte. « Tout corriger (3) » ne modifie pas le texte, ce qui est heureux.
 - Une seconde affectation (`"Il faut que tu fais attention a ce que tu dis, c'est une erreure."`, 1 alerte attendue) laisse encore « 3 » au bout de 1,5 s.
 - Pour un contenteditable dont on remplace `innerHTML`, l'état est correctement remis à « ✓ ».
 - Attendu : détecter le changement (le `poll` toutes les 400 ms existe déjà) et revérifier.
 
-### G6 — Détection de langue
+### G6 - Détection de langue
 **[OBSERVÉ]** API, `language=auto` :
 - `"Les élèves ont été très sérieux."` en **NFD** → `es` (0,71). Les 5 mots sont signalés comme fautes d'espagnol (`MORFOLOGIK_RULE_ES`). En NFC → `fr-FR`. [SUPPOSÉ] Les classes `[éèê…]` de `detect.ts` ne reconnaissent que les caractères précomposés.
 - `"I am tired"` → `de-DE`, et « tired » est signalé par le correcteur allemand.
@@ -161,19 +161,19 @@ Le README annonce : « **Tout corriger** (corrections sûres uniquement) ». **[
 - Mélange : `"Hello world. Bonjour à tous…"` → fr, et « world » est signalé.
 - L'extension utilise `language: 'auto'` par défaut : dans un champ court, « Tout corriger » peut donc réécrire des mots justes (voir B4, ligne Zalgo).
 
-### G7 — `/v2/words` : mémoire sans limite et coût sur `/v2/check`
+### G7 - `/v2/words` : mémoire sans limite et coût sur `/v2/check`
 **[OBSERVÉ]** Aucune `API_KEYS` par défaut.
 - 20 000 `username` de 5 000 caractères : RSS 171 → **337 Mo** en 2 s ; aucune limite de taille ni de nombre. Un `username` de 900 Ko est accepté.
 - 50 000 mots pour un même utilisateur : chaque `/v2/check` avec ce `username` prend **69 à 85 ms**, contre 0 à 1 ms sans. [SUPPOSÉ] `words.list()` trie toute la liste avec `localeCompare` à chaque requête.
 - Avec `WORDS_FILE`, chaque ajout réécrit tout le fichier en synchrone [SUPPOSÉ, lecture du code, non mesuré].
 
-### G8 — Texte annoté : `interpretAs` non-chaîne accepté
+### G8 - Texte annoté : `interpretAs` non-chaîne accepté
 **[OBSERVÉ]** `data={"annotation":[{"markup":"<br>","interpretAs":{"a":1}},{"text":"Une erreure ici."}]}` → 200.
 - Alertes renvoyées : `WORD_REPEAT_RULE` 5/13 (`"ne erreure ic"`), `UPPERCASE_SENTENCE_START` 5/6, `FR_SPELLING_RULE` **offset 20, longueur 0**.
 - Avec `interpretAs: 12345` → `FR_SPELLING_RULE` 13/7 sur `"re ici."`.
 - Cause : `plain += interpret` ajoute « [object Object] » ou « 12345 » sans que la table d'offsets suive. Attendu : un 400, comme pour les autres entrées invalides.
 
-### G9 — Suggestions et règles qui rendent les corrections dangereuses
+### G9 - Suggestions et règles qui rendent les corrections dangereuses
 **[OBSERVÉ]** (première suggestion entre crochets)
 - erreure → [erreurs, erre ure, erreur]
 - erreures → [**erre ures**, erreur es, erreurs]
@@ -185,7 +185,7 @@ Le README annonce : « **Tout corriger** (corrections sûres uniquement) ». **[
 Rappel faible, non détecté : « Il faut que tu fais », « a/à » (`Je suis allé a l'école`), « reporté a une date », « plus meilleurs », « Si j'aurais su », « est partit », « Je les ai vu », « c'est c'est », « Their going », « She dont » (→ « She don't »).
 Idempotence : aucune boucle sur 120 textes. Le corpus converge en 3 ou 4 itérations, mais en introduisant des erreurs non signalées ensuite (`une erreurs`, `Bien quel` après `Bien queil` → `quel`).
 
-### G10 — Trait d'union conditionnel et caractère nul
+### G10 - Trait d'union conditionnel et caractère nul
 **[OBSERVÉ]**
 - `"Une er­reure ici."` → deux fausses fautes, `er` et `reure`. En appliquant les premières suggestions, on obtient `"Une re­re ure ici."`.
 - `"Une err\u0000eure ici."` → `err` et `eure` signalés, et la correction donne `erg\u0000Eure`.

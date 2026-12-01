@@ -4,7 +4,7 @@ import type { LanguageDef } from '../languages.ts';
  * Adaptateur de style/reformulation optionnel (LLM local ou distant).
  *
  * Arbitrage : les règles déterministes sont rapides (<5 ms par paragraphe), reproductibles et
- * testables ; un LLM propose des reformulations plus riches mais coûte 0,5–5 s, peut halluciner
+ * testables ; un LLM propose des reformulations plus riches mais coûte 0,5 à 5 s, peut halluciner
  * et envoie le texte à un tiers. Il est donc DÉSACTIVÉ par défaut, n'intervient qu'en complément
  * (catégorie STYLE), et ses positions sont recalculées par recherche du passage cité plutôt que
  * de faire confiance aux offsets renvoyés par le modèle.

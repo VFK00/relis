@@ -1,234 +1,234 @@
-## fr: Je suis aller a l'ecole hier matin avec mes amis. — 2 matches
+## fr: Je suis aller a l'ecole hier matin avec mes amis. - 2 matches
     FR_AUX_INFINITIF "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE "ecole" → ["école","écope","écale"] 
    [it0] → "Je suis allé a l'école hier matin avec mes amis."
-## fr(safe): Je suis aller a l'ecole hier matin avec mes amis. — 2 matches
-## fr: Les enfant jouent dans le jardin pendant que leur parents discutent. — 1 matches
+## fr(safe): Je suis aller a l'ecole hier matin avec mes amis. - 2 matches
+## fr: Les enfant jouent dans le jardin pendant que leur parents discutent. - 1 matches
     ACCORD_NOMBRE "enfant" → ["enfants"] 
    [it0] → "Les enfants jouent dans le jardin pendant que leur parents discutent."
-## fr(safe): Les enfant jouent dans le jardin pendant que leur parents discutent. — 1 matches
-## fr: Il faut que tu fais attention a ce que tu dis. — 0 matches
-## fr(safe): Il faut que tu fais attention a ce que tu dis. — 0 matches
-## fr: Nous avons manger des pommes et des poires toute la journée. — 1 matches
+## fr(safe): Les enfant jouent dans le jardin pendant que leur parents discutent. - 1 matches
+## fr: Il faut que tu fais attention a ce que tu dis. - 0 matches
+## fr(safe): Il faut que tu fais attention a ce que tu dis. - 0 matches
+## fr: Nous avons manger des pommes et des poires toute la journée. - 1 matches
     FR_AUX_INFINITIF "manger" → ["mangé"] 
    [it0] → "Nous avons mangé des pommes et des poires toute la journée."
-## fr(safe): Nous avons manger des pommes et des poires toute la journée. — 1 matches
-## fr: Malgré que il pleuvait, nous sommes sortis faire une promenade. — 2 matches ITÉRATIONS=3
+## fr(safe): Nous avons manger des pommes et des poires toute la journée. - 1 matches
+## fr: Malgré que il pleuvait, nous sommes sortis faire une promenade. - 2 matches ITÉRATIONS=3
     FR_REGISTRE "Malgré que" → ["Bien que","Quoique"] 
     FRENCH_ELISION "que il" → ["qu'il"] safe
    [it0] → "Malgré qu'il pleuvait, nous sommes sortis faire une promenade."  RESTE: [{"rule":"FR_REGISTRE","cov":"Malgré qu'","repl":["Bien que","Quoique"]}]
    [it1] → "Bien queil pleuvait, nous sommes sortis faire une promenade."  RESTE: [{"rule":"FR_SPELLING_RULE","cov":"queil","repl":["quel","que il"]}]
    [it2] → "Bien quel pleuvait, nous sommes sortis faire une promenade."
-## fr(safe): Malgré que il pleuvait, nous sommes sortis faire une promenade. — 2 matches
+## fr(safe): Malgré que il pleuvait, nous sommes sortis faire une promenade. - 2 matches
    [it0] → "Malgré qu'il pleuvait, nous sommes sortis faire une promenade."  RESTE: [{"rule":"FR_REGISTRE","cov":"Malgré qu'","repl":["Bien que","Quoique"]}]
-## fr: C'est une erreure que beaucoup de gens font sans s'en rendre compte. — 1 matches
+## fr: C'est une erreure que beaucoup de gens font sans s'en rendre compte. - 1 matches
     FR_SPELLING_RULE "erreure" → ["erreurs","erre ure","erreur"] 
    [it0] → "C'est une erreurs que beaucoup de gens font sans s'en rendre compte."
-## fr(safe): C'est une erreure que beaucoup de gens font sans s'en rendre compte. — 1 matches
-## fr: Elle a acheter une nouvelle voiture la semaine dernière. — 1 matches
+## fr(safe): C'est une erreure que beaucoup de gens font sans s'en rendre compte. - 1 matches
+## fr: Elle a acheter une nouvelle voiture la semaine dernière. - 1 matches
     FR_AUX_INFINITIF "acheter" → ["acheté"] 
    [it0] → "Elle a acheté une nouvelle voiture la semaine dernière."
-## fr(safe): Elle a acheter une nouvelle voiture la semaine dernière. — 1 matches
-## fr: Le chat dort sur le canapé , il a l'air très fatigué. — 1 matches
+## fr(safe): Elle a acheter une nouvelle voiture la semaine dernière. - 1 matches
+## fr: Le chat dort sur le canapé , il a l'air très fatigué. - 1 matches
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
    [it0] → "Le chat dort sur le canapé, il a l'air très fatigué."
-## fr(safe): Le chat dort sur le canapé , il a l'air très fatigué. — 1 matches
+## fr(safe): Le chat dort sur le canapé , il a l'air très fatigué. - 1 matches
    [it0] → "Le chat dort sur le canapé, il a l'air très fatigué."
-## fr: Quand est-ce que tu viens nous voir ? — 0 matches
-## fr(safe): Quand est-ce que tu viens nous voir ? — 0 matches
-## fr: Au jour d'aujourd'hui, la technologie évolue très rapidement. — 1 matches
+## fr: Quand est-ce que tu viens nous voir ? - 0 matches
+## fr(safe): Quand est-ce que tu viens nous voir ? - 0 matches
+## fr: Au jour d'aujourd'hui, la technologie évolue très rapidement. - 1 matches
     FR_PLEONASME "Au jour d'aujourd'hui" → ["Aujourd'hui"] 
    [it0] → "Aujourd'hui, la technologie évolue très rapidement."
-## fr(safe): Au jour d'aujourd'hui, la technologie évolue très rapidement. — 1 matches
-## fr: Ils se sont rendus compte de leur erreur trop tard. — 0 matches
-## fr(safe): Ils se sont rendus compte de leur erreur trop tard. — 0 matches
-## fr: Je vous prie d'agréer mes salutations distinguées. — 0 matches
-## fr(safe): Je vous prie d'agréer mes salutations distinguées. — 0 matches
-## fr: Il y a beaucoups de problèmes dans ce texte texte. — 2 matches
+## fr(safe): Au jour d'aujourd'hui, la technologie évolue très rapidement. - 1 matches
+## fr: Ils se sont rendus compte de leur erreur trop tard. - 0 matches
+## fr(safe): Ils se sont rendus compte de leur erreur trop tard. - 0 matches
+## fr: Je vous prie d'agréer mes salutations distinguées. - 0 matches
+## fr(safe): Je vous prie d'agréer mes salutations distinguées. - 0 matches
+## fr: Il y a beaucoups de problèmes dans ce texte texte. - 2 matches
     FR_SPELLING_RULE "beaucoups" → ["beau coups","beaucoup"] 
     WORD_REPEAT_RULE "texte texte" → ["texte"] safe
    [it0] → "Il y a beau coups de problèmes dans ce texte."
-## fr(safe): Il y a beaucoups de problèmes dans ce texte texte. — 2 matches
+## fr(safe): Il y a beaucoups de problèmes dans ce texte texte. - 2 matches
    [it0] → "Il y a beaucoups de problèmes dans ce texte."  RESTE: [{"rule":"FR_SPELLING_RULE","cov":"beaucoups","repl":["beau coups","beaucoup"]}]
-## fr: La réunion a été reporté a une date ultérieure. — 0 matches
-## fr(safe): La réunion a été reporté a une date ultérieure. — 0 matches
-## fr: On a monté en haut de la tour Eiffel pour voir Paris. — 1 matches
+## fr: La réunion a été reporté a une date ultérieure. - 0 matches
+## fr(safe): La réunion a été reporté a une date ultérieure. - 0 matches
+## fr: On a monté en haut de la tour Eiffel pour voir Paris. - 1 matches
     FR_PLEONASME "monté en haut" → ["monté"] 
    [it0] → "On a monté de la tour Eiffel pour voir Paris."
-## fr(safe): On a monté en haut de la tour Eiffel pour voir Paris. — 1 matches
-## fr: Ces livres sont tres interessants mais un peu long. — 2 matches
+## fr(safe): On a monté en haut de la tour Eiffel pour voir Paris. - 1 matches
+## fr: Ces livres sont tres interessants mais un peu long. - 2 matches
     FR_SPELLING_RULE "tres" → ["très","tees","tris"] 
     FR_SPELLING_RULE "interessants" → ["intéressants"] 
    [it0] → "Ces livres sont très intéressants mais un peu long."
-## fr(safe): Ces livres sont tres interessants mais un peu long. — 2 matches
-## fr: Si j'aurais su, je ne serais pas venu. — 0 matches
-## fr(safe): Si j'aurais su, je ne serais pas venu. — 0 matches
-## fr: Les résultats sont plus meilleurs que prévu. — 0 matches
-## fr(safe): Les résultats sont plus meilleurs que prévu. — 0 matches
-## fr: Il est parti sans dire au revoir à personne. — 0 matches
-## fr(safe): Il est parti sans dire au revoir à personne. — 0 matches
-## fr: Voici le rapport que vous m'avez demandé , veuillez le relire. — 1 matches
+## fr(safe): Ces livres sont tres interessants mais un peu long. - 2 matches
+## fr: Si j'aurais su, je ne serais pas venu. - 0 matches
+## fr(safe): Si j'aurais su, je ne serais pas venu. - 0 matches
+## fr: Les résultats sont plus meilleurs que prévu. - 0 matches
+## fr(safe): Les résultats sont plus meilleurs que prévu. - 0 matches
+## fr: Il est parti sans dire au revoir à personne. - 0 matches
+## fr(safe): Il est parti sans dire au revoir à personne. - 0 matches
+## fr: Voici le rapport que vous m'avez demandé , veuillez le relire. - 1 matches
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
    [it0] → "Voici le rapport que vous m'avez demandé, veuillez le relire."
-## fr(safe): Voici le rapport que vous m'avez demandé , veuillez le relire. — 1 matches
+## fr(safe): Voici le rapport que vous m'avez demandé , veuillez le relire. - 1 matches
    [it0] → "Voici le rapport que vous m'avez demandé, veuillez le relire."
-## fr: Je pense que c'est une bonne idée, mais il faudrait vérifier. — 0 matches
-## fr(safe): Je pense que c'est une bonne idée, mais il faudrait vérifier. — 0 matches
-## fr: les élèves ont rendus leurs devoirs en retard. — 1 matches
+## fr: Je pense que c'est une bonne idée, mais il faudrait vérifier. - 0 matches
+## fr(safe): Je pense que c'est une bonne idée, mais il faudrait vérifier. - 0 matches
+## fr: les élèves ont rendus leurs devoirs en retard. - 1 matches
     UPPERCASE_SENTENCE_START "les" → ["Les"] safe
    [it0] → "Les élèves ont rendus leurs devoirs en retard."
-## fr(safe): les élèves ont rendus leurs devoirs en retard. — 1 matches
+## fr(safe): les élèves ont rendus leurs devoirs en retard. - 1 matches
    [it0] → "Les élèves ont rendus leurs devoirs en retard."
-## fr: Ça fait longtemps que on ne s'est pas vus! — 2 matches
+## fr: Ça fait longtemps que on ne s'est pas vus! - 2 matches
     FRENCH_ELISION "que on" → ["qu'on"] safe
     FRENCH_WHITESPACE "!" → [" !"] safe
    [it0] → "Ça fait longtemps qu'on ne s'est pas vus !"
-## fr(safe): Ça fait longtemps que on ne s'est pas vus! — 2 matches
+## fr(safe): Ça fait longtemps que on ne s'est pas vus! - 2 matches
    [it0] → "Ça fait longtemps qu'on ne s'est pas vus !"
-## fr: Elle m'a dit qu'elle viendrait demain soir. — 0 matches
-## fr(safe): Elle m'a dit qu'elle viendrait demain soir. — 0 matches
-## fr: Le gouvernement a annoncé de nouvelles mesures économiques. — 0 matches
-## fr(safe): Le gouvernement a annoncé de nouvelles mesures économiques. — 0 matches
-## fr: Ils ont manger, boire et dormir. — 1 matches
+## fr: Elle m'a dit qu'elle viendrait demain soir. - 0 matches
+## fr(safe): Elle m'a dit qu'elle viendrait demain soir. - 0 matches
+## fr: Le gouvernement a annoncé de nouvelles mesures économiques. - 0 matches
+## fr(safe): Le gouvernement a annoncé de nouvelles mesures économiques. - 0 matches
+## fr: Ils ont manger, boire et dormir. - 1 matches
     FR_AUX_INFINITIF "manger" → ["mangé"] 
    [it0] → "Ils ont mangé, boire et dormir."
-## fr(safe): Ils ont manger, boire et dormir. — 1 matches
-## fr: Je les ai vu hier. — 0 matches
-## fr(safe): Je les ai vu hier. — 0 matches
-## fr: Les fille et les garçon sont partis. — 2 matches
+## fr(safe): Ils ont manger, boire et dormir. - 1 matches
+## fr: Je les ai vu hier. - 0 matches
+## fr(safe): Je les ai vu hier. - 0 matches
+## fr: Les fille et les garçon sont partis. - 2 matches
     ACCORD_NOMBRE "fille" → ["filles"] 
     ACCORD_NOMBRE "garçon" → ["garçons"] 
    [it0] → "Les filles et les garçons sont partis."
-## fr(safe): Les fille et les garçon sont partis. — 2 matches
-## fr: c'est c'est une erreur erreur. — 2 matches
+## fr(safe): Les fille et les garçon sont partis. - 2 matches
+## fr: c'est c'est une erreur erreur. - 2 matches
     UPPERCASE_SENTENCE_START "c'" → ["C'"] safe
     WORD_REPEAT_RULE "erreur erreur" → ["erreur"] safe
    [it0] → "C'est c'est une erreur."
-## fr(safe): c'est c'est une erreur erreur. — 2 matches
+## fr(safe): c'est c'est une erreur erreur. - 2 matches
    [it0] → "C'est c'est une erreur."
-## fr: Il a dit:"bonjour" ,puis il est partit . — 3 matches ITÉRATIONS=2
+## fr: Il a dit:"bonjour" ,puis il est partit . - 3 matches ITÉRATIONS=2
     FRENCH_WHITESPACE ":" → [" :"] safe
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
     COMMA_PARENTHESIS_WHITESPACE " ." → ["."] safe
    [it0] → "Il a dit :\"bonjour\",puis il est partit."  RESTE: [{"rule":"COMMA_PARENTHESIS_WHITESPACE","cov":",","repl":[", "]}]
    [it1] → "Il a dit :\"bonjour\", puis il est partit."
-## fr(safe): Il a dit:"bonjour" ,puis il est partit . — 3 matches ITÉRATIONS=2
+## fr(safe): Il a dit:"bonjour" ,puis il est partit . - 3 matches ITÉRATIONS=2
    [it0] → "Il a dit :\"bonjour\",puis il est partit."  RESTE: [{"rule":"COMMA_PARENTHESIS_WHITESPACE","cov":",","repl":[", "]}]
    [it1] → "Il a dit :\"bonjour\", puis il est partit."
-## fr: Un  deux   trois. — 2 matches
+## fr: Un  deux   trois. - 2 matches
     WHITESPACE_RULE "  " → [" "] safe
     WHITESPACE_RULE "   " → [" "] safe
    [it0] → "Un deux trois."
-## fr(safe): Un  deux   trois. — 2 matches
+## fr(safe): Un  deux   trois. - 2 matches
    [it0] → "Un deux trois."
-## fr: Elle est aller au marché et a acheter du pain , du lait. — 2 matches
+## fr: Elle est aller au marché et a acheter du pain , du lait. - 2 matches
     FR_AUX_INFINITIF "aller" → ["allée","allées","allé"] 
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
    [it0] → "Elle est allée au marché et a acheter du pain, du lait."
-## fr(safe): Elle est aller au marché et a acheter du pain , du lait. — 2 matches
+## fr(safe): Elle est aller au marché et a acheter du pain , du lait. - 2 matches
    [it0] → "Elle est aller au marché et a acheter du pain, du lait."  RESTE: [{"rule":"FR_AUX_INFINITIF","cov":"aller","repl":["allée","allées"]}]
-## fr: Ca va ?Oui ça va ! — 1 matches
+## fr: Ca va ?Oui ça va ! - 1 matches
     FR_SPELLING_RULE "Ca" → ["Ça","Sa","Qua"] 
    [it0] → "Ça va ?Oui ça va !"
-## fr(safe): Ca va ?Oui ça va ! — 1 matches
-## fr: Il etait une fois , une princesse qui vivait dans un chateau. — 3 matches
+## fr(safe): Ca va ?Oui ça va ! - 1 matches
+## fr: Il etait une fois , une princesse qui vivait dans un chateau. - 3 matches
     FR_SPELLING_RULE "etait" → ["était","ôtait","et ait"] 
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
     FR_SPELLING_RULE "chateau" → ["château","chat eau","chameau"] 
    [it0] → "Il était une fois, une princesse qui vivait dans un château."
-## fr(safe): Il etait une fois , une princesse qui vivait dans un chateau. — 3 matches
+## fr(safe): Il etait une fois , une princesse qui vivait dans un chateau. - 3 matches
    [it0] → "Il etait une fois, une princesse qui vivait dans un chateau."  RESTE: [{"rule":"FR_SPELLING_RULE","cov":"etait","repl":["était","ôtait"]},{"rule":"FR_SPELLING_RULE","cov":"chateau","repl":["château","chat eau"]}]
-## fr: Nous nous sommes rencontrés à 8h30 ... — 1 matches
+## fr: Nous nous sommes rencontrés à 8h30 ... - 1 matches
     ELLIPSIS "..." → ["…"] safe
    [it0] → "Nous nous sommes rencontrés à 8h30 …"
-## fr(safe): Nous nous sommes rencontrés à 8h30 ... — 1 matches
+## fr(safe): Nous nous sommes rencontrés à 8h30 ... - 1 matches
    [it0] → "Nous nous sommes rencontrés à 8h30 …"
-## fr: Le prix est de 10 euros , soit 1 000 € . — 1 matches
+## fr: Le prix est de 10 euros , soit 1 000 € . - 1 matches
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
    [it0] → "Le prix est de 10 euros, soit 1 000 € ."
-## fr(safe): Le prix est de 10 euros , soit 1 000 € . — 1 matches
+## fr(safe): Le prix est de 10 euros , soit 1 000 € . - 1 matches
    [it0] → "Le prix est de 10 euros, soit 1 000 € ."
-## fr: Quelle heure est il ? — 0 matches
-## fr(safe): Quelle heure est il ? — 0 matches
-## fr: J'ai acheter des pomme , des poire et des banane. — 5 matches
+## fr: Quelle heure est il ? - 0 matches
+## fr(safe): Quelle heure est il ? - 0 matches
+## fr: J'ai acheter des pomme , des poire et des banane. - 5 matches
     FR_AUX_INFINITIF "acheter" → ["acheté"] 
     ACCORD_NOMBRE "pomme" → ["pommes"] 
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
     ACCORD_NOMBRE "poire" → ["poires"] 
     ACCORD_NOMBRE "banane" → ["bananes"] 
    [it0] → "J'ai acheté des pommes, des poires et des bananes."
-## fr(safe): J'ai acheter des pomme , des poire et des banane. — 5 matches
+## fr(safe): J'ai acheter des pomme , des poire et des banane. - 5 matches
    [it0] → "J'ai acheter des pomme, des poire et des banane."  RESTE: [{"rule":"FR_AUX_INFINITIF","cov":"acheter","repl":["acheté"]},{"rule":"ACCORD_NOMBRE","cov":"pomme","repl":["pommes"]},{"rule":"ACCORD_NOMBRE","cov":"poire","repl":["poires"]},{"rule":"ACCORD_NOMBRE","cov":"banane","repl":["bananes"]}]
-## fr: Malgré qu'il soit tard, on continue de de travailler. — 2 matches ITÉRATIONS=2
+## fr: Malgré qu'il soit tard, on continue de de travailler. - 2 matches ITÉRATIONS=2
     FR_REGISTRE "Malgré qu'" → ["Bien que","Quoique"] 
     WORD_REPEAT_RULE "de de" → ["de"] safe
    [it0] → "Bien queil soit tard, on continue de travailler."  RESTE: [{"rule":"FR_SPELLING_RULE","cov":"queil","repl":["quel","que il"]}]
    [it1] → "Bien quel soit tard, on continue de travailler."
-## fr(safe): Malgré qu'il soit tard, on continue de de travailler. — 2 matches
+## fr(safe): Malgré qu'il soit tard, on continue de de travailler. - 2 matches
    [it0] → "Malgré qu'il soit tard, on continue de travailler."  RESTE: [{"rule":"FR_REGISTRE","cov":"Malgré qu'","repl":["Bien que","Quoique"]}]
-## fr: Il pleut. il fait froid. on reste. — 2 matches
+## fr: Il pleut. il fait froid. on reste. - 2 matches
     UPPERCASE_SENTENCE_START "il" → ["Il"] safe
     UPPERCASE_SENTENCE_START "on" → ["On"] safe
    [it0] → "Il pleut. Il fait froid. On reste."
-## fr(safe): Il pleut. il fait froid. on reste. — 2 matches
+## fr(safe): Il pleut. il fait froid. on reste. - 2 matches
    [it0] → "Il pleut. Il fait froid. On reste."
-## fr: « Bonjour» , dit-il. — 2 matches
+## fr: « Bonjour» , dit-il. - 2 matches
     FRENCH_WHITESPACE "»" → [" »"] safe
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
    [it0] → "« Bonjour », dit-il."
-## fr(safe): « Bonjour» , dit-il. — 2 matches
+## fr(safe): « Bonjour» , dit-il. - 2 matches
    [it0] → "« Bonjour », dit-il."
-## fr: Les chevals sont dans le prés. — 1 matches
+## fr: Les chevals sont dans le prés. - 1 matches
     FR_SPELLING_RULE "chevals" → ["chevala","chevale","chevalé"] 
    [it0] → "Les chevala sont dans le prés."
-## fr(safe): Les chevals sont dans le prés. — 1 matches
-## fr: Peut être que oui, peut-être que non. — 0 matches
-## fr(safe): Peut être que oui, peut-être que non. — 0 matches
-## fr: Il faut se rappeler de ça. — 0 matches
-## fr(safe): Il faut se rappeler de ça. — 0 matches
-## fr: Au jour d'aujourd'hui je pense que. — 1 matches
+## fr(safe): Les chevals sont dans le prés. - 1 matches
+## fr: Peut être que oui, peut-être que non. - 0 matches
+## fr(safe): Peut être que oui, peut-être que non. - 0 matches
+## fr: Il faut se rappeler de ça. - 0 matches
+## fr(safe): Il faut se rappeler de ça. - 0 matches
+## fr: Au jour d'aujourd'hui je pense que. - 1 matches
     FR_PLEONASME "Au jour d'aujourd'hui" → ["Aujourd'hui"] 
    [it0] → "Aujourd'hui je pense que."
-## fr(safe): Au jour d'aujourd'hui je pense que. — 1 matches
-## fr: Je vais au coiffeur. — 0 matches
-## fr(safe): Je vais au coiffeur. — 0 matches
-## fr: Il est sorti dehors pour monter en haut. — 2 matches
+## fr(safe): Au jour d'aujourd'hui je pense que. - 1 matches
+## fr: Je vais au coiffeur. - 0 matches
+## fr(safe): Je vais au coiffeur. - 0 matches
+## fr: Il est sorti dehors pour monter en haut. - 2 matches
     FR_PLEONASME "sorti dehors" → ["sorti"] 
     FR_PLEONASME "monter en haut" → ["monter"] 
    [it0] → "Il est sorti pour monter."
-## fr(safe): Il est sorti dehors pour monter en haut. — 2 matches
-## fr: Si j'aurais su j'aurais pas venu. — 1 matches
+## fr(safe): Il est sorti dehors pour monter en haut. - 2 matches
+## fr: Si j'aurais su j'aurais pas venu. - 1 matches
     STYLE_REPEATED_WORD "aurais" → [] 
-## fr(safe): Si j'aurais su j'aurais pas venu. — 1 matches
-## fr: Voila , c'est fini .Merci ! — 2 matches ITÉRATIONS=2
+## fr(safe): Si j'aurais su j'aurais pas venu. - 1 matches
+## fr: Voila , c'est fini .Merci ! - 2 matches ITÉRATIONS=2
     COMMA_PARENTHESIS_WHITESPACE " ," → [","] safe
     COMMA_PARENTHESIS_WHITESPACE " ." → ["."] safe
    [it0] → "Voila, c'est fini.Merci !"  RESTE: [{"rule":"COMMA_PARENTHESIS_WHITESPACE","cov":".","repl":[". "]}]
    [it1] → "Voila, c'est fini. Merci !"
-## fr(safe): Voila , c'est fini .Merci ! — 2 matches ITÉRATIONS=2
+## fr(safe): Voila , c'est fini .Merci ! - 2 matches ITÉRATIONS=2
    [it0] → "Voila, c'est fini.Merci !"  RESTE: [{"rule":"COMMA_PARENTHESIS_WHITESPACE","cov":".","repl":[". "]}]
    [it1] → "Voila, c'est fini. Merci !"
-## fr: Ceci est un test.Un autre test. — 1 matches
+## fr: Ceci est un test.Un autre test. - 1 matches
     COMMA_PARENTHESIS_WHITESPACE "." → [". "] safe
    [it0] → "Ceci est un test. Un autre test."
-## fr(safe): Ceci est un test.Un autre test. — 1 matches
+## fr(safe): Ceci est un test.Un autre test. - 1 matches
    [it0] → "Ceci est un test. Un autre test."
-## fr: Il y a 3 erreurs ...dans ce texte — 1 matches
+## fr: Il y a 3 erreurs ...dans ce texte - 1 matches
     ELLIPSIS "..." → ["…"] safe
    [it0] → "Il y a 3 erreurs …dans ce texte"
-## fr(safe): Il y a 3 erreurs ...dans ce texte — 1 matches
+## fr(safe): Il y a 3 erreurs ...dans ce texte - 1 matches
    [it0] → "Il y a 3 erreurs …dans ce texte"
-## fr: Ces erreurs sont dûes au hasard. — 1 matches
+## fr: Ces erreurs sont dûes au hasard. - 1 matches
     FR_SPELLING_RULE "dûes" → ["dues","dû es","des"] 
    [it0] → "Ces erreurs sont dues au hasard."
-## fr(safe): Ces erreurs sont dûes au hasard. — 1 matches
-## fr: Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer. — 3 matches
+## fr(safe): Ces erreurs sont dûes au hasard. - 1 matches
+## fr: Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer. - 3 matches
     FR_AUX_INFINITIF "aller" → ["allé","allée","allés"] 
     FR_SPELLING_RULE "ecole" → ["école","écope","écale"] 
     FR_AUX_INFINITIF "rentrer" → ["rentré","rentrée","rentrés"] 
    [it0] → "Je suis allé a l'école avec mon chien, mon chat et mon poisson, puis je suis rentré."
-## fr(safe): Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer. — 3 matches
-## fr: Elle   s'est   rendue   compte   de   son   erreure. — 7 matches
+## fr(safe): Je suis aller a l'ecole avec mon chien, mon chat et mon poisson, puis je suis rentrer. - 3 matches
+## fr: Elle   s'est   rendue   compte   de   son   erreure. - 7 matches
     WHITESPACE_RULE "   " → [" "] safe
     WHITESPACE_RULE "   " → [" "] safe
     WHITESPACE_RULE "   " → [" "] safe
@@ -237,41 +237,41 @@
     WHITESPACE_RULE "   " → [" "] safe
     FR_SPELLING_RULE "erreure" → ["erreurs","erre ure","erreur"] 
    [it0] → "Elle s'est rendue compte de son erreurs."
-## fr(safe): Elle   s'est   rendue   compte   de   son   erreure. — 7 matches
+## fr(safe): Elle   s'est   rendue   compte   de   son   erreure. - 7 matches
    [it0] → "Elle s'est rendue compte de son erreure."  RESTE: [{"rule":"FR_SPELLING_RULE","cov":"erreure","repl":["erreurs","erre ure"]}]
-## fr: L'homme qu'elle a vu hier est partit. — 0 matches
-## fr(safe): L'homme qu'elle a vu hier est partit. — 0 matches
-## en: Their going to the store tomorrow morning. — 0 matches
-## en: I has a apple in my bag. — 1 matches
+## fr: L'homme qu'elle a vu hier est partit. - 0 matches
+## fr(safe): L'homme qu'elle a vu hier est partit. - 0 matches
+## en: Their going to the store tomorrow morning. - 0 matches
+## en: I has a apple in my bag. - 1 matches
     EN_A_VS_AN "a" → ["an"] safe
    [it0] → "I has an apple in my bag."
-## en: This is a very very good idea. — 0 matches
-## en: She dont like coffee at all. — 1 matches
+## en: This is a very very good idea. - 0 matches
+## en: She dont like coffee at all. - 1 matches
     MORFOLOGIK_RULE_EN_US "dont" → ["don't","dint","dong"] 
    [it0] → "She don't like coffee at all."
-## en: The quick brown fox jumps over the lazy dog. — 0 matches
-## en: Its a beautiful day outside. — 1 matches
+## en: The quick brown fox jumps over the lazy dog. - 0 matches
+## en: Its a beautiful day outside. - 1 matches
     EN_CONFUSION "Its" → ["It's"] 
    [it0] → "It's a beautiful day outside."
-## es: El niño esta jugando en el parque. — 0 matches
-## es: ¿Donde estas tu ahora? — 0 matches
-## es: Me gusta mucho la musica clasica. — 2 matches
+## es: El niño esta jugando en el parque. - 0 matches
+## es: ¿Donde estas tu ahora? - 0 matches
+## es: Me gusta mucho la musica clasica. - 2 matches
     MORFOLOGIK_RULE_ES "musica" → ["música","muisca","musida"] 
     MORFOLOGIK_RULE_ES "clasica" → ["clásica","cacica","casuca"] 
    [it0] → "Me gusta mucho la música clásica."
-## de: Ich habe das Buch gelessen. — 0 matches
-## de: Das ist ein sehr schönes Hauss. — 1 matches
+## de: Ich habe das Buch gelessen. - 0 matches
+## de: Das ist ein sehr schönes Hauss. - 1 matches
     GERMAN_SPELLER_RULE "Hauss" → ["Haus","Hause","Heuss"] 
    [it0] → "Das ist ein sehr schönes Haus."
-## de: Wir gehen morgen ins Kino. — 0 matches
-## fr: corpus entier — 69 matches ITÉRATIONS=3
+## de: Wir gehen morgen ins Kino. - 0 matches
+## fr: corpus entier - 69 matches ITÉRATIONS=3
    [it0] appl=66 saut=1 rest=6
    [it1] appl=4 saut=0 rest=3
    [it2] appl=1 saut=0 rest=2
-## fr(safe): corpus entier — 68 matches ITÉRATIONS=2
+## fr(safe): corpus entier - 68 matches ITÉRATIONS=2
    [it0] appl=34 saut=0 rest=36
    [it1] appl=2 saut=0 rest=34
-## fr picky: corpus entier — 100 matches ITÉRATIONS=4
+## fr picky: corpus entier - 100 matches ITÉRATIONS=4
    [it0] appl=94 saut=5 rest=10
    [it1] appl=8 saut=1 rest=3
    [it2] appl=2 saut=0 rest=2

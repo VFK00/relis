@@ -162,7 +162,7 @@ async function capture(name, box) {
 const results = [];
 function expect(name, ok, detail = '') {
   results.push({ name, ok, detail });
-  console.log(`${ok ? '✅' : '❌'} ${name}${detail ? ` — ${detail}` : ''}`);
+  console.log(`${ok ? '✅' : '❌'} ${name}${detail ? ` - ${detail}` : ''}`);
 }
 
 async function main() {
@@ -453,7 +453,7 @@ async function moreChecks() {
       await sleep(1500);
       await inTab(`(() => { const t = document.querySelector('textarea'); t.focus(); t.select(); document.execCommand('insertText', false, "Si j'aurais su, je serais venu."); t.setSelectionRange(3, 3); [...document.querySelectorAll('[role=tab]')].find((b) => b.textContent.includes('Reformuler')).click(); return true; })()`);
       await sleep(500);
-      await inTab(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Reformuler').click(), true`);
+      await inTab(`[...document.querySelectorAll('button:not([role=tab])')].find((b) => b.textContent.trim() === 'Reformuler').click(), true`);
       let state = { variants: 0, error: null };
       for (let i = 0; i < 40 && !state.variants && !state.error; i++) {
         await sleep(250);

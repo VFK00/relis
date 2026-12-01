@@ -4,7 +4,7 @@ import path from 'node:path';
 /**
  * Dictionnaires personnels (endpoint /v2/words). En mémoire par défaut ; persistance JSON
  * uniquement si WORDS_FILE est défini. On ne stocke que les mots explicitement ajoutés par
- * l'utilisateur — jamais les textes analysés.
+ * l'utilisateur - jamais les textes analysés.
  */
 /** Limites : un dictionnaire personnel n'est pas un espace de stockage. */
 export const WORDS_LIMITS = { users: 10_000, wordsPerUser: 5_000, userLength: 200, wordLength: 100 } as const;

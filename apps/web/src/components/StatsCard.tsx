@@ -1,15 +1,11 @@
 import { memo, type ReactNode } from 'react';
 import { formatMinutes, readabilityLabel, type TextStats } from '../lib/stats.ts';
-import { IconClock, IconMic } from './Icons.tsx';
 
-function Stat({ label, value, icon }: { label: string; value: ReactNode; icon?: ReactNode }) {
+function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-xl bg-canvas/70 px-3 py-2.5">
-      <dt className="flex items-center gap-1.5 text-[11.5px] font-medium text-faint">
-        {icon}
-        {label}
-      </dt>
-      <dd className="mt-0.5 text-[17px] font-bold tracking-tight text-ink tabular-nums">{value}</dd>
+    <div className="flex items-baseline justify-between gap-2 border-b border-line py-1.5">
+      <dt className="text-[13px] text-muted">{label}</dt>
+      <dd className="text-[14px] font-semibold text-ink tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -20,13 +16,13 @@ export const StatsCard = memo(function StatsCard({ stats }: { stats: TextStats }
   return (
     <section className="card px-5 py-4" aria-label="Statistiques du texte">
       <h2 className="text-[13px] font-semibold tracking-tight text-ink">Statistiques</h2>
-      <dl className="mt-3 grid grid-cols-2 gap-2">
+      <dl className="mt-2 grid grid-cols-2 gap-x-5">
         <Stat label="Mots" value={n(stats.words)} />
         <Stat label="Caractères" value={n(stats.characters)} />
         <Stat label="Phrases" value={n(stats.sentences)} />
         <Stat label="Paragraphes" value={n(stats.paragraphs)} />
-        <Stat label="Lecture" icon={<IconClock size={13} />} value={formatMinutes(stats.readingMinutes)} />
-        <Stat label="À voix haute" icon={<IconMic size={13} />} value={formatMinutes(stats.speakingMinutes)} />
+        <Stat label="Lecture" value={formatMinutes(stats.readingMinutes)} />
+        <Stat label="À voix haute" value={formatMinutes(stats.speakingMinutes)} />
       </dl>
 
       <div className="mt-4">
@@ -34,15 +30,15 @@ export const StatsCard = memo(function StatsCard({ stats }: { stats: TextStats }
           <span className="text-[12.5px] font-semibold text-ink-soft">Lisibilité</span>
           <span className="text-[12.5px] text-muted">{r === null ? 'Texte trop court' : `${readabilityLabel(r)} · ${r}`}</span>
         </div>
-        <div className="relative mt-2 h-2 rounded-full readability-scale" aria-hidden="true">
+        <div className="relative mt-2 h-1.5 rounded-full bg-track" aria-hidden="true">
           {r !== null && (
             <span
-              className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface bg-ink shadow-md transition-[left] duration-500 ease-out"
+              className="absolute top-1/2 h-3.5 w-1 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-ink transition-[left] duration-500 ease-out motion-reduce:transition-none"
               style={{ left: `${Math.min(97, Math.max(3, r))}%` }}
             />
           )}
         </div>
-        <div className="mt-1.5 flex justify-between text-[10.5px] text-faint">
+        <div className="mt-1.5 flex justify-between text-[11.5px] text-muted">
           <span>Difficile</span>
           <span>Facile</span>
         </div>

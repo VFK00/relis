@@ -31,9 +31,9 @@ export const DEFAULT_REPHRASE: RephraseSettings = {
 };
 
 export const CLAUDE_MODELS = [
-  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 — meilleure qualité' },
-  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 — équilibré' },
-  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 — le plus rapide et économique' },
+  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 - meilleure qualité' },
+  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 - équilibré' },
+  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 - le plus rapide et économique' },
 ];
 
 export type Tone = 'fluide' | 'formel' | 'decontracte' | 'concis' | 'simple';
@@ -258,7 +258,7 @@ export function rephrase(passage: string, tone: Tone, language: string, settings
 }
 
 export function providerLabel(s: RephraseSettings): string {
-  if (s.provider === 'claude') return `Claude · ${CLAUDE_MODELS.find((m) => m.id === s.claudeModel)?.label.split(' — ')[0] ?? s.claudeModel}`;
+  if (s.provider === 'claude') return `Claude · ${CLAUDE_MODELS.find((m) => m.id === s.claudeModel)?.label.split(' - ')[0] ?? s.claudeModel}`;
   if (s.provider === 'openai') return `API · ${s.openaiModel || 'non configurée'}`;
   return `Local · Ollama ${s.ollamaModel}`;
 }

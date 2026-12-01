@@ -27,7 +27,7 @@ for (const r of res) {
   if (!r.ok) { console.log('##', r.name, r.timeout ? 'TIMEOUT' : r.error); continue; }
   const fx = (r.fix ?? []).filter((f) => f.it !== undefined);
   const cyc = (r.fix ?? []).some((f) => f.cycle);
-  console.log(`## ${r.name} — ${r.n} matches${r.problemCount ? ' PB=' + r.problemCount : ''}${cyc ? ' CYCLE!' : ''}${fx.length > 1 ? ' ITÉRATIONS=' + fx.length : ''}`);
+  console.log(`## ${r.name} - ${r.n} matches${r.problemCount ? ' PB=' + r.problemCount : ''}${cyc ? ' CYCLE!' : ''}${fx.length > 1 ? ' ITÉRATIONS=' + fx.length : ''}`);
   if (r.name.includes('corpus')) { for (const f of fx) console.log(`   [it${f.it}] appl=${f.applied} saut=${f.skipped} rest=${f.remaining}`); if (r.name.startsWith('fr picky')) console.log('   ', JSON.stringify(r.rules)); continue; }
   for (const m of r.matches ?? []) console.log('   ', m.rule, JSON.stringify(m.cov), '→', JSON.stringify(m.repl), m.safe ? 'safe' : '');
   for (const f of fx) console.log(`   [it${f.it}] → ${JSON.stringify(f.text)}${f.remaining ? '  RESTE: ' + JSON.stringify(f.sample.slice(0, 5)) : ''}`);

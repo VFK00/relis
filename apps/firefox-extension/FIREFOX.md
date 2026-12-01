@@ -1,10 +1,10 @@
-# Relis sous Firefox (Gecko) — audit et checklist de validation
+# Relis sous Firefox (Gecko) - audit et checklist de validation
 
 ## 0. Tester en 2 minutes
 
 > ⚠️ Toutes les commandes `npm` se lancent **depuis la racine du dépôt** (le dossier qui contient `package.json`), pas depuis un dossier parent. Sinon : `npm error enoent Could not read package.json`.
 
-**Option A — automatique (recommandée)** : Firefox s'ouvre avec l'extension déjà chargée, sur la page de test.
+**Option A - automatique (recommandée)** : Firefox s'ouvre avec l'extension déjà chargée, sur la page de test.
 ```bash
 cd relis                    # le dossier du dépôt cloné
 npm install                 # une seule fois
@@ -15,15 +15,15 @@ Firefox démarre avec un profil neuf (vos données ne sont pas touchées) et rec
 
 > **Firefox Snap (Ubuntu)** : il ne peut pas lire un profil créé dans `/tmp`, d'où l'erreur `connect ECONNREFUSED 127.0.0.1:…`. Le lanceur le détecte et place le profil temporaire dans `~/snap/firefox/common/tmp`. Diagnostic : `npm run firefox -- --verbose`. Autre version de Firefox : `npm run firefox -- --firefox=deved` (ou un chemin vers l'exécutable).
 
-**Option C — vérification automatique (sans fenêtre)** : `npm run test:firefox` installe l'extension dans votre vrai Firefox (invisible, profil jetable), clique dans les champs de la page de test et affiche ✅/❌ pour chaque contrôle : injection ; soulignements et pastille sur textarea, input, éditeur riche, champ façon React, Shadow DOM ; correction appliquée et vue par l'application ; traits alignés sur les lignes visibles ; cadre qui défile (le trait suit et est coupé au bord) ; champ agrandi par `transform`, zoom CSS, densité de pixels 1,5 ; iframe `srcdoc` et éditeur `designMode` ; champ ajouté après chargement ; champs exclus ; fenêtre flottante pendant le défilement de la page. Le zoom navigateur (Ctrl +) lui-même n'est pas pilotable sans fenêtre : il reste à vérifier à la main. `node scripts/firefox-check.mjs --show` fait la même chose avec une fenêtre visible ; `--screens <dossier>` enregistre une capture de chaque champ.
+**Option C - vérification automatique (sans fenêtre)** : `npm run test:firefox` installe l'extension dans votre vrai Firefox (invisible, profil jetable), clique dans les champs de la page de test et affiche ✅/❌ pour chaque contrôle : injection ; soulignements et pastille sur textarea, input, éditeur riche, champ façon React, Shadow DOM ; correction appliquée et vue par l'application ; traits alignés sur les lignes visibles ; cadre qui défile (le trait suit et est coupé au bord) ; champ agrandi par `transform`, zoom CSS, densité de pixels 1,5 ; iframe `srcdoc` et éditeur `designMode` ; champ ajouté après chargement ; champs exclus ; fenêtre flottante pendant le défilement de la page. Le zoom navigateur (Ctrl +) lui-même n'est pas pilotable sans fenêtre : il reste à vérifier à la main. `node scripts/firefox-check.mjs --show` fait la même chose avec une fenêtre visible ; `--screens <dossier>` enregistre une capture de chaque champ.
 
 **Éditeur et tableau de bord embarqués** : l'icône Relis → **Ouvrir l'éditeur Relis**, ou dans un champ, la pastille → **Ouvrir dans l'éditeur Relis ↗** (le texte du champ y est transmis). C'est l'éditeur web (`apps/web`), construit dans `dist/editor/` par `npm run build:extension` ; il fonctionne sans serveur avec le moteur intégré. Note de relecture, alertes par catégorie, statistiques, **Tout corriger** (annulable), thème sombre. Le linter Mozilla signale 2 avertissements `UNSAFE_VAR_ASSIGNMENT` venant du code de React (`innerHTML` interne) ; Relis n'utilise pas `dangerouslySetInnerHTML`.
 
 **Reformuler avec Ollama** (onglet Reformuler de l'éditeur embarqué) : Ollama refuse par défaut l'origine `moz-extension://` (403). L'arrière-plan retire l'en-tête `Origin` des requêtes que **Relis** envoie vers `localhost`, `127.0.0.1` ou `[::1]` sur `/api/…` (permission `webRequestBlocking`) ; les requêtes des sites web ne sont pas touchées. Vérifié par `npm run test:firefox` avec un faux Ollama.
 
-**Tout corriger dans les champs** : la liste de la pastille (2 alertes ou plus) propose **Tout corriger (N)** — première suggestion de chaque alerte, sans chevauchement — puis **Annuler** pendant 6 secondes (Ctrl+Z fonctionne aussi).
+**Tout corriger dans les champs** : la liste de la pastille (2 alertes ou plus) propose **Tout corriger (N)** (première suggestion de chaque alerte, sans chevauchement), puis **Annuler** pendant 6 secondes (Ctrl+Z fonctionne aussi).
 
-**Option B — manuelle, dans votre Firefox habituel** :
+**Option B - manuelle, dans votre Firefox habituel** :
 1. Depuis le dossier `app/` : `npm run build:extension`
 2. Dans Firefox, ouvrir l'adresse `about:debugging#/runtime/this-firefox` (ou `about:debugging` → **Ce Firefox**).
 3. **Charger un module complémentaire temporaire…** → choisir `apps/firefox-extension/dist/manifest.json`.
@@ -45,7 +45,7 @@ Sans serveur lancé, l'extension utilise son moteur intégré (pastille normale,
 | A4 | **Selection / Range** | Gecko place souvent le curseur sur un **élément** (fin de ligne, après `<br>`, bloc vide) au lieu d'un nœud texte : la bulle ne s'ouvrait pas au clic. | `caretOffset()` situe le point par `Range.comparePoint` par rapport aux nœuds texte. |
 | A5 | **Shadow DOM** | `focusin` est reciblé sur l'hôte fantôme ; Chromium masque les nœuds fantômes de `window.getSelection()`, Gecko non. | `event.composedPath()[0]`, `deepActiveElement()`, `ShadowRoot.getSelection()` si disponible, observation des racines fantômes ouvertes. |
 | A6 | **iframes about:blank / designMode** (TinyMCE, CKEditor 4, certains webmails) | Sans `match_about_blank`, le content script n'y est pas injecté ; en `designMode`, l'hôte éditable est `<html>`. | `match_about_blank: true` ; l'hôte est ramené à `<body>`, `<head>`/`<title>` exclus. Le domaine exclu est lu sur l'onglet (`top`), pas sur l'iframe. |
-| A7 | **`execCommand` + `beforeinput`** | Gecko ≥ 87 émet `beforeinput`/`input` synchrones. Les éditeurs à modèle (Lexical — LinkedIn —, ProseMirror — Notion-like —, Slate) appliquent parfois la modification de façon asynchrone : l'ancien repli « DOM direct si le texte n'a pas encore changé » pouvait **doubler** la correction. | Si `execCommand` renvoie `true`, aucun repli. Sinon `beforeinput` synthétique annulable, puis seulement le repli DOM. |
+| A7 | **`execCommand` + `beforeinput`** | Gecko ≥ 87 émet `beforeinput`/`input` synchrones. Les éditeurs à modèle (Lexical pour LinkedIn, ProseMirror pour les éditeurs de type Notion, Slate) appliquent parfois la modification de façon asynchrone : l'ancien repli « DOM direct si le texte n'a pas encore changé » pouvait **doubler** la correction. | Si `execCommand` renvoie `true`, aucun repli. Sinon `beforeinput` synthétique annulable, puis seulement le repli DOM. |
 | A8 | **Double recalage après correction** | `execCommand` déclenche `input` de façon synchrone : les alertes suivantes étaient décalées deux fois jusqu'à la vérification suivante. | `syncText()` unique, idempotent. |
 | A9 | **Setter natif de `value`** (React/Vue) | Dans un content script Firefox, les objets DOM sont vus à travers les *Xray vision* : `HTMLInputElement.prototype.value.set` est bien le setter natif, la surcouche de React est contournée et `input` déclenche son `onChange`. | Conservé ; testé sur la page de test (champ « React » simulé). |
 | A11 | **Événements focus et fenêtre inactive** | Gecko n'émet aucun `focus`/`focusin` quand la fenêtre n'est pas active (champ déjà sélectionné au chargement, fenêtre en arrière-plan, autofocus). Relis ne démarrait alors jamais sur le champ. | Démarrage aussi sur `pointerdown` et `input` ; marqueur `data-relis-ext` (loaded/active/disabled/error) sur `<html>` pour le diagnostic. Vérifié par `npm run test:firefox`. |

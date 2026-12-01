@@ -226,13 +226,13 @@ Une requête venant d'une origine non autorisée est refusée avec **403** (`ori
 | `CORS_ORIGINS` | *(vide)* | Origines autorisées en plus de localhost et des extensions (`moz-extension://`, `chrome-extension://`). `*` autorise tout. |
 | `MAX_TEXT_LENGTH` | `100000` | Longueur maximale d'un texte (caractères). |
 | `CACHE` | `memory` (`redis` si `REDIS_URL` est défini) | `memory`, `redis` ou `none`. |
-| `REDIS_URL` | — | Par exemple `redis://redis:6379`. |
+| `REDIS_URL` | - | Par exemple `redis://redis:6379`. |
 | `CACHE_TTL_SECONDS`, `CACHE_MAX_ENTRIES` | `600`, `5000` | Durée de vie et taille du cache. |
 | `PRELOAD_LANGUAGES` | `fr-FR,en-US` | Dictionnaires chargés au démarrage. |
 | `DICTIONARY_DIR` | dictionnaires du moteur | Autre dossier de dictionnaires compilés. |
-| `API_KEYS` | — | Liste de clés : si elle est définie, chaque requête doit fournir `apiKey`. |
-| `WORDS_FILE` | — | Fichier JSON où persister les dictionnaires personnels (sinon en mémoire). Écriture différée de 500 ms, vidée à l'arrêt. |
-| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | — | Adaptateur de style facultatif (API compatible OpenAI). |
+| `API_KEYS` | - | Liste de clés : si elle est définie, chaque requête doit fournir `apiKey`. |
+| `WORDS_FILE` | - | Fichier JSON où persister les dictionnaires personnels (sinon en mémoire). Écriture différée de 500 ms, vidée à l'arrêt. |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | - | Adaptateur de style facultatif (API compatible OpenAI). |
 | `LOG_LEVEL` | `info` | Niveau des journaux. |
 
 ### Confidentialité

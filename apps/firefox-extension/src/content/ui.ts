@@ -16,7 +16,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: str
 /**
  * Deux calques :
  * - « page » (position absolute, ancré au document) : les soulignements suivent le défilement de
- *   la page sans attendre de repeinture — indispensable avec le défilement asynchrone de Gecko (APZ),
+ *   la page sans attendre de repeinture - indispensable avec le défilement asynchrone de Gecko (APZ),
  *   où un calque fixe recalculé à l'événement scroll « flotte » d'une image ;
  * - « fixed » : champs situés dans un conteneur fixe/collant (fenêtre de rédaction Gmail, chat…).
  * L'origine réelle de chaque calque est mesurée (html transformé, marges, zoom CSS…).
@@ -60,7 +60,7 @@ export function matchCard(match: Match, text: string, actions: CardActions, comp
   const group = issueGroup(match);
   const card = el('div', `relis-card relis-g-${group}`);
   const head = el('div', 'relis-card-head');
-  head.append(el('span', 'relis-dot'), el('span', 'relis-title', match.shortMessage || match.rule.category.name || GROUP_LABELS[group]));
+  head.append(el('span', 'relis-title', match.shortMessage || match.rule.category.name || GROUP_LABELS[group]));
   head.append(el('span', 'relis-group', GROUP_LABELS[group]));
   card.append(head);
   if (!compact) card.append(el('p', 'relis-message', match.message));

@@ -259,6 +259,7 @@ export function SettingsDialog({ open, settings, service, onChange, onClose }: P
                 onChange={(e) => setNewWord(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && addWord()}
                 placeholder="Ajouter un mot…"
+                aria-label="Mot à ajouter au dictionnaire personnel"
                 spellCheck={false}
               />
               <button type="button" onClick={addWord} className="h-10 shrink-0 rounded-lg bg-brand px-4 text-[13px] font-semibold text-white hover:bg-brand-dark">

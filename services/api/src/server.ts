@@ -4,7 +4,7 @@ import { createServices } from './setup.ts';
 
 const config = loadConfig();
 const services = await createServices(config, (event) => {
-  // Événements du moteur : longueurs, durées, compteurs — jamais le texte.
+  // Événements du moteur : longueurs, durées, compteurs - jamais le texte.
   if (event.type === 'check') return; // déjà couvert par le journal des requêtes
   console.warn(JSON.stringify({ level: 'warn', ...event }));
 });

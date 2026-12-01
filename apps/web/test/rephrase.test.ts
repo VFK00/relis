@@ -23,7 +23,7 @@ const settings = (patch: Partial<RephraseSettings>): RephraseSettings => ({ ...D
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('reformulation — Ollama (local, par défaut)', () => {
+describe('reformulation - Ollama (local, par défaut)', () => {
   it('interroge /api/chat avec un schéma JSON et nettoie les variantes (doublons, copie du passage)', async () => {
     const calls = stubFetch((url) =>
       url.endsWith('/api/tags') ? json({ models: [{ name: 'qwen2.5:7b' }, { name: 'mistral:latest' }] }) : json({ message: { content: JSON.stringify({ variants: VARIANTS }) } }),
@@ -67,7 +67,7 @@ describe('reformulation — Ollama (local, par défaut)', () => {
   });
 });
 
-describe('reformulation — Claude (SDK Anthropic)', () => {
+describe('reformulation - Claude (SDK Anthropic)', () => {
   const claude = settings({ provider: 'claude', claudeKey: 'sk-ant-test' });
 
   it('envoie le modèle, l’effort, la sortie structurée et le repli de sécurité', async () => {
@@ -118,7 +118,7 @@ describe('reformulation — Claude (SDK Anthropic)', () => {
   });
 });
 
-describe('reformulation — API compatible OpenAI', () => {
+describe('reformulation - API compatible OpenAI', () => {
   it('utilise /chat/completions en mode JSON', async () => {
     const calls = stubFetch(() => json({ choices: [{ message: { content: '```json\n{"variants":["Version A.","Version B."]}\n```' } }] }));
     const result = await rephrase(PASSAGE, 'simple', 'en-US', settings({ provider: 'openai', openaiUrl: 'http://localhost:1234/v1/', openaiModel: 'local-model', openaiKey: 'k' }));

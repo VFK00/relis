@@ -21,3 +21,6 @@ stress/*.log
 
 # Fichier de PID laissé par les scripts Firefox du stress test
 stress/firefox.pid
+
+# Notes locales de revue visuelle
+.unslop-anything/

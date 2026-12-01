@@ -12,7 +12,7 @@ export interface TextStats {
   speakingMinutes: number;
   avgSentenceLength: number;
   longSentences: number;
-  /** Indice de lisibilité 0–100 (Kandel et Moles pour le français, Flesch sinon), null si trop court. */
+  /** Indice de lisibilité de 0 à 100 (Kandel et Moles pour le français, Flesch sinon), null si trop court. */
   readability: number | null;
 }
 
@@ -78,7 +78,7 @@ export function formatMinutes(minutes: number): string {
 
 const WEIGHTS: Record<IssueGroup, number> = { spelling: 1, grammar: 1, punctuation: 0.4, style: 0.3 };
 
-/** Note de relecture 0–100 : décroît avec la densité d'alertes pondérées pour 100 mots. */
+/** Note de relecture de 0 à 100 : décroît avec la densité d'alertes pondérées pour 100 mots. */
 export function qualityScore(matches: Match[], words: number): number | null {
   if (words === 0) return null;
   const weighted = matches.reduce((sum, m) => sum + WEIGHTS[issueGroup(m)], 0);

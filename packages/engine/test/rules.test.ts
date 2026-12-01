@@ -11,7 +11,7 @@ interface Case {
 }
 
 const POSITIVE: Case[] = [
-  // Français — typographie
+  // Français - typographie
   { text: 'Vraiment? Oui.', rule: 'FRENCH_WHITESPACE', covered: '?', replacement: ' ?' },
   { text: 'Attention: danger.', rule: 'FRENCH_WHITESPACE', covered: ':', replacement: ' :' },
   { text: 'Il a dit «bonjour ».', rule: 'FRENCH_WHITESPACE', covered: '«', replacement: '« ' },
@@ -24,7 +24,7 @@ const POSITIVE: Case[] = [
   { text: 'Est-ce-que tu viens ?', rule: 'FR_TRAIT_UNION', covered: 'Est-ce-que', replacement: 'Est-ce que' },
   { text: 'Il fait beau,, non ?', rule: 'DOUBLE_PUNCTUATION', covered: ',,', replacement: ',' },
   { text: 'Une parenthèse (jamais fermée.', rule: 'UNPAIRED_BRACKETS', covered: '(' },
-  // Français — grammaire
+  // Français - grammaire
   { text: 'Le arbre est grand.', rule: 'FRENCH_ELISION', covered: 'Le arbre', replacement: "L'arbre" },
   { text: 'Je pense que il viendra.', rule: 'FRENCH_ELISION', covered: 'que il', replacement: "qu'il" },
   { text: 'Je aime le hibou et la histoire.', rule: 'FRENCH_ELISION', covered: 'Je aime', replacement: "J'aime" },
@@ -46,7 +46,7 @@ const POSITIVE: Case[] = [
   { text: 'bonjour à tous.', rule: 'UPPERCASE_SENTENCE_START', covered: 'bonjour', replacement: 'Bonjour' },
   { text: 'Fin. ensuite on part.', rule: 'UPPERCASE_SENTENCE_START', covered: 'ensuite', replacement: 'Ensuite' },
   { text: 'Rendez-vous mardi ou Lundi prochain.', rule: 'FR_MAJUSCULE_JOURS_MOIS', covered: 'Lundi', replacement: 'lundi' },
-  // Français — style
+  // Français - style
   { text: 'Il faut prévoir à l’avance.', rule: 'FR_PLEONASME', covered: 'prévoir à l’avance', replacement: 'prévoir' },
   { text: 'Nous montons en haut.', rule: 'FR_PLEONASME', covered: 'montons en haut', replacement: 'montons' },
   { text: 'Malgré que tu sois là.', rule: 'FR_REGISTRE', covered: 'Malgré que', replacement: 'Bien que' },

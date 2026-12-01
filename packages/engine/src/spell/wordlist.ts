@@ -4,7 +4,7 @@
  * ordre que le tri effectué au moment de la compilation du dictionnaire).
  *
  * Arbitrage : un `Set<string>` de 450 000 formes coûte ~35 Mo et autant d'objets pour le GC ;
- * cette structure en coûte ~12 Mo avec ~20 comparaisons par recherche (≈1 µs) — largement
+ * cette structure en coûte ~12 Mo avec ~20 comparaisons par recherche (≈1 µs) - largement
  * suffisant pour la génération de suggestions (quelques centaines de recherches par mot).
  */
 export class PackedWordList {

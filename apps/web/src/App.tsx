@@ -2,7 +2,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { applyMany, ignoreKey, matchedText, type IssueGroup, type Match } from '@relis/engine/client';
 import { Editor, matchId, type EditorHandle } from './components/Editor.tsx';
 import { Header } from './components/Header.tsx';
-import { IconSparkle, IconTrash, IconUndo } from './components/Icons.tsx';
+import { IconUndo } from './components/Icons.tsx';
 import { Overview } from './components/Overview.tsx';
 import { PanelTabs, type PanelTab } from './components/PanelTabs.tsx';
 import { RephrasePanel } from './components/RephrasePanel.tsx';
@@ -157,7 +157,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="app-backdrop min-h-screen">
+    <div className="min-h-screen">
       <Header settings={settings} detected={checker.language} onChange={updateSettings} onOpenSettings={() => setSettingsOpen(true)} theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="dashboard mx-auto grid max-w-[1520px] gap-5 px-4 py-5 sm:px-6 lg:py-7">
@@ -175,11 +175,11 @@ export function App() {
           <StatsCard stats={stats} />
         </div>
 
-        <section className="card paper flex min-w-0 flex-col [grid-area:editor]">
+        <section className="card paper flex min-w-0 flex-col transition-colors [grid-area:editor]">
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 sm:px-8">
             <div className="min-w-0">
               <h1 className="truncate text-[15px] font-semibold tracking-tight text-ink">Votre texte</h1>
-              <p className="text-[12.5px] text-muted">Cliquez sur un passage souligné pour voir la correction proposée.</p>
+              <p className="text-[12.5px] text-muted">Cliquez sur un passage souligné pour voir la correction.</p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <button
@@ -188,9 +188,10 @@ export function App() {
                   setText(SAMPLE_TEXT);
                   setIgnored(new Set());
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-ink-soft hover:bg-canvas hover:text-ink"
+                className="inline-flex items-center rounded-md px-2.5 py-1.5 text-[12.5px] font-medium text-ink-soft hover:bg-canvas hover:text-ink"
+                title="Remplacer par un texte d’exemple plein de fautes"
               >
-                <IconSparkle size={15} /> <span className="hidden sm:inline">Exemple</span>
+                Exemple
               </button>
               <button
                 type="button"
@@ -199,9 +200,9 @@ export function App() {
                   setIgnored(new Set());
                   editorRef.current?.focus();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-ink-soft hover:bg-canvas hover:text-ink"
+                className="inline-flex items-center rounded-md px-2.5 py-1.5 text-[12.5px] font-medium text-ink-soft hover:bg-canvas hover:text-ink"
               >
-                <IconTrash size={15} /> <span className="hidden sm:inline">Effacer</span>
+                Effacer
               </button>
             </div>
           </div>
@@ -273,14 +274,14 @@ export function App() {
         </div>
       </main>
 
-      <footer className="mx-auto max-w-[1520px] px-4 pb-8 text-[12px] text-faint sm:px-6">
-        Relis — moteur de règles libre, compatible avec l’API <code className="font-mono">/v2/check</code>. Dictionnaires Hunspell (licences dans <code className="font-mono">dicts/</code>).
+      <footer className="mx-auto max-w-[1520px] px-4 pb-8 text-[12px] text-muted sm:px-6">
+        Relis, moteur de règles libre compatible avec l’API <code className="font-mono">/v2/check</code>. Dictionnaires Hunspell (licences dans <code className="font-mono">dicts/</code>).
       </footer>
 
       <SettingsDialog open={settingsOpen} settings={settings} service={service} onChange={updateSettings} onClose={() => setSettingsOpen(false)} />
 
       {toast && (
-        <div role="status" className="toast fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl py-2.5 pr-2.5 pl-4 text-[13.5px] font-medium shadow-[var(--shadow-pop)]">
+        <div role="status" className="toast fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-lg py-2 pr-2 pl-4 text-[13.5px] font-medium shadow-[var(--shadow-pop)]">
           <span>{toast.message}</span>
           {toast.action && (
             <button
@@ -290,7 +291,7 @@ export function App() {
                 setToast(null);
                 run();
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-[13px] font-semibold hover:bg-white/25"
+              className="inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3 py-1.5 text-[13px] font-semibold hover:bg-white/25"
             >
               <IconUndo size={15} /> {toast.action.label}
             </button>

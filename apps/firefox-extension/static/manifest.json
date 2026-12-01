@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Relis — correcteur",
+  "name": "Relis - correcteur",
   "short_name": "Relis",
   "version": "1.0.0",
   "description": "Correction orthographique, grammaticale, typographique et stylistique dans les champs de saisie du web (API compatible /v2/check).",

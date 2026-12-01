@@ -41,16 +41,16 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
   return (
     <aside className="card flex min-h-0 flex-col lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-100px)]">
       {header}
-      <div className="border-b border-line px-4 pt-3 pb-3">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filtrer les alertes">
+      <div className="border-b border-line px-3 py-2.5">
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filtrer les alertes">
           <FilterChip active={filter === 'all'} onClick={() => setFilter('all')} label="Toutes" count={matches.length} />
           {GROUPS.map((group) => (
-            <FilterChip key={group} active={filter === group} onClick={() => setFilter(group)} label={GROUP_LABELS[group]} count={counts[group]} dot={GROUP_STYLES[group].dot} />
+            <FilterChip key={group} active={filter === group} onClick={() => setFilter(group)} label={GROUP_LABELS[group]} count={counts[group]} stroke={GROUP_STYLES[group].stroke} />
           ))}
         </div>
       </div>
 
-      <div className="scrollbar-thin min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
+      <div className="scrollbar-thin min-h-0 flex-1 space-y-1 overflow-y-auto p-2">
         {firstCheckPending && text.trim() !== '' && matches.length === 0 ? (
           <Skeletons />
         ) : !text.trim() ? (
@@ -64,10 +64,10 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
             <EmptyState title="Rien dans cette catégorie" body="Choisissez un autre filtre pour voir les autres alertes." />
           )
         ) : (
-          shown.map((m, i) => {
+          shown.map((m) => {
             const id = matchId(m);
             return (
-              <div key={id} className="card-enter" style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}>
+              <div key={id}>
               <MatchCard
                 key={id}
                 match={m}
@@ -87,7 +87,7 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
           <button
             type="button"
             onClick={() => setLimit((n) => n + PAGE)}
-            className="w-full rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-[13px] font-semibold text-ink-soft hover:border-brand hover:text-brand"
+            className="w-full rounded-lg px-3 py-2.5 text-[13px] font-semibold text-brand hover:bg-brand-soft"
           >
             Afficher {Math.min(PAGE, visible.length - shown.length)} alertes de plus ({visible.length - shown.length} restantes)
           </button>
@@ -97,19 +97,18 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
   );
 });
 
-function FilterChip({ active, onClick, label, count, dot }: { active: boolean; onClick: () => void; label: string; count: number; dot?: string }) {
+function FilterChip({ active, onClick, label, count, stroke }: { active: boolean; onClick: () => void; label: string; count: number; stroke?: string }) {
   return (
     <button
       type="button"
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12.5px] font-medium transition-colors ${
-        active ? 'border-transparent bg-ink text-surface' : 'border-line bg-surface text-ink-soft hover:border-line-strong'
+      className={`inline-flex items-baseline gap-1.5 rounded-md px-2 py-1 text-[13px] font-medium transition-colors ${
+        active ? 'bg-ink text-surface' : 'text-ink-soft hover:bg-canvas'
       }`}
     >
-      {dot && <span className={`size-2 rounded-full ${dot}`} aria-hidden="true" />}
-      {label}
+      <span className={active ? '' : stroke}>{label}</span>
       <span className={`tabular-nums ${active ? 'opacity-70' : 'text-faint'}`}>{count}</span>
     </button>
   );
@@ -118,9 +117,7 @@ function FilterChip({ active, onClick, label, count, dot }: { active: boolean; o
 function EmptyState({ title, body, ok = false }: { title: string; body: string; ok?: boolean }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <div className={`mb-4 grid size-14 place-items-center rounded-full ${ok ? 'bg-ok-soft text-ok' : 'bg-brand-soft text-brand'}`}>
-        <IconCheck size={28} strokeWidth={2.2} />
-      </div>
+      {ok && <IconCheck size={26} strokeWidth={2.2} className="mb-3 text-ok" />}
       <p className="text-[14.5px] font-semibold text-ink">{title}</p>
       <p className="mt-1 max-w-[260px] text-[13px] leading-relaxed text-muted">{body}</p>
     </div>
@@ -131,7 +128,7 @@ function Skeletons() {
   return (
     <div className="space-y-2.5" aria-label="Analyse en cours">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="animate-pulse rounded-[10px] border border-line p-4">
+        <div key={i} className="animate-pulse rounded-lg px-3 py-3 motion-reduce:animate-none">
           <div className="h-3 w-1/2 rounded bg-line" />
           <div className="mt-3 h-3 w-5/6 rounded bg-canvas" />
           <div className="mt-3 h-7 w-24 rounded-lg bg-canvas" />

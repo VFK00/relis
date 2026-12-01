@@ -185,7 +185,7 @@ export interface Segment {
   text: string;
 }
 
-/** Découpe le texte en paragraphes (lignes) en conservant leurs offsets — unité de cache. */
+/** Découpe le texte en paragraphes (lignes) en conservant leurs offsets - unité de cache. */
 export function splitSegments(text: string): Segment[] {
   const segments: Segment[] = [];
   const re = /\r\n|\r|\n|\u2028|\u2029/g;

@@ -20,39 +20,28 @@ function hostOf(url: string): string {
 }
 
 function EnginePill({ status, settings, loadingDictionary, onClick }: { status: EngineStatus; settings: Settings; loadingDictionary: string | null; onClick: () => void }) {
-  let tone = 'bg-canvas text-muted';
-  let dot = 'bg-faint';
+  let tone = 'text-muted';
   let label = 'En attente';
   let detail = '';
   let Icon = settings.mode === 'local' ? IconChip : IconServer;
   if (loadingDictionary) {
-    tone = 'bg-brand-soft text-brand-dark';
-    dot = 'bg-brand animate-pulse-dot';
     label = `Chargement du dictionnaire (${loadingDictionary})…`;
     Icon = IconChip;
   } else if (status.kind === 'checking') {
-    tone = 'bg-brand-soft text-brand-dark';
-    dot = 'bg-brand animate-pulse-dot';
     label = 'Analyse…';
   } else if (status.kind === 'ready' && status.via === 'api') {
-    tone = 'bg-ok-soft text-ok';
-    dot = 'bg-ok';
     label = 'Serveur connecté';
     detail = hostOf(settings.apiUrl);
     Icon = IconServer;
   } else if (status.kind === 'ready' && status.fallback) {
-    tone = 'bg-grammar-soft text-grammar';
-    dot = 'bg-grammar';
-    label = 'Serveur injoignable · moteur local';
+    tone = 'text-grammar';
+    label = 'Serveur injoignable, moteur local utilisé';
     Icon = IconChip;
   } else if (status.kind === 'ready') {
-    tone = 'bg-brand-soft text-brand-dark';
-    dot = 'bg-brand';
     label = 'Moteur local (navigateur)';
     Icon = IconChip;
   } else if (status.kind === 'error') {
-    tone = 'bg-spelling-soft text-spelling';
-    dot = 'bg-spelling';
+    tone = 'text-spelling';
     label = 'Erreur du moteur';
     detail = status.message;
   }
@@ -61,10 +50,9 @@ function EnginePill({ status, settings, loadingDictionary, onClick }: { status: 
       type="button"
       onClick={onClick}
       title={detail || label}
-      className={`inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-medium ${tone} hover:brightness-95`}
+      className={`-mx-2 inline-flex max-w-full items-center gap-2 rounded-md px-2 py-1 text-[12.5px] ${tone} hover:bg-canvas hover:text-ink`}
     >
-      <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
-      <Icon size={14} />
+      <Icon size={14} className="shrink-0" />
       <span className="truncate">{label}</span>
       {detail && status.kind !== 'error' && <span className="hidden truncate opacity-70 sm:inline">· {detail}</span>}
       {status.kind === 'ready' && <span className="hidden opacity-60 md:inline">· {Math.round(status.durationMs)} ms</span>}

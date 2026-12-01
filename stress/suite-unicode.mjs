@@ -67,7 +67,7 @@ writeFileSync('results-unicode.json', JSON.stringify(res, null, 1));
 for (const r of res) {
   if (!r.ok) { console.log('##', r.name, r.timeout ? 'TIMEOUT' : r.error); continue; }
   const det = r.detected ? `${r.lang} (détecté ${r.detected.code} ${r.detected.confidence} ${r.detected.source})` : '';
-  console.log(`## ${r.name} — ${r.ms} ms, ${r.n} matches ${det}`);
+  console.log(`## ${r.name} - ${r.ms} ms, ${r.n} matches ${det}`);
   for (const m of r.matches ?? []) console.log('   ', m.rule, m.off, m.len, JSON.stringify(m.cov), '→', JSON.stringify(m.repl), m.safe ? 'safe' : '');
   for (const p of r.problems) console.log('   !! PROBLÈME', JSON.stringify(p));
   for (const f of r.fix ?? []) if (f.it !== undefined) console.log(`   [fix it${f.it}] appliquées=${f.applied} sautées=${f.skipped} restantes=${f.remaining} pb=${f.problems} → ${JSON.stringify(f.text).slice(0, 200)}${f.it > 0 || f.remaining ? ' | ' + JSON.stringify(f.sample.slice(0, 6)) : ''}`); else console.log('   [fix] CYCLE');

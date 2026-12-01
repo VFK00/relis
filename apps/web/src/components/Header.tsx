@@ -21,21 +21,20 @@ const LANGUAGE_NAMES: Record<string, string> = {
 
 export function Header({ settings, detected, onChange, onOpenSettings, theme, onToggleTheme }: Props) {
   return (
-    <header className="glass-header sticky top-0 z-30 border-b border-line/70">
+    <header className="sticky top-0 z-30 border-b border-line bg-surface">
       <div className="mx-auto flex h-[60px] max-w-[1520px] items-center gap-3 px-4 sm:px-6">
-        <a href="./" className="flex items-center gap-2.5" aria-label="Relis — accueil">
-          <Logo size={30} />
-          <span className="text-[20px] font-bold tracking-[-0.02em] text-ink">Relis</span>
-          <span className="hidden text-[13px] font-medium text-faint md:inline">— l’art de la relecture</span>
+        <a href="./" className="flex items-center gap-2.5" aria-label="Relis, accueil">
+          <Logo size={28} />
+          <span className="hidden text-[19px] font-bold tracking-[-0.01em] text-ink min-[420px]:inline">Relis</span>
         </a>
 
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-3">
           <label className="relative flex items-center">
             <span className="sr-only">Langue du texte</span>
             <select
               value={settings.language}
               onChange={(e) => onChange({ language: e.target.value })}
-              className="h-9 max-w-[170px] appearance-none rounded-lg border border-line bg-surface pr-8 pl-3 text-[13.5px] font-medium text-ink-soft hover:border-line-strong focus:border-brand focus:outline-none sm:max-w-none"
+              className="h-9 max-w-[150px] appearance-none rounded-lg border border-line bg-surface pr-8 pl-3 text-[13.5px] font-medium text-ink-soft hover:border-line-strong focus:border-brand focus:outline-none sm:max-w-none"
             >
               {UI_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
