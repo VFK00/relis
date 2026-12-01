@@ -168,11 +168,10 @@ export function App() {
             score={score}
             pending={checking || !firstCheckDone.current}
             blocked={tooLong ? `Texte trop long : ${text.length.toLocaleString('fr-FR')} caractères pour ${MAX_TEXT_LENGTH.toLocaleString('fr-FR')} au maximum. Vérifiez-le en plusieurs fois.` : checker.status.kind === 'error' ? 'Vérification impossible pour le moment (voir l’état du moteur en bas du texte).' : null}
-            filter={filter}
-            onFilter={setFilter}
             onFix={fix}
-          />
-          <StatsCard stats={stats} />
+          >
+            <StatsCard stats={stats} />
+          </Overview>
         </div>
 
         <section className="card paper flex min-w-0 flex-col transition-colors [grid-area:editor]">
@@ -258,6 +257,7 @@ export function App() {
               onDisableRule={disableRule}
               filter={filter}
               onFilter={setFilter}
+              onFix={fix}
             />
           ) : (
             <RephrasePanel

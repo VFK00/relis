@@ -3,6 +3,7 @@ import { GROUP_LABELS, issueGroup, type IssueGroup, type Match } from '@relis/en
 import { matchId } from './Editor.tsx';
 import { IconCheck } from './Icons.tsx';
 import { GROUP_STYLES, MatchCard } from './MatchCard.tsx';
+import { fixableMatches } from '../lib/stats.ts';
 
 interface Props {
   text: string;
@@ -17,6 +18,8 @@ interface Props {
   onDisableRule: (match: Match) => void;
   filter: IssueGroup | 'all';
   onFilter: (group: IssueGroup | 'all') => void;
+  /** Applique d'un coup les corrections sûres de la famille filtrée. */
+  onFix: (matches: Match[]) => void;
   header: ReactNode;
 }
 
@@ -25,7 +28,7 @@ const GROUPS: IssueGroup[] = ['spelling', 'grammar', 'punctuation', 'style'];
 /** Cartes affichées d'un coup : au-delà, le rendu de milliers de cartes ralentissait chaque frappe. */
 const PAGE = 100;
 
-export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking, firstCheckPending, onSelect, onApply, onIgnore, onAddWord, onDisableRule, filter, onFilter: setFilter, header }: Props) {
+export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking, firstCheckPending, onSelect, onApply, onIgnore, onAddWord, onDisableRule, filter, onFilter: setFilter, onFix, header }: Props) {
   const counts = useMemo(() => {
     const result: Record<IssueGroup, number> = { spelling: 0, grammar: 0, punctuation: 0, style: 0 };
     for (const m of matches) result[issueGroup(m)]++;
@@ -35,6 +38,7 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
     () => [...matches].sort((a, b) => a.offset - b.offset).filter((m) => filter === 'all' || issueGroup(m) === filter),
     [matches, filter],
   );
+  const groupFixable = useMemo(() => (filter === 'all' ? [] : fixableMatches(visible)), [filter, visible]);
   const [limit, setLimit] = useState(PAGE);
   const shown = visible.length > limit ? visible.slice(0, limit) : visible;
 
@@ -48,6 +52,15 @@ export const Sidebar = memo(function Sidebar({ text, matches, activeId, checking
             <FilterChip key={group} active={filter === group} onClick={() => setFilter(group)} label={GROUP_LABELS[group]} count={counts[group]} stroke={GROUP_STYLES[group].stroke} />
           ))}
         </div>
+        {groupFixable.length > 0 && filter !== 'all' && (
+          <button
+            type="button"
+            onClick={() => onFix(groupFixable)}
+            className="mt-2 rounded-md px-2 py-1 text-[13px] font-semibold text-brand hover:bg-brand-soft"
+          >
+            Corriger les {groupFixable.length} alerte{groupFixable.length > 1 ? 's' : ''} sûre{groupFixable.length > 1 ? 's' : ''} ({GROUP_LABELS[filter].toLowerCase()})
+          </button>
+        )}
       </div>
 
       <div className="scrollbar-thin min-h-0 flex-1 space-y-1 overflow-y-auto p-2">

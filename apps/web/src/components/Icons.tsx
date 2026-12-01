@@ -127,10 +127,15 @@ export const IconSun = (p: IconProps) => (
 );
 
 export function Logo({ size = 32 }: { size?: number }) {
+  // Une ligne de texte dont un mot est souligné : ce que fait Relis.
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <rect width="64" height="64" rx="16" fill="var(--color-brand)" />
-      <path d="M18 34.5l9 9 19-21" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <g fill="none" strokeLinecap="round">
+        <path d="M15 22h34M41 37h8" stroke="#fff" strokeOpacity=".5" strokeWidth="6" />
+        <path d="M15 37h18" stroke="#fff" strokeWidth="6" />
+        <path d="M15 47h18" stroke="#ffb340" strokeWidth="4.5" />
+      </g>
     </svg>
   );
 }

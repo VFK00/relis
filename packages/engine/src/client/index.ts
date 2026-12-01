@@ -112,6 +112,17 @@ export function matchedText(text: string, match: Pick<Match, 'offset' | 'length'
 }
 
 /** Clé stable d'une alerte pour « Ignorer » (règle + passage), indépendante de la position. */
+/**
+ * Mot qui précède une alerte, pour situer une suggestion faite seulement de ponctuation ou
+ * d'espaces : la suggestion « , » s'affiche « équestre, ». null si la suggestion contient
+ * des lettres ou des chiffres, ou si elle supprime le passage.
+ */
+export function suggestionLead(text: string, match: Pick<Match, 'offset'>, value: string): string | null {
+  if (value === '' || /[\p{L}\p{N}]/u.test(value)) return null;
+  const before = text.slice(Math.max(0, match.offset - 40), match.offset);
+  return /[\p{L}\p{N}'’-]+\s*$/u.exec(before)?.[0] ?? null;
+}
+
 export function ignoreKey(text: string, match: Match): string {
   return `${match.rule.id}${match.rule.subId ? `[${match.rule.subId}]` : ''}:${matchedText(text, match)}`;
 }

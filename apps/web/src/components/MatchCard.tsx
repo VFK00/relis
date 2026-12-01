@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { GROUP_LABELS, issueGroup, isSpellingMatch, type IssueGroup, type Match } from '@relis/engine/client';
+import { GROUP_LABELS, issueGroup, isSpellingMatch, suggestionLead, type IssueGroup, type Match } from '@relis/engine/client';
 import { IconBan, IconBook, IconEyeOff } from './Icons.tsx';
 
 /** Couleurs d'une famille d'alerte ; `stroke` est le soulignement du texte, repris partout où la famille est nommée. */
@@ -98,6 +98,10 @@ export function MatchCard({ match, text, active = false, compact = false, onSele
               className="inline-flex max-w-full items-center rounded-md border border-brand/25 bg-brand-soft px-2.5 py-1 text-[14px] font-semibold text-brand-dark transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <span className="truncate whitespace-pre">
+                {(() => {
+                  const lead = suggestionLead(text, match, r.value);
+                  return lead && <span className="font-normal opacity-60">{lead}</span>;
+                })()}
                 <VisibleText value={r.value} />
               </span>
             </button>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Engine, MemoryCache, type SlimHit } from '../src/index.ts';
 import { fileDictionaryProvider } from '../src/node.ts';
-import { applyMany, diffRange, isSafeMatch, shiftMatches } from '../src/client/index.ts';
+import { applyMany, diffRange, isSafeMatch, shiftMatches, suggestionLead } from '../src/client/index.ts';
 import { check, engine } from './helpers.ts';
 
 describe('moteur', () => {
@@ -87,5 +87,19 @@ describe('utilitaires client', () => {
     const safe = matches.filter(isSafeMatch).map((m) => m.rule.id);
     expect(safe).toContain('WHITESPACE_RULE');
     expect(safe).not.toContain('ACCORD_NOMBRE');
+  });
+});
+
+describe('suggestionLead : situer une suggestion de ponctuation seule', () => {
+  const text = 'aux chevals du centre équestre , ils sont nerveux';
+  const offset = text.indexOf(' ,');
+  it('donne le mot précédent pour une suggestion sans lettre', () => {
+    expect(suggestionLead(text, { offset }, ',')).toBe('équestre');
+    expect(suggestionLead('Bonjour:', { offset: 7 }, ' :')).toBe('Bonjour');
+  });
+  it('rien pour une suggestion avec des lettres, une suppression ou un début de texte', () => {
+    expect(suggestionLead(text, { offset }, 'équestre,')).toBeNull();
+    expect(suggestionLead(text, { offset }, '')).toBeNull();
+    expect(suggestionLead(', suite', { offset: 0 }, ',')).toBeNull();
   });
 });

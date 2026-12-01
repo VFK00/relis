@@ -4,7 +4,7 @@
  * element.style (CSSOM, autorisé par les CSP strictes). Les styles viennent de content.css,
  * injecté par le manifeste (non soumis à la CSP de la page).
  */
-import { GROUP_LABELS, issueGroup, isSpellingMatch, type Match } from '@relis/engine/client';
+import { GROUP_LABELS, issueGroup, isSpellingMatch, suggestionLead, type Match } from '@relis/engine/client';
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -73,7 +73,11 @@ export function matchCard(match: Match, text: string, actions: CardActions, comp
   if (match.replacements.length) {
     const list = el('div', 'relis-replacements');
     for (const replacement of match.replacements.slice(0, 5)) {
-      const button = el('button', 'relis-btn relis-btn-primary', visibleLabel(replacement.value));
+      const button = el('button', 'relis-btn relis-btn-primary');
+      // Suggestion faite seulement de ponctuation : on la situe avec le mot qui précède (« équestre, »).
+      const lead = suggestionLead(text, match, replacement.value);
+      if (lead) button.append(el('span', 'relis-lead', lead));
+      button.append(visibleLabel(replacement.value));
       button.type = 'button';
       button.addEventListener('click', (event) => {
         event.stopPropagation();

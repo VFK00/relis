@@ -230,7 +230,7 @@ body {
 /* Une colonne (mobile : le texte d'abord), deux (portable), trois (grand écran). */
 .dashboard {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'editor' 'alerts' 'rail';
+  grid-template-areas: 'editor' 'rail' 'alerts';
 }
 @media (min-width: 64rem) {
   .dashboard {

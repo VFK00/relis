@@ -50,7 +50,7 @@ Fonctionne **sans serveur et hors ligne** : l'éditeur et l'extension embarquent
 
 **Éditeur web**
 - Soulignements colorés par catégorie, bulle de correction au clic, liste d'alertes filtrable.
-- Tableau de bord : note de relecture sur 100, alertes par catégorie, **Tout corriger** (corrections sûres seulement, annulable), statistiques (mots, temps de lecture, lisibilité).
+- Tableau de bord : verdict et note de relecture sur 100, **Tout corriger** (corrections sûres seulement, annulable), statistiques repliables (mots, temps de lecture, lisibilité).
 - Onglet **Reformuler** : 3 propositions dans le ton choisi, avec un modèle local (Ollama, par défaut) ou Claude.
 - Thème clair et sombre, dictionnaire personnel, règles désactivables, brouillon conservé si vous l'activez.
 
@@ -242,10 +242,10 @@ Aucun texte n'est stocké. Les journaux contiennent méthode, chemin (sans query
 ## 7. L'éditeur web (`apps/web`)
 
 - **Zone de texte** superposée à un calque qui reproduit le texte et dessine les surlignages : rouge (orthographe), orange (grammaire), bleu (ponctuation et typographie), violet (style). Un clic sur un passage ouvre la bulle de correction.
-- **Tableau de bord** (colonne de gauche) : note de relecture sur 100, nombre d'alertes par catégorie avec un bouton pour corriger une catégorie, **Tout corriger** (une seule étape, bouton **Annuler** et Ctrl+Z), statistiques : mots, caractères, phrases, paragraphes, temps de lecture et à voix haute, lisibilité (Kandel-Moles en français, Flesch sinon).
-- **Panneau d'alertes** filtrable par catégorie, suggestions en un clic, **Ignorer**, **Ajouter au dictionnaire**, **Désactiver la règle**. Les cartes s'affichent par 100 (« Afficher plus »).
+- **Tableau de bord** (colonne de gauche) : verdict et note de relecture sur 100, **Tout corriger** (une seule étape, bouton **Annuler** et Ctrl+Z), puis une ligne de statistiques qui se déplie : mots, caractères, phrases, paragraphes, temps de lecture et à voix haute, lisibilité (Kandel-Moles en français, Flesch sinon).
+- **Panneau d'alertes** filtrable par catégorie (avec un bouton pour corriger d'un coup la catégorie filtrée), suggestions en un clic (une suggestion faite seulement de ponctuation s'affiche avec le mot qui précède, par exemple « équestre, »), **Ignorer**, **Ajouter au dictionnaire**, **Désactiver la règle**. Les cartes s'affichent par 100 (« Afficher plus »).
 - **Temps réel** : analyse 350 ms après la dernière frappe, requêtes obsolètes annulées, soulignements recalés immédiatement pendant la frappe. Reste fluide jusqu'à 100 000 caractères (36 ms par touche à 99 000 caractères).
-- **Moteur** : *Automatique* (serveur, puis moteur local si le serveur ne répond pas, avec un nouvel essai espacé de 30 s à 10 min), *Serveur uniquement* ou *Moteur local*. La pastille en bas indique lequel est utilisé.
+- **Moteur** : *Automatique* (serveur, puis moteur local si le serveur ne répond pas, avec un nouvel essai espacé de 30 s à 10 min), *Serveur uniquement* ou *Moteur local*. La ligne en bas du texte indique lequel est utilisé.
 - **Réglages** (icône d'engrenage) : langue, mode exigeant, moteur, URL de l'API, dictionnaire personnel, règles désactivées, conservation du brouillon, reformulation. Tout est stocké dans le navigateur (`localStorage`) ; le brouillon n'est conservé que si vous l'activez.
 
 ## 8. La reformulation par IA
