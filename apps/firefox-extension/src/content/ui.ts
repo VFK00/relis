@@ -67,6 +67,9 @@ export function matchCard(match: Match, text: string, actions: CardActions, comp
   else {
     const original = text.slice(match.offset, match.offset + match.length);
     const line = el('p', 'relis-context');
+    // Passage sans lettre (« , », espace) : on le situe avec le mot qui précède.
+    const lead = suggestionLead(text, match, original);
+    if (lead) line.append(el('span', 'relis-context-lead', lead));
     line.append(el('mark', 'relis-orig', original.length > 40 ? `${original.slice(0, 40)}…` : original));
     card.append(line);
   }

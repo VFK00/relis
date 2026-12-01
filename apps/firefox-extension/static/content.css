@@ -103,23 +103,24 @@
 }
 .relis-popover-head { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; margin: 0 0 10px !important; }
 .relis-popover-head .relis-popover-title { margin: 0 0 0 2px !important; }
-.relis-btn-all {
+/* Double classe : ces variantes doivent l'emporter sur la remise à zéro de .relis-btn et .relis-link, déclarées plus bas. */
+.relis-btn.relis-btn-all {
   background: #3157d5 !important;
   color: #fff !important;
   padding: 5px 11px !important;
   border-radius: 6px !important;
   font-size: 12.5px !important;
 }
-.relis-btn-all:hover { background: #2443a8 !important; }
-.relis-btn-ghost { color: #3157d5 !important; padding: 4px 8px !important; }
-.relis-btn-ghost:hover { background: #edf1fe !important; }
+.relis-btn.relis-btn-all:hover { background: #2443a8 !important; }
+.relis-btn.relis-btn-ghost { color: #3157d5 !important; padding: 4px 8px !important; }
+.relis-btn.relis-btn-ghost:hover { background: #edf1fe !important; }
 .relis-toast { display: flex !important; align-items: center !important; gap: 10px !important; padding: 8px 8px 8px 12px !important; animation: relis-pop 180ms ease-out !important; }
 .relis-toast-icon { display: grid !important; place-items: center !important; width: 22px !important; height: 22px !important; border-radius: 999px !important; background: #e4f6ec !important; color: #16955a !important; font-weight: 700 !important; font-size: 12px !important; flex: none !important; }
 .relis-toast-text { flex: 1 !important; font-weight: 600 !important; font-size: 13px !important; }
 @keyframes relis-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
-.relis-open-editor { display: block !important; margin: -4px 0 10px 2px !important; color: #3157d5 !important; font-weight: 600 !important; }
+.relis-link.relis-open-editor { display: block !important; margin: -4px 0 10px 2px !important; color: #3157d5 !important; font-weight: 600 !important; }
 .relis-card { display: block !important; padding: 2px !important; }
-.relis-card + .relis-card { border-top: 1px solid #e3e7ee !important; margin-top: 10px !important; padding-top: 12px !important; }
+.relis-card + .relis-card { border-top: 1px solid #e3e7ee !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; margin-top: 10px !important; padding-top: 12px !important; }
 .relis-card-clickable { cursor: pointer !important; border-radius: 8px !important; }
 .relis-card-clickable:hover { background: #f3f5f9 !important; }
 .relis-card-head { display: flex !important; align-items: baseline !important; gap: 8px !important; }
@@ -139,7 +140,8 @@
 }
 .relis-btn-primary { background: #edf1fe !important; color: #2443a8 !important; box-shadow: inset 0 0 0 1px rgba(49, 87, 213, 0.25) !important; }
 .relis-btn-primary:hover { background: #3157d5 !important; color: #fff !important; }
-.relis-lead { font-weight: 400 !important; opacity: 0.6 !important; }
+.relis-context-lead { color: #6b7385 !important; }
+.relis-lead { font-weight: 400 !important; opacity: 0.72 !important; }
 .relis-btn:focus-visible, .relis-link:focus-visible { outline: 2px solid #3157d5 !important; outline-offset: 2px !important; }
 .relis-actions { display: flex !important; flex-wrap: wrap !important; gap: 14px !important; margin-top: 10px !important; padding-top: 8px !important; border-top: 1px solid #e3e7ee !important; }
 .relis-link {

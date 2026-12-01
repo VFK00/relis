@@ -100,7 +100,7 @@ export function MatchCard({ match, text, active = false, compact = false, onSele
               <span className="truncate whitespace-pre">
                 {(() => {
                   const lead = suggestionLead(text, match, r.value);
-                  return lead && <span className="font-normal opacity-60">{lead}</span>;
+                  return lead && <span className="font-normal opacity-70">{lead}</span>;
                 })()}
                 <VisibleText value={r.value} />
               </span>
