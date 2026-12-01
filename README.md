@@ -313,7 +313,7 @@ Détails techniques (divergences Gecko, positionnement, latence) et checklist de
 
 - **`npm test`** : 134 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
 - **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, reformulation avec Ollama depuis l'extension (avec un faux Ollama qui applique la même règle d'origine que le vrai), Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
-- **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify`. Elle est réglée en lancement manuel (onglet *Actions* → *CI* → *Run workflow*), car sur un dépôt privé chaque exécution consomme des minutes GitHub Actions ; le fichier explique comment la lancer à chaque envoi.
+- **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify` à chaque envoi sur `main` et à chaque pull request (ou à la main : onglet *Actions* → *CI* → *Run workflow*).
 - **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
 
 ### Stress test
