@@ -2,11 +2,11 @@
 
 ## 0. Tester en 2 minutes
 
-> ⚠️ Toutes les commandes `npm` se lancent **depuis le dossier `app/`** (celui qui contient `package.json`), pas depuis le dossier parent du projet. Sinon : `npm error enoent Could not read package.json`.
+> ⚠️ Toutes les commandes `npm` se lancent **depuis la racine du dépôt** (le dossier qui contient `package.json`), pas depuis un dossier parent. Sinon : `npm error enoent Could not read package.json`.
 
 **Option A — automatique (recommandée)** : Firefox s'ouvre avec l'extension déjà chargée, sur la page de test.
 ```bash
-cd ~/Projets/"Craft Anything"/mission-tu-es-un/app   # adaptez le chemin ; les guillemets gèrent l'espace
+cd relis                    # le dossier du dépôt cloné
 npm install                 # une seule fois
 npm run api                 # facultatif, dans un autre terminal : serveur http://localhost:8010
 npm run firefox             # construit l'extension, sert la page de test, lance Firefox
