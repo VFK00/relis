@@ -5,7 +5,8 @@ apps/firefox-extension/dist/
 *.xpi
 *.zip
 .env
-data/
+# Données locales de l’API (WORDS_FILE…), à la racine seulement
+/data/
 
 # Copies figées et journaux du stress test (régénérables)
 stress/ext-dist/
