@@ -2,6 +2,7 @@
   "name": "@relis/api",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "API HTTP compatible /v2/check (Fastify + TypeScript).",
   "scripts": {

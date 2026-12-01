@@ -112,7 +112,8 @@ app/
 ├── scripts/                  dev.mjs, firefox.mjs (lanceur), firefox-check.mjs (tests dans le vrai Firefox)
 ├── stress/                   Stress test : scripts, pages pièges, résultats et RAPPORT.md
 ├── docs/captures/            Captures d'écran de ce README
-└── docker-compose.yml        API + éditeur (+ Redis en option)
+├── docker-compose.yml        API + éditeur (+ Redis en option)
+└── LICENSE                   Licence MIT du code
 ```
 
 ## 4. Architecture
@@ -362,4 +363,4 @@ Avant de proposer une modification : `npm test`, `npm run typecheck` et, si l'ex
 ## 15. Licences
 
 - **Dictionnaires** : français MPL-2.0, anglais (SCOWL, licence permissive), espagnol LGPL/MPL, allemand GPL-2.0/3.0. `npm run dicts` copie leurs textes dans `packages/engine/dictionaries/LICENSE-*.txt`, et ils sont distribués avec l'éditeur et l'extension (`dicts/LICENSE-*.txt`). Vérifiez-les avant toute redistribution, en particulier l'allemand (GPL).
-- **Code de Relis** : aucune licence n'a encore été choisie ; tous droits réservés tant qu'un fichier `LICENSE` n'est pas ajouté.
+- **Code de Relis** : licence MIT (voir [`LICENSE`](LICENSE)). Elle couvre le code du dépôt, pas les dictionnaires, qui gardent leurs propres licences ci-dessus.

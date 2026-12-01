@@ -2,6 +2,7 @@
   "name": "@relis/engine",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Moteur d'analyse partagé (tokenisation, orthographe, règles) — utilisé par l'API, l'éditeur web et l'extension.",
   "exports": {
