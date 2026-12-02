@@ -28,7 +28,8 @@ export class RedisCache implements CacheStore<SlimHit[]> {
 
   static async connect(url: string, ttlSeconds: number, onError: (error: Error) => void): Promise<RedisCache> {
     const module = (await import('ioredis')) as unknown as { default: new (url: string, options: Record<string, unknown>) => RedisLike };
-    const client = new module.default(url, { maxRetriesPerRequest: 1, enableOfflineQueue: false, lazyConnect: false });
+    // commandTimeout : un Redis connecté mais bloqué ne doit pas suspendre les vérifications.
+    const client = new module.default(url, { maxRetriesPerRequest: 1, enableOfflineQueue: false, lazyConnect: false, commandTimeout: 250 });
     return new RedisCache(client, ttlSeconds, onError);
   }
 

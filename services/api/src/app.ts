@@ -155,8 +155,16 @@ export async function buildApp(deps: AppDependencies): Promise<FastifyInstance> 
     }
   };
 
-  /** Identifiant du dictionnaire personnel : username, sinon clé API. */
-  const userId = (username: string | undefined, apiKey: string | undefined): string | null => username || (apiKey ? `key:${apiKey}` : null);
+  /**
+   * Identifiant du dictionnaire personnel : username, sinon clé API. Avec API_KEYS, le nom est
+   * rangé sous la clé : un client ne peut pas lire ni modifier le dictionnaire d'un autre en
+   * donnant simplement son nom d'utilisateur.
+   */
+  const userId = (username: string | undefined, apiKey: string | undefined): string | null => {
+    if (username && username.length > 200) throw new EngineError('Invalid username (max 200 characters)', 400, 'invalid_word');
+    if (config.apiKeys.length > 0) return apiKey ? `key:${apiKey}${username ? `:${username}` : ''}` : null;
+    return username || (apiKey ? `key:${apiKey}` : null);
+  };
 
   const handleCheck = async (request: FastifyRequest, reply: FastifyReply, params: Params) => {
     try {

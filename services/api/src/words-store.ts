@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -7,7 +7,7 @@ import path from 'node:path';
  * l'utilisateur - jamais les textes analysés.
  */
 /** Limites : un dictionnaire personnel n'est pas un espace de stockage. */
-export const WORDS_LIMITS = { users: 10_000, wordsPerUser: 5_000, userLength: 200, wordLength: 100 } as const;
+export const WORDS_LIMITS = { users: 10_000, wordsPerUser: 5_000, userLength: 512, wordLength: 100 } as const;
 
 export type AddResult = 'added' | 'invalid' | 'full';
 
@@ -23,7 +23,13 @@ export class WordsStore {
         const data = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string[]>;
         for (const [user, words] of Object.entries(data)) if (Array.isArray(words)) this.users.set(user, new Set(words.filter((w) => typeof w === 'string')));
       } catch {
-        /* fichier corrompu : on repart d'un dictionnaire vide */
+        // Fichier illisible : on le met de côté au lieu de l'écraser au premier ajout (perte
+        // définitive de tous les dictionnaires), et on repart d'un dictionnaire vide.
+        try {
+          renameSync(file, `${file}.illisible-${Date.now()}`);
+        } catch {
+          /* tant pis : la prochaine écriture le remplacera */
+        }
       }
     }
   }
@@ -79,6 +85,9 @@ export class WordsStore {
       this.persistTimer = null;
     }
     mkdirSync(path.dirname(this.file), { recursive: true });
-    writeFileSync(this.file, JSON.stringify(Object.fromEntries([...this.users].map(([u, w]) => [u, [...w]])), null, 2));
+    // Écriture atomique : un arrêt brutal pendant l'écriture ne laisse jamais un fichier tronqué.
+    const temporary = `${this.file}.${process.pid}.tmp`;
+    writeFileSync(temporary, JSON.stringify(Object.fromEntries([...this.users].map(([u, w]) => [u, [...w]])), null, 2));
+    renameSync(temporary, this.file);
   }
 }
