@@ -150,7 +150,7 @@ export interface SpellerOptions {
 }
 
 /** Budget par défaut de la distance 2, en recherches binaires (≈ 0,3 µs chacune). */
-const DISTANCE2_LOOKUPS = Number(globalThis.process?.env?.RELIS_D2 ?? 20_000);
+const DISTANCE2_LOOKUPS = 20_000;
 
 /** Au-delà, aucune suggestion n'est calculée. */
 const MAX_SUGGEST_LENGTH = 30;

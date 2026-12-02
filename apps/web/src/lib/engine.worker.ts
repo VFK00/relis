@@ -19,7 +19,8 @@ export type WorkerResponse =
   | { type: 'status'; loading: string | null };
 
 let dictionaryBase = './dicts/';
-const cancelled = new Set<number>();
+/** Vérifications en cours : « cancel » arrête vraiment le calcul (entre deux paragraphes). */
+const running = new Map<number, AbortController>();
 const loading = new Set<string>();
 
 const post = (message: WorkerResponse) => self.postMessage(message);
@@ -50,7 +51,7 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
     return;
   }
   if (message.type === 'cancel') {
-    cancelled.add(message.id);
+    running.get(message.id)?.abort();
     return;
   }
   if (message.type === 'warmup') {
@@ -58,17 +59,21 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
     return;
   }
   const { id, options } = message;
+  const controller = new AbortController();
+  running.set(id, controller);
   try {
-    const response = await engine.check(options);
-    if (cancelled.delete(id)) return;
+    const response = await engine.check({ ...options, signal: controller.signal });
+    if (controller.signal.aborted) return;
     post({ type: 'result', id, response });
   } catch (error) {
-    if (cancelled.delete(id)) return;
+    if (controller.signal.aborted) return;
     post({
       type: 'error',
       id,
       message: error instanceof Error ? error.message : String(error),
       status: error instanceof EngineError ? error.status : undefined,
     });
+  } finally {
+    running.delete(id);
   }
 });

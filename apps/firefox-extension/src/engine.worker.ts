@@ -15,7 +15,8 @@ export type EngineWorkerResponse =
 
 const scope = self as unknown as { postMessage(message: EngineWorkerResponse): void; addEventListener(type: 'message', listener: (event: MessageEvent<EngineWorkerRequest>) => void): void };
 let dictionaryBase = '';
-const cancelled = new Set<number>();
+/** Vérifications en cours : « cancel » arrête vraiment le calcul (entre deux paragraphes). */
+const running = new Map<number, AbortController>();
 
 const engine = new Engine({
     // Cache réduit dans le navigateur (1 000 segments) : le serveur garde 5 000.
@@ -36,15 +37,19 @@ scope.addEventListener('message', async (event) => {
     return;
   }
   if (message.type === 'cancel') {
-    cancelled.add(message.id);
+    running.get(message.id)?.abort();
     return;
   }
+  const controller = new AbortController();
+  running.set(message.id, controller);
   try {
-    const response = await engine.check(message.options);
-    if (cancelled.delete(message.id)) return;
+    const response = await engine.check({ ...message.options, signal: controller.signal });
+    if (controller.signal.aborted) return;
     scope.postMessage({ type: 'result', id: message.id, response });
   } catch (error) {
-    if (cancelled.delete(message.id)) return;
+    if (controller.signal.aborted) return;
     scope.postMessage({ type: 'error', id: message.id, message: error instanceof Error ? error.message : String(error), status: error instanceof EngineError ? error.status : undefined });
+  } finally {
+    running.delete(message.id);
   }
 });
