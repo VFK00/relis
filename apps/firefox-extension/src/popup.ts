@@ -51,6 +51,11 @@ async function refreshStatus(): Promise<void> {
 }
 
 async function init(): Promise<void> {
+  $('version').textContent = `v${browser.runtime.getManifest().version}`;
+  // sidebarAction.open() n'est accepté que pendant un geste de l'utilisateur : appel direct, sans await avant.
+  $('openSidebar').addEventListener('click', () => {
+    void browser.sidebarAction.open().finally(() => window.close());
+  });
   $('openEditor').addEventListener('click', () => {
     void browser.runtime.sendMessage({ type: 'openEditor' } satisfies RequestMessage).then(() => window.close());
   });

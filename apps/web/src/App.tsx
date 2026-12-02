@@ -18,7 +18,7 @@ import { computeStats, qualityScore } from './lib/stats.ts';
 const MAX_TEXT_LENGTH = 100_000;
 import { useChecker } from './lib/useChecker.ts';
 import { useTheme } from './lib/theme.ts';
-import { takeHandoffText } from './lib/extension.ts';
+import { IN_SIDEBAR, onHandoffText, takeHandoffText } from './lib/extension.ts';
 
 interface Toast {
   message: string;
@@ -55,12 +55,15 @@ export function App() {
 
   // Texte envoyé depuis un champ de page par l'extension.
   useEffect(() => {
-    void takeHandoffText().then((handoff) => {
-      if (handoff === null) return;
+    const receive = (handoff: string) => {
       setText(handoff);
       setIgnored(new Set());
       setToast('Texte importé depuis la page');
+    };
+    void takeHandoffText().then((handoff) => {
+      if (handoff !== null) receive(handoff);
     });
+    return onHandoffText(receive);
   }, [setToast]);
 
   useEffect(() => {
@@ -157,7 +160,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className={IN_SIDEBAR ? 'in-sidebar min-h-screen' : 'min-h-screen'}>
       <Header settings={settings} detected={checker.language} onChange={updateSettings} onOpenSettings={() => setSettingsOpen(true)} theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="dashboard mx-auto grid max-w-[1520px] gap-5 px-4 py-5 sm:px-6 lg:py-7">
@@ -274,7 +277,7 @@ export function App() {
         </div>
       </main>
 
-      <footer className="mx-auto max-w-[1520px] px-4 pb-8 text-[12px] text-muted sm:px-6">
+      <footer className={`mx-auto max-w-[1520px] px-4 pb-8 text-[12px] text-muted sm:px-6${IN_SIDEBAR ? ' hidden' : ''}`}>
         Relis, moteur de règles libre compatible avec l’API <code className="font-mono">/v2/check</code>. Dictionnaires Hunspell (licences dans <code className="font-mono">dicts/</code>).
       </footer>
 

@@ -156,6 +156,12 @@ async function check(message: Extract<RequestMessage, { type: 'check' }>, sender
   }
 }
 
+/** Le panneau latéral Relis est-il ouvert dans cette fenêtre ? (Firefox Android : pas de panneau.) */
+function sidebarOpen(windowId: number | undefined): Promise<boolean> {
+  if (!browser.sidebarAction?.isOpen) return Promise.resolve(false);
+  return browser.sidebarAction.isOpen(windowId === undefined ? {} : { windowId }).catch(() => false);
+}
+
 browser.runtime.onMessage.addListener((raw: unknown, sender: browser.runtime.MessageSender) => {
   const message = raw as RequestMessage;
   const senderKey = `${sender.tab?.id ?? 'x'}:${sender.frameId ?? 0}`;
@@ -181,9 +187,13 @@ browser.runtime.onMessage.addListener((raw: unknown, sender: browser.runtime.Mes
       );
     case 'openEditor':
       // Le texte du champ est confié à l'éditeur intégré via le stockage local de l'extension.
-      return (message.text ? browser.storage.local.set({ 'relis:editor-handoff': { text: message.text, at: Date.now() } }) : Promise.resolve())
-        .then(() => browser.tabs.create({ url: browser.runtime.getURL('editor/index.html') }))
-        .then(() => ({ ok: true }));
+      // Si le panneau latéral Relis est ouvert dans cette fenêtre, il reçoit le texte (il écoute ce stockage) ;
+      // sinon, nouvel onglet. (sidebarAction.open() exige un geste de l'utilisateur, impossible depuis ce message.)
+      return sidebarOpen(sender.tab?.windowId).then((inSidebar) =>
+        (message.text ? browser.storage.local.set({ 'relis:editor-handoff': { text: message.text, at: Date.now(), sidebar: inSidebar } }) : Promise.resolve())
+          .then(() => (inSidebar ? undefined : browser.tabs.create({ url: browser.runtime.getURL('editor/index.html') })))
+          .then(() => ({ ok: true, sidebar: inSidebar })),
+      );
     default:
       return undefined;
   }
