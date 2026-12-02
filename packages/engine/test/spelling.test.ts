@@ -57,6 +57,20 @@ describe('correcteur orthographique', () => {
     expect(withDict).not.toContain('relisator');
   });
 
+  it('signale deux majuscules en début de mot (Maj gardée trop longtemps)', async () => {
+    const text = 'BOnjoirz ou BOnjour, je viens JUstement de voir les TVs, les IDs et mon iPhone.';
+    const hits = byRule(await check(text), 'FR_SPELLING_RULE');
+    expect(hits.map((m) => covered(text, m))).toEqual(['BOnjoirz', 'BOnjour', 'JUstement']);
+    expect(hits[0]!.replacements.map((r) => r.value)).toContain('Bonjour');
+    expect(hits[1]!.replacements.map((r) => r.value)).toEqual(['Bonjour']);
+    expect(hits[2]!.replacements.map((r) => r.value)).toEqual(['Justement']);
+    // Même seul et sans langue imposée (cas d'un champ de page web).
+    const alone = await engine.check({ text: 'BOnjoirz ou', language: 'auto' });
+    expect(alone.matches.map((m) => covered('BOnjoirz ou', m))).toEqual(['BOnjoirz']);
+    // Anglais aussi.
+    expect(byRule(await check('The HOuse is big.', 'en-US'), 'MORFOLOGIK_RULE_EN_US').map((m) => m.replacements[0]?.value)).toEqual(['House']);
+  });
+
   it('ignore sigles, URL, e-mails et mots à casse interne', async () => {
     const text = 'Voir https://exmple.org ou écrire à contct@exmple.org au sujet de la NASA et de JavaScript.';
     expect(byRule(await check(text), 'FR_SPELLING_RULE')).toHaveLength(0);
