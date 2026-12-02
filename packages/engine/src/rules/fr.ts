@@ -2,6 +2,8 @@ import { STOPWORD_SETS } from '../data/stopwords.ts';
 import { FRENCH_GRAMMAR_RULES } from './fr-grammar.ts';
 import type { Token } from '../text/tokenize.ts';
 import { sentenceInitialWords } from './spelling.ts';
+import { startsWithVowelSound } from './fr-phonetics.ts';
+import { EXTRA_CONFUSIONS, FRENCH_EXTRA_RULES } from './fr-extra.ts';
 import { regexRule, wordPatternRule, words, type RegexPattern, type WordPattern } from './patterns.ts';
 import { adjacentWithSpace, lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
@@ -101,27 +103,6 @@ const ELIDABLE: Record<string, string> = {
   ce: 'c',
   si: 's',
 };
-
-/** Mots commençant par un h aspiré (pas d'élision) - formes courantes. */
-const H_ASPIRE = new Set(
-  (
-    'hache haches hacher haché haie haies haillon haillons haine haïr hais hait haïssent hall halle halles halte haltes hamac hamacs hameau hameaux ' +
-    'hamster hamsters hanche hanches handball handicap handicaps handicapé handicapée handicapés hangar hangars hanter hanté hantise harcèlement ' +
-    'harceler hardi hardie hardiesse hareng harengs haricot haricots harnais harpe harpes harpon hasard hasards hâte hâter hausse hausses ' +
-    'hausser haut haute hautes hauts hauteur hauteurs havre hennir hérisson hérissons hernie héron héros hêtre hêtres heurt heurter heurts ' +
-    'hibou hiboux hic hiérarchie hiérarchies hippie hippies hisser hobby hobbies hocher hockey hollandais hollandaise homard homards honte ' +
-    'honteux honteuse hoquet horde hors hotte houle housse houx hublot huée huer huit huitième huitièmes hurlement hurler hutte hyène'
-  ).split(' '),
-);
-const NO_ELISION = new Set(['onze', 'onzième', 'oui', 'ouistiti', 'ouate', 'uhlan', 'ululement', 'yacht', 'yaourt', 'yoga', 'yeux']);
-
-function startsWithVowelSound(word: string): boolean {
-  const w = word.toLowerCase().replace(/’/g, "'");
-  if (w === 'y') return true;
-  if (NO_ELISION.has(w)) return false;
-  if (/^h/.test(w)) return !H_ASPIRE.has(w);
-  return /^[aeiouàâäéèêëîïôöùûüœæ]/.test(w);
-}
 
 export const elisionRule: Rule = {
   id: 'FRENCH_ELISION',
@@ -455,6 +436,7 @@ const CONFUSIONS: WordPattern[] = [
     message: { fr: '« Pallier » est transitif direct : on pallie quelque chose (sans « à »).', en: '“Pallier” takes a direct object.' },
     short: { fr: 'Pallier', en: 'pallier' },
   },
+  ...EXTRA_CONFUSIONS,
 ];
 
 export const confusionRule: Rule = (() => {
@@ -559,6 +541,16 @@ export const pleonasmRule = regexRule({
     pleonasm('GRAND_MAXIMUM', String.raw`au\s+grand\s+maximum`, ['au maximum']),
     pleonasm('APPLAUDIR', String.raw`(applaudi\p{L}*)\s+des\s+deux\s+mains`, ['$1']),
     pleonasm('PERIODE_DE_TEMPS', String.raw`(périodes?)\s+de\s+temps`, ['$1']),
+    pleonasm('REPORTER_PLUS_TARD', String.raw`(report\p{L}*)\s+à\s+plus\s+tard`, ['$1']),
+    pleonasm('PUIS_APRES', String.raw`puis\s+après`, ['puis', 'après']),
+    pleonasm('COMMENCER_D_ABORD', String.raw`(commenc\p{L}*)\s+d['’]abord(?=\s+par)`, ['$1']),
+    pleonasm('MONOPOLE_EXCLUSIF', String.raw`(monopoles?)\s+exclusifs?`, ['$1']),
+    pleonasm('TOLLE_GENERAL', String.raw`(tollés?)\s+(?:général|généraux)`, ['$1']),
+    pleonasm('HEMORRAGIE_SANG', String.raw`(hémorragies?)\s+de\s+sang`, ['$1']),
+    pleonasm('ABOLIR_TOTALEMENT', String.raw`(aboli\p{L}*)\s+(?:complètement|totalement|entièrement)`, ['$1']),
+    pleonasm('UNIR_ENSEMBLE', String.raw`(un(?:ir|is|it|issent|issons|issez|ie|ies))\s+ensemble`, ['$1']),
+    pleonasm('FAUX_PRETEXTE', String.raw`faux\s+(prétextes?)`, ['$1']),
+    pleonasm('S_ESCLAFFER', String.raw`(s['’]esclaff\p{L}*)\s+de\s+rire`, ['$1']),
   ],
 });
 
@@ -708,4 +700,5 @@ export const FRENCH_RULES: Rule[] = [
   daysMonthsRule,
   greetingCommaRule,
   ...FRENCH_GRAMMAR_RULES,
+  ...FRENCH_EXTRA_RULES,
 ];

@@ -400,7 +400,8 @@ export const ellipsisRule: Rule = {
   check(ctx) {
     if (ctx.base !== 'fr' && ctx.level !== 'picky') return [];
     return ctx.tokens
-      .filter((token) => token.kind === 'punct' && token.text === '...')
+      // « etc... » : la règle française propose « etc. » (jamais « etc… »).
+      .filter((token) => token.kind === 'punct' && token.text === '...' && !(ctx.base === 'fr' && /\betc\s*$/i.test(ctx.text.slice(Math.max(0, token.start - 6), token.start))))
       .map((token) => ({
         offset: token.start,
         length: 3,
