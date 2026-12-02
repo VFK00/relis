@@ -1,0 +1,32 @@
+{
+ "néerlandais 100k (fr-FR)": {
+  "collage_ms": 6413,
+  "marques": 12500,
+  "statut": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "frappe_ms_par_touche": 5227,
+  "gel_max_ms": 5560,
+  "apres_frappe_stable_ms": 2296,
+  "timeout": false,
+  "rss": 6213
+ },
+ "mots inventés 100k": {
+  "collage_ms": 6789,
+  "marques": 0,
+  "statut": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "frappe_ms_par_touche": 42,
+  "gel_max_ms": 117,
+  "apres_frappe_stable_ms": 1542,
+  "timeout": false,
+  "rss": 2394
+ },
+ "français réaliste 100k": {
+  "collage_ms": 1555,
+  "marques": 0,
+  "statut": "Relis — moteur de règles libre, compatible avec l’API /v2/check. Dictionnaires Hunspell (licences dans dicts/).",
+  "frappe_ms_par_touche": 21,
+  "gel_max_ms": 20,
+  "apres_frappe_stable_ms": 1519,
+  "timeout": false,
+  "rss": 2431
+ }
+}

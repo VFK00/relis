@@ -223,9 +223,9 @@ export const punctuationSpacingRule: Rule = {
         !(token.text === '.' && next?.kind === 'punct' && next.text === '.')
       ) {
         // « demain ;matin » : l'espace est du mauvais côté, on la déplace en une seule correction
-        // (sinon une deuxième alerte « espace manquante » suivait la première). Pas pour le point
-        // (« un fichier .txt »).
-        const glued = next?.kind === 'word' && /^\p{L}/u.test(next.text) && token.text !== '.';
+        // (sinon une deuxième alerte « espace manquante » suivait la première). Pour le point,
+        // seulement devant une majuscule (« monde .Bonjour », mais « un fichier .txt »).
+        const glued = next?.kind === 'word' && (token.text === '.' ? /^\p{Lu}\p{Ll}/u.test(next.text) : /^\p{L}/u.test(next.text));
         hits.push({
           offset: previous.start,
           length: token.end - previous.start,

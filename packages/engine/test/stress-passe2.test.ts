@@ -68,6 +68,8 @@ describe('précision des corrections confiantes', () => {
     expect(match.replacements[0]?.value).toBe('; ');
     const dot = byRule(await check('Un fichier .txt ici.'), 'COMMA_PARENTHESIS_WHITESPACE')[0];
     expect(dot?.replacements[0]?.value).toBe('.');
+    const sentence = byRule(await check('Bonjour le monde .Comment allez-vous ?'), 'COMMA_PARENTHESIS_WHITESPACE')[0];
+    expect(sentence?.replacements[0]?.value).toBe('. ');
   });
 
   it('casse seule sur deux lettres : pas de correction confiante (« va » ↛ « Va »)', async () => {
