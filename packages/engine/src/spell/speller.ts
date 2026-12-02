@@ -10,7 +10,22 @@ export interface SpellChecker {
   /** Suggestions triées de la plus probable à la moins probable. */
   suggest(word: string, max?: number): string[];
   /** Variante avec le coût d'édition estimé (plus petit = plus proche). */
-  suggestDetailed?(word: string, max?: number): ScoredSuggestion[];
+  suggestDetailed?(word: string, max?: number, budget?: SuggestionBudget): ScoredSuggestion[];
+}
+
+/**
+ * Budget partagé par tous les mots d'une vérification, en recherches binaires. Sous le seuil
+ * `distance2Floor`, les suggestions se limitent aux fautes d'une lettre ; à 0, les mots inconnus
+ * sont signalés sans suggestion. Un texte de mots inconnus (langue étrangère, charabia, code)
+ * ne bloque donc plus le serveur ni le worker.
+ */
+export interface SuggestionBudget {
+  /** Recherches restantes pour toute la vérification. À 0, plus aucune suggestion n'est calculée. */
+  remaining: number;
+  /** Les fautes de deux lettres (coûteuses) ne sont plus cherchées sous ce seuil. */
+  distance2Floor?: number;
+  /** Nombre de recherches écourtées faute de budget. */
+  shortened?: number;
 }
 
 export interface ScoredSuggestion {
@@ -130,14 +145,15 @@ export interface SpellerOptions {
   base: BaseLanguage;
   /** de-CH : « ss » accepté à la place de « ß ». */
   swissGerman?: boolean;
-  /** Budget de temps (ms) pour les candidats à distance 2. */
-  distance2BudgetMs?: number;
+  /** Nombre maximal de recherches pour les candidats à distance 2 (défaut 20 000). */
+  distance2Lookups?: number;
 }
+
+/** Budget par défaut de la distance 2, en recherches binaires (≈ 0,3 µs chacune). */
+const DISTANCE2_LOOKUPS = Number(globalThis.process?.env?.RELIS_D2 ?? 20_000);
 
 /** Au-delà, aucune suggestion n'est calculée. */
 const MAX_SUGGEST_LENGTH = 30;
-
-const now = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /**
  * Correcteur basé sur une liste de formes fléchies + suggestions par distance d'édition
@@ -174,8 +190,41 @@ export class WordListSpeller implements SpellChecker {
     return this.words.size;
   }
 
+  /** Recherches binaires effectuées (mot ou préfixe) : unité du budget de la distance 2. */
+  private work = 0;
+
   private lookup(word: string): boolean {
+    this.work++;
     return this.words.has(word);
+  }
+
+  /** Mémo des préfixes vivants, propre à un calcul de suggestions (vidé à chaque appel). */
+  private prefixMemo = new Map<string, boolean>();
+
+  /** Au moins une forme (telle quelle ou capitalisée) commence par ce préfixe. */
+  private alivePrefix(prefix: string): boolean {
+    if (prefix.length <= 1) return true;
+    let alive = this.prefixMemo.get(prefix);
+    if (alive === undefined) {
+      this.work += 2;
+      alive = this.words.hasPrefix(prefix) || this.words.hasPrefix(capitalize(prefix));
+      this.prefixMemo.set(prefix, alive);
+    }
+    return alive;
+  }
+
+  /**
+   * Longueur du plus long préfixe de `chars` par lequel commence au moins une forme. Une modification
+   * en position i garde les i premiers caractères : au-delà de ce préfixe, elle ne peut produire
+   * aucun mot. Pour un mot inventé, le préfixe vivant ne dépasse guère 2 ou 3 lettres.
+   */
+  private aliveLength(chars: string[]): number {
+    let prefix = '';
+    for (let i = 0; i < chars.length; i++) {
+      prefix += chars[i]!;
+      if (!this.alivePrefix(prefix)) return i;
+    }
+    return chars.length;
   }
 
   /** Mot connu tel quel, ou en minuscules s'il porte une majuscule de position. */
@@ -230,17 +279,24 @@ export class WordListSpeller implements SpellChecker {
     return this.suggestDetailed(raw, max).map((s) => s.value);
   }
 
-  suggestDetailed(raw: string, max = 5): ScoredSuggestion[] {
+  suggestDetailed(raw: string, max = 5, budget?: SuggestionBudget): ScoredSuggestion[] {
     const word = normalizeWord(raw);
     const cacheKey = `${word}\u0000${max}`;
     const cached = this.suggestionCache.get(cacheKey);
     if (cached) return cached;
+    let shortened = false;
+    const workAtStart = this.work;
+    if (budget && budget.remaining <= 0) {
+      budget.shortened = (budget.shortened ?? 0) + 1;
+      return [];
+    }
 
     // Suggestions inutiles (et coûteuses : génération quadratique) pour un « mot » de plus de 30 lettres.
     if ([...word].length > MAX_SUGGEST_LENGTH) {
       this.suggestionCache.set(cacheKey, []);
       return [];
     }
+    if (this.prefixMemo.size > 50_000) this.prefixMemo.clear();
     const casing = casingOf(word);
     const base = casing === 'mixed' ? word : word.toLowerCase();
     const candidates = new Map<string, number>();
@@ -282,15 +338,26 @@ export class WordListSpeller implements SpellChecker {
     const level1 = this.edits(base, this.alphabet);
     for (const [candidate, cost] of level1) consider(candidate, cost);
 
-    // 3. Distance 2 (budget de temps), seulement si rien de convaincant.
+    // 3. Distance 2, seulement si rien de convaincant. Chaque variante de niveau 1 n'est modifiée
+    // qu'à l'intérieur de son préfixe vivant ; le budget est compté en recherches (et non en temps)
+    // pour que les suggestions soient les mêmes quelle que soit la charge de la machine.
     const best = Math.min(...candidates.values(), Infinity);
     if ((candidates.size < max || best > 0.75) && base.length >= 3 && base.length <= 14) {
-      const deadline = now() + (this.options.distance2BudgetMs ?? 25);
-      outer: for (const [first, firstCost] of level1) {
-        for (const [candidate, cost] of this.edits(first, this.frequent)) {
-          consider(candidate, firstCost + cost + 0.1);
+      const spent = this.work - workAtStart;
+      const allowed = Math.min(this.options.distance2Lookups ?? DISTANCE2_LOOKUPS, budget ? Math.max(0, budget.remaining - spent - (budget.distance2Floor ?? 0)) : Infinity);
+      const stop = this.work + allowed;
+      if (allowed > 0) {
+        const ordered = [...level1].sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+        for (const [first, firstCost] of ordered) {
+          for (const [candidate, cost] of this.edits(first, this.frequent)) consider(candidate, firstCost + cost + 0.1);
+          if (this.work > stop) break;
         }
-        if (now() > deadline) break outer;
+      }
+      if (budget) {
+        if (allowed < (this.options.distance2Lookups ?? DISTANCE2_LOOKUPS)) {
+          budget.shortened = (budget.shortened ?? 0) + 1;
+          shortened = true;
+        }
       }
     }
 
@@ -328,8 +395,12 @@ export class WordListSpeller implements SpellChecker {
       })
       .filter((candidate, index, all) => candidate.value !== word && all.findIndex((c) => c.value === candidate.value) === index);
 
-    if (this.suggestionCache.size > 2000) this.suggestionCache.clear();
-    this.suggestionCache.set(cacheKey, result);
+    if (budget) budget.remaining -= this.work - workAtStart;
+    // Un résultat écourté par le budget n'est pas mémorisé : il sera recalculé en entier plus tard.
+    if (!shortened) {
+      if (this.suggestionCache.size > 2000) this.suggestionCache.clear();
+      this.suggestionCache.set(cacheKey, result);
+    }
     return result;
   }
 
@@ -392,10 +463,13 @@ export class WordListSpeller implements SpellChecker {
       }
       const position = positions[index]!;
       const original = chars[position]!;
-      walk(index + 1, current, changes);
+      // Élagage : le préfixe jusqu'à cette lettre doit pouvoir commencer un mot.
+      const head = current.slice(0, position).join('');
+      if (this.alivePrefix(head + original)) walk(index + 1, current, changes);
       if (changes >= 3) return;
       for (const variant of this.accentVariants.get(fold(original)) ?? []) {
         if (variant === original) continue;
+        if (!this.alivePrefix(head + variant)) continue;
         current[position] = variant;
         walk(index + 1, current, changes + 1);
         current[position] = original;
@@ -420,25 +494,32 @@ export class WordListSpeller implements SpellChecker {
     };
     const chars = [...word];
     const n = chars.length;
+    // Une modification en position i garde chars[0..i) : inutile d'aller au-delà du préfixe vivant.
+    const limit = this.aliveLength(chars);
     // Préfixes et suffixes calculés une fois (au lieu d'un join par variante).
     const prefix: string[] = [''];
     for (let i = 0; i < n; i++) prefix.push(prefix[i]! + chars[i]!);
     const suffix: string[] = new Array<string>(n + 1).fill('');
     for (let i = n - 1; i >= 0; i--) suffix[i] = chars[i]! + suffix[i + 1]!;
-    for (let i = 0; i < n; i++) {
+    // Et chaque variante n'est construite que si ses i + 1 premiers caractères peuvent encore
+    // commencer un mot (mémo partagé : quelques dizaines de préfixes distincts par mot).
+    const alive = (head: string) => this.alivePrefix(head);
+    for (let i = 0; i < n && i <= limit; i++) {
       const char = chars[i]!;
+      const head = prefix[i]!;
       const doubled = chars[i - 1] === char || chars[i + 1] === char;
-      put(prefix[i]! + suffix[i + 1]!, doubled ? 0.5 : 1);
-      if (i < n - 1 && chars[i + 1] !== char) put(prefix[i]! + chars[i + 1]! + char + suffix[i + 2]!, 0.55);
+      if (i === n - 1 || alive(head + chars[i + 1]!)) put(head + suffix[i + 1]!, doubled ? 0.5 : 1);
+      if (i < n - 1 && chars[i + 1] !== char && alive(head + chars[i + 1]!)) put(head + chars[i + 1]! + char + suffix[i + 2]!, 0.55);
       for (const replacement of alphabet) {
-        if (replacement === char) continue;
-        put(prefix[i]! + replacement + suffix[i + 1]!, this.replaceCost(char, replacement));
+        if (replacement === char || !alive(head + replacement)) continue;
+        put(head + replacement + suffix[i + 1]!, this.replaceCost(char, replacement));
       }
     }
-    for (let i = 0; i <= n; i++) {
+    for (let i = 0; i <= n && i <= limit; i++) {
       const before = prefix[i]!;
       const after = suffix[i]!;
       for (const insertion of alphabet) {
+        if (!alive(before + insertion)) continue;
         const doubling = chars[i - 1] === insertion || chars[i] === insertion;
         put(before + insertion + after, doubling ? 0.5 : insertion === "'" || insertion === '-' ? 0.6 : 1);
       }

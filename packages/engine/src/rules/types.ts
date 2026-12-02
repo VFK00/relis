@@ -1,5 +1,5 @@
 import type { BaseLanguage, LanguageDef } from '../languages.ts';
-import type { SpellChecker } from '../spell/speller.ts';
+import type { SpellChecker, SuggestionBudget } from '../spell/speller.ts';
 import type { Sentence, Token } from '../text/tokenize.ts';
 import type { CategoryId, IssueType, Level } from '../types.ts';
 
@@ -19,6 +19,8 @@ export interface RuleContext {
   continuesPreviousLine: boolean;
   /** Apostrophe la plus utilisée dans le texte (pour des suggestions cohérentes). */
   apostrophe: "'" | '’';
+  /** Budget de suggestions partagé par toute la vérification (voir SuggestionBudget). */
+  suggestionBudget?: SuggestionBudget;
 }
 
 export interface RuleHit {

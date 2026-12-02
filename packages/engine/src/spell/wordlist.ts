@@ -79,6 +79,22 @@ export class PackedWordList {
     return false;
   }
 
+  /** Vrai si au moins une forme commence par `prefix` (recherche binaire de la borne inférieure). */
+  hasPrefix(prefix: string): boolean {
+    if (!prefix) return this.size > 0;
+    let low = 0;
+    let high = this.size;
+    while (low < high) {
+      const mid = (low + high) >>> 1;
+      if (this.compareAt(mid, prefix) < 0) low = mid + 1;
+      else high = mid;
+    }
+    if (low >= this.size) return false;
+    const start = this.offsets[low]!;
+    if (this.offsets[low + 1]! - start < prefix.length) return false;
+    return this.data.startsWith(prefix, start);
+  }
+
   wordAt(index: number): string {
     return this.data.slice(this.offsets[index]!, this.offsets[index + 1]!);
   }

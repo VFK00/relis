@@ -64,7 +64,7 @@ export function createSpellingRule(language: LanguageDef): Rule {
         if (speller.isCorrect(token.text)) continue;
         const capitalizedMidSentence = !initials.has(token) && token.text.charAt(0) !== token.text.charAt(0).toLowerCase();
         const detailed = speller.suggestDetailed
-          ? speller.suggestDetailed(token.text, 5)
+          ? speller.suggestDetailed(token.text, 5, ctx.suggestionBudget)
           : speller.suggest(token.text, 5).map((value) => ({ value, cost: 1 }));
         // Nom propre inconnu en milieu de phrase : on ne signale que s'il ressemble fortement à un mot connu.
         if (capitalizedMidSentence && !(detailed[0] && detailed[0].cost <= 0.75)) continue;

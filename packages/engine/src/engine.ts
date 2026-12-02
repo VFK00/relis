@@ -4,7 +4,7 @@ import { detectLanguage } from './detect.ts';
 import { categoryName, languageForBase, languageInfos, normalizeCode, resolveLanguage, type DictionaryId, type LanguageDef } from './languages.ts';
 import { ruleDescriptors, rulesFor, RULES_VERSION } from './rules/index.ts';
 import { describe, type Rule, type RuleContext } from './rules/types.ts';
-import { createSpeller, normalizeWord, type SpellChecker } from './spell/speller.ts';
+import { createSpeller, normalizeWord, type SpellChecker, type SuggestionBudget } from './spell/speller.ts';
 import { splitSegments, splitSentences, tokenize, sentenceAt } from './text/tokenize.ts';
 import { flattenAnnotation, mapRange, splitsSurrogatePair, type FlattenedAnnotation } from './text/utf16.ts';
 import { EngineError, type CategoryId, type CheckOptions, type CheckResponse, type DetectedLanguage, type IssueType, type LanguageInfo, type Match, type RuleDescriptor } from './types.ts';
@@ -53,11 +53,18 @@ export interface EngineOptions {
   maxTextLength?: number;
   softwareName?: string;
   logger?: (event: EngineLogEvent) => void;
+  /**
+   * Budget des suggestions pour une vérification, en recherches binaires (≈ 0,3 µs chacune).
+   * La première moitié peut servir aux fautes de deux lettres ; une fois tout dépensé, les mots
+   * inconnus restants sont signalés sans suggestion. Défaut 3 000 000, environ une seconde.
+   */
+  suggestionBudget?: number;
   /** Spellers fournis directement (tests, implémentation alternative). */
   spellers?: Partial<Record<DictionaryId, SpellChecker>>;
 }
 
 const STYLE_RULE_ID = 'AI_STYLE_SUGGESTION';
+const DEFAULT_SUGGESTION_BUDGET = 3_000_000;
 const CONTEXT_WINDOW = 40;
 const HINT_CATEGORIES = new Set<CategoryId>(['STYLE', 'REDUNDANCY', 'REPETITIONS_STYLE']);
 
@@ -182,6 +189,8 @@ export class Engine {
     const apostrophe = (text.match(/’/g)?.length ?? 0) > (text.match(/'/g)?.length ?? 0) ? '’' : "'";
     const fingerprint = hashString(rules.map((r) => r.id).sort().join(',') + `|${level}|${apostrophe}|${speller ? 1 : 0}`);
     const segments = splitSegments(text);
+    const total = this.options.suggestionBudget ?? DEFAULT_SUGGESTION_BUDGET;
+    const budget: SuggestionBudget = { remaining: total, distance2Floor: total / 2, shortened: 0 };
     const absolute: Array<SlimHit & { segmentStart: number }> = [];
     let cacheHits = 0;
     let cacheMisses = 0;
@@ -195,8 +204,11 @@ export class Engine {
       if (hits) cacheHits++;
       else {
         cacheMisses++;
-        hits = this.analyzeSegment(segment.text, language, rules, level, speller, continues, apostrophe);
-        if (this.cache) await this.cache.set(key, hits);
+        const shortenedBefore = budget.shortened ?? 0;
+        hits = this.analyzeSegment(segment.text, language, rules, level, speller, continues, apostrophe, budget);
+        // Suggestions écourtées faute de budget : pas de mise en cache, le paragraphe sera
+        // réanalysé en entier lors d'une prochaine vérification (les autres, en cache, ne coûtent rien).
+        if (this.cache && (budget.shortened ?? 0) === shortenedBefore) await this.cache.set(key, hits);
       }
       for (const hit of hits) absolute.push({ ...hit, segmentStart: segment.start });
       options.signal?.throwIfAborted();
@@ -272,6 +284,7 @@ export class Engine {
     speller: SpellChecker | null,
     continuesPreviousLine: boolean,
     apostrophe: "'" | '’',
+    suggestionBudget?: SuggestionBudget,
   ): SlimHit[] {
     const tokens = tokenize(text, { splitFrenchElision: language.base === 'fr' });
     const sentences = splitSentences(tokens);
@@ -286,6 +299,7 @@ export class Engine {
       speller,
       continuesPreviousLine,
       apostrophe,
+      suggestionBudget,
     };
     const hits: SlimHit[] = [];
     for (const rule of rules) {
