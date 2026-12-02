@@ -10,7 +10,7 @@ const logs: string[] = [];
 let app: FastifyInstance;
 
 beforeAll(async () => {
-  const config = { ...loadConfig({ MAX_TEXT_LENGTH: '2000', LOG_LEVEL: 'info' }), apiKeys: [] };
+  const config = { ...loadConfig({ MAX_TEXT_LENGTH: '2000', LOG_LEVEL: 'info', WORKERS: '0' }), apiKeys: [] };
   const services = await createServices(config);
   const logStream = new Writable({
     write(chunk, _enc, cb) {

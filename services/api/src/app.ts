@@ -1,13 +1,14 @@
 import cors from '@fastify/cors';
 import formbody from '@fastify/formbody';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
-import { EngineError, type AnnotatedText, type CheckOptions, type Engine, type Level } from '@relis/engine';
+import { EngineError, type AnnotatedText, type CheckOptions, type Level } from '@relis/engine';
 import { isDefaultAllowedOrigin, type ApiConfig } from './config.ts';
+import type { Checker } from './pool.ts';
 import type { WordsStore } from './words-store.ts';
 
 export interface AppDependencies {
   config: ApiConfig;
-  engine: Engine;
+  engine: Checker;
   words: WordsStore;
   /** Flux de journalisation (tests) ; sinon sortie standard. */
   logStream?: NodeJS.WritableStream;
@@ -96,6 +97,7 @@ export function parseCheckParams(params: Params): CheckOptions & { username?: st
 
 function sendError(reply: FastifyReply, error: unknown, request: FastifyRequest): FastifyReply {
   if (error instanceof EngineError) {
+    if (error.status === 503) reply.header('Retry-After', '1');
     return reply.code(error.status).type('text/plain; charset=utf-8').send(`Error: ${error.message}`);
   }
   if (error && typeof error === 'object' && 'statusCode' in error && typeof (error as { statusCode: unknown }).statusCode === 'number') {
