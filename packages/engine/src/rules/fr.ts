@@ -305,6 +305,25 @@ export const auxiliaryParticipleRule: Rule = {
 /* ------------------------------------------------------------------------------------------ */
 const PRONOUNS_AFTER = words('je', "j'", 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'le', 'la', 'les', "l'", 'ce', "c'", 'cette', 'un', 'une', 'mon', 'ma', 'mes');
 
+/** Verbes qui suivent « où » dans une question (« où va », « où sont », « où est-il »…). */
+const WHERE_VERBS = words(
+  'va', 'vas', 'vont', 'allez', 'allons', 'allait', 'allaient', 'ira', 'iront',
+  'est', 'sont', 'êtes', 'sommes', 'était', 'étaient', 'sera', 'seront',
+  'habite', 'habites', 'habitez', 'habitent', 'vit', 'vis', 'vivez', 'vivent',
+  'pars', 'part', 'partez', 'partent', 'mène', 'mènent', 'menez',
+  'est-il', 'est-elle', 'est-on', 'sont-ils', 'sont-elles', 'es-tu', 'êtes-vous', 'sommes-nous',
+  'va-t-il', 'va-t-elle', 'va-t-on', 'vas-tu', 'allez-vous', 'allons-nous', 'vont-ils', 'vont-elles',
+  'habites-tu', 'habitez-vous', 'vit-il', 'vit-elle', 'vivez-vous', 'pars-tu', 'partez-vous',
+  'étais-tu', 'était-il', 'était-elle', 'étiez-vous',
+);
+
+/** La phrase qui contient ce mot se termine par un point d'interrogation. */
+function isQuestion(ctx: RuleContext, token: Token): boolean {
+  const sentence = ctx.sentences.find((s) => token.start >= s.start && token.end <= s.end);
+  if (!sentence) return false;
+  return /\?[\s»"”’)]*$/u.test(ctx.text.slice(token.end, sentence.end)) || /^[\s»"”’)]*\?/u.test(ctx.text.slice(sentence.end));
+}
+
 const CONFUSIONS: WordPattern[] = [
   {
     subId: 'A_ACCENT',
@@ -397,6 +416,27 @@ const CONFUSIONS: WordPattern[] = [
     message: { fr: 'Pronom relatif de lieu ou de temps : écrivez « où » avec un accent.', en: 'Use the relative pronoun “où”.' },
     short: { fr: 'Confusion ou/où', en: 'ou/où' },
     when: (_ctx, _m, _before, after) => after?.kind === 'word' && PRONOUNS_AFTER.has(lower(after)),
+  },
+  {
+    // « Bonjour ou va le monde ? », « Ou sont mes clés ? » : dans une question, « ou » suivi d'un verbe
+    // de lieu ou d'existence est l'adverbe interrogatif « où ». (« Tu viens ou tu restes ? » : pas de verbe.)
+    subId: 'OU_INTERROGATIF',
+    words: [words('ou'), WHERE_VERBS],
+    replace: [0, 0],
+    replacements: ['où'],
+    message: { fr: 'Dans une question sur le lieu, « où » prend un accent (« Où va le monde ? »).', en: 'Use the interrogative “où”.' },
+    short: { fr: 'Confusion ou/où', en: 'ou/où' },
+    when: (ctx, matched) => isQuestion(ctx, matched[0]!),
+  },
+  {
+    subId: 'D_OU',
+    // L'élision est découpée avant les règles : « d' » + « ou ».
+    words: [words("d'", "jusqu'"), words('ou')],
+    replace: [1, 1],
+    replacements: ['où'],
+    message: { fr: 'Ici, « ou » est l’adverbe « où » : il prend un accent.', en: 'Use “où”.' },
+    short: { fr: 'Confusion ou/où', en: 'ou/où' },
+    safe: true,
   },
   {
     subId: 'CES_CEST',
@@ -625,6 +665,36 @@ export const daysMonthsRule: Rule = {
   },
 };
 
+/** Salutation en tête de phrase suivie d'un mot : « Bonjour Marie » → « Bonjour, Marie ». */
+const GREETINGS = words('bonjour', 'bonsoir', 'salut', 'coucou', 'hello');
+const NOT_VOCATIVE = words('à', 'a', 'au', 'aux', 'et', 'ou', 'tout', 'tous', 'toutes', 'aussi', 'encore', 'de', 'du', 'des', "d'", 'bonjour', 'bonsoir', 'salut');
+
+export const greetingCommaRule: Rule = {
+  id: 'FR_VIRGULE_SALUTATION',
+  description: { fr: 'Virgule après une salutation (« Bonjour, Marie »)', en: 'French: comma after a greeting' },
+  category: 'PUNCTUATION',
+  issueType: 'typographical',
+  languages: ['fr'],
+  check(ctx) {
+    const hits: RuleHit[] = [];
+    for (const first of sentenceInitialWords(ctx)) {
+      if (!GREETINGS.has(lower(first))) continue;
+      const index = ctx.significant.indexOf(first);
+      const next = ctx.significant[index + 1];
+      if (!next || next.kind !== 'word' || NOT_VOCATIVE.has(lower(next)) || !adjacentWithSpace(ctx, first, next)) continue;
+      hits.push({
+        offset: first.start,
+        length: first.end - first.start,
+        message: t({ fr: 'Après une salutation, une virgule sépare la suite : « {r} … ».', en: 'Add a comma after the greeting.' }, ctx.base, { r: `${first.text},` }),
+        shortMessage: t({ fr: 'Virgule', en: 'Comma' }, ctx.base),
+        replacements: [`${first.text},`],
+        safe: true,
+      });
+    }
+    return hits;
+  },
+};
+
 export const FRENCH_RULES: Rule[] = [
   frenchWhitespaceRule,
   elisionRule,
@@ -636,5 +706,6 @@ export const FRENCH_RULES: Rule[] = [
   hyphenationRule,
   ordinalRule,
   daysMonthsRule,
+  greetingCommaRule,
   ...FRENCH_GRAMMAR_RULES,
 ];

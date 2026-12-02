@@ -891,6 +891,9 @@ function mark(state: 'loaded' | 'active' | 'disabled' | 'error'): void {
 }
 
 if (document.documentElement instanceof HTMLElement && location.protocol !== 'moz-extension:') {
+  // Après une mise à jour ou un rechargement de l'extension, l'ancienne instance a pu laisser son
+  // interface (pastilles, soulignements) dans la page : on la retire avant d'afficher la nôtre.
+  for (const stale of document.querySelectorAll('[data-relis="root"]')) stale.remove();
   mark('loaded');
   getSettings()
     .then((loaded) => {
