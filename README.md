@@ -158,7 +158,7 @@ app/
 | `safe` | Une seule correction possible, sans ambiguïté (espace en trop, élision). | Correction automatique sans risque. |
 | `confident` | La première suggestion est nettement la meilleure (« chevals » → « chevaux »), mais d'autres existent. | **Tout corriger** n'applique que les alertes `confident` ; les autres restent « à vérifier une par une ». |
 
-**Limites de sécurité** (ajoutées après le stress test, voir `stress/RAPPORT.md`) :
+**Limites de sécurité** (ajoutées après les stress tests, voir `stress/RAPPORT.md` et `stress/passe2/RAPPORT.md`) :
 
 | Limite | Valeur | Effet |
 |---|---|---|
@@ -166,6 +166,7 @@ app/
 | Longueur d'un mot pour les suggestions | 30 caractères | Pas de calcul de suggestions coûteux. |
 | Phrase recopiée dans une alerte | 600 caractères | Borne la taille de la réponse. |
 | Alertes par réponse | 2 000 | Au-delà : `warnings.incompleteResults = true`. |
+| Budget de suggestions par vérification | 3 000 000 recherches (≈ 1 s) | Les deux premiers tiers peuvent servir aux fautes de deux lettres ; au-delà, suggestions limitées puis absentes. Un paragraphe écourté n'est pas mis en cache : il est complété aux vérifications suivantes. |
 
 Langue détectée mais non prise en charge (portugais, italien) : l'orthographe est désactivée plutôt que de signaler chaque mot, et le résultat est marqué incomplet.
 
@@ -213,7 +214,7 @@ Réponse (extrait) :
 | `GET /v2/languages` | Langues prises en charge (`name`, `code`, `longCode`). |
 | `GET /v2/rules?language=fr-FR` | Règles disponibles (extension). |
 | `GET /v2/words?username=…` | Dictionnaire personnel. |
-| `POST /v2/words/add`, `POST /v2/words/delete` | `word` et `username` ou `apiKey`. 400 si le mot est invalide, 429 si une limite est atteinte (10 000 utilisateurs, 5 000 mots chacun, mots de 100 caractères au plus). |
+| `POST /v2/words/add`, `POST /v2/words/delete` | `word` et `username` ou `apiKey`. 400 si le mot est invalide, 429 si une limite est atteinte (10 000 utilisateurs, 5 000 mots chacun, mots de 100 caractères au plus). Avec `API_KEYS`, chaque dictionnaire est rangé sous la clé qui l'a créé : une autre clé ne le voit pas, même avec le même `username`. |
 | `GET /health` | Santé du service. |
 
 Une requête venant d'une origine non autorisée est refusée avec **403** (`origin_not_allowed`).
@@ -234,6 +235,8 @@ Une requête venant d'une origine non autorisée est refusée avec **403** (`ori
 | `WORDS_FILE` | - | Fichier JSON où persister les dictionnaires personnels (sinon en mémoire). Écriture différée de 500 ms, vidée à l'arrêt. |
 | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | - | Adaptateur de style facultatif (API compatible OpenAI). |
 | `LOG_LEVEL` | `info` | Niveau des journaux. |
+| `WORKERS` | nombre de cœurs − 1, 4 au plus | Threads de vérification : une requête lourde n'occupe qu'un thread, `/health` et les autres requêtes restent servis. Chaque thread charge ses dictionnaires (≈ 15 Mo par langue). `0` : tout dans le thread principal. |
+| `QUEUE_LIMIT` | `2000` | Requêtes en cours ou en attente au-delà desquelles `/v2/check` répond **503** avec `Retry-After: 1`. |
 
 ### Confidentialité
 
@@ -311,14 +314,14 @@ Détails techniques (divergences Gecko, positionnement, latence) et checklist de
 
 ## 11. Tests et qualité
 
-- **`npm test`** : 134 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
+- **`npm test`** : 152 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux, pool de threads, cloisonnement par clé, persistance) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
 - **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, reformulation avec Ollama depuis l'extension (avec un faux Ollama qui applique la même règle d'origine que le vrai), Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
 - **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify` à chaque envoi sur `main` et à chaque pull request (ou à la main : onglet *Actions* → *CI* → *Run workflow*).
 - **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
 
 ### Stress test
 
-Le dossier `stress/` contient les scripts, les pages pièges et le rapport complet ([`stress/RAPPORT.md`](stress/RAPPORT.md)). Principaux gains après correction :
+Le dossier `stress/` contient les scripts, les pages pièges et les rapports ([`stress/RAPPORT.md`](stress/RAPPORT.md), puis [`stress/passe2/RAPPORT.md`](stress/passe2/RAPPORT.md) pour la seconde passe). Principaux gains après correction :
 
 | Cas | Avant | Après |
 |---|---|---|
@@ -327,6 +330,9 @@ Le dossier `stress/` contient les scripts, les pages pièges et le rapport compl
 | 20 000 parenthèses imbriquées | 1,5 s | 0,24 s |
 | Frappe dans l'éditeur à 99 000 caractères | 220 ms par touche | 36 ms |
 | Redimensionnement d'une page de 500 champs (extension) | 722 ms | 36 ms |
+| 5 000 caractères de mots inconnus (langue étrangère, charabia) | 14,6 s | 0,6 s |
+| Suggestions pour une vraie faute | 27 ms par mot | 9 ms, meilleures à deux fautes |
+| `/health` pendant 10 requêtes hostiles de 100 000 caractères | 7,9 s | 31 ms |
 
 ## 12. Déploiement
 
