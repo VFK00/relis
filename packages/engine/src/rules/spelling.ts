@@ -62,6 +62,7 @@ export function createSpellingRule(language: LanguageDef): Rule {
         // le vérifier coûterait cher pour rien.
         if (token.text.length > MAX_WORD_LENGTH) continue;
         if (speller.isCorrect(token.text)) continue;
+        const curly = ctx.apostrophe === '’' || token.text.includes('’');
         const capitalizedMidSentence = !initials.has(token) && token.text.charAt(0) !== token.text.charAt(0).toLowerCase();
         const detailed = speller.suggestDetailed
           ? speller.suggestDetailed(token.text, 5, ctx.suggestionBudget)
@@ -73,7 +74,8 @@ export function createSpellingRule(language: LanguageDef): Rule {
           length: token.end - token.start,
           message: t(MESSAGE, ctx.base),
           shortMessage: t(SHORT, ctx.base),
-          replacements: detailed.map((d) => d.value),
+          // Apostrophe du texte (« aujourdhui » → « aujourd’hui » dans un texte en apostrophes courbes).
+          replacements: detailed.map((d) => (curly ? d.value.replace(/'/g, '’') : d.value)),
           // Net gagnant : première suggestion proche ET nettement devant la deuxième.
           confident: Boolean(detailed[0] && detailed[0].cost <= 0.6 && (detailed[1]?.cost ?? Infinity) - detailed[0].cost >= 0.25),
         });

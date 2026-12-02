@@ -204,9 +204,11 @@ export class WordListSpeller implements SpellChecker {
   /** Au moins une forme (telle quelle ou capitalisée) commence par ce préfixe. */
   private alivePrefix(prefix: string): boolean {
     if (prefix.length <= 1) return true;
+    // Une unité par appel, mémo ou non : le budget (donc les suggestions) ne dépend pas des mots
+    // vus auparavant.
+    this.work++;
     let alive = this.prefixMemo.get(prefix);
     if (alive === undefined) {
-      this.work += 2;
       alive = this.words.hasPrefix(prefix) || this.words.hasPrefix(capitalize(prefix));
       this.prefixMemo.set(prefix, alive);
     }
@@ -315,7 +317,8 @@ export class WordListSpeller implements SpellChecker {
     };
 
     // 0. Problème de casse uniquement (« paris » → « Paris », « haus » → « Haus »).
-    if (!this.lookup(base) && this.lookup(capitalize(base))) candidates.set(capitalize(base), 0.1);
+    // Pas pour deux lettres : la forme capitalisée est alors surtout une abréviation (« va » → « Va »).
+    if (!this.lookup(base) && this.lookup(capitalize(base))) candidates.set(capitalize(base), [...base].length >= 3 ? 0.1 : 0.9);
 
     // 1. Accents manquants ou erronés (« ecole » → « école », « deja » → « déjà »).
     this.accentCandidates(base, consider);

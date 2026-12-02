@@ -1,0 +1,1960 @@
+{
+ "summary": {
+  "textes": 400,
+  "p50": "8.0",
+  "p99": "88.0",
+  "max": "214.3",
+  "ruleErrors": [],
+  "anomalies": [
+   [
+    "correction qui crée une alerte confiante",
+    189
+   ],
+   [
+    "cache ≠ sans cache",
+    1
+   ],
+   [
+    "correction qui ne corrige pas",
+    1
+   ]
+  ]
+ },
+ "anomalies": [
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "VoicMalgré qu'il i le rapport que vous m'avez "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ? ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ologie",
+   "newValue": "Ologie",
+   "ctx": "u jour d'aujourd'hui, la techn ? ologie évolue tr\udc00ès rapidement"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "as",
+   "value": "As",
+   "newRule": "GERMAN_SPELLER_RULE",
+   "newCovered": "As",
+   "newValue": "Aß",
+   "ctx": "As ist ein sehr schönes Hauss.\nW"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "( ",
+   "value": "(",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "pa",
+   "newValue": "Pa",
+   "ctx": "nu.\nLes « guilleme–ts »et les (pa»renthèses ) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "leme–ts »et les ( pa»renthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Their",
+   "value": "They're",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "he— dont like coffee at all.\n\nThey're going to the store tomorrow m"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "dont",
+   "value": "doesn't",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " store tomorrow morning.\n\nShe doesn't like coffee at all.\n\nThe quic"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ça va? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "emets »et les (   paren thèses) . C'est une erreure que beauc"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . Wir gehen morgen ins Kino. "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ACCORD_NOMBRE",
+   "covered": "devoir",
+   "value": "devoirs",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "s",
+   "newValue": "S",
+   "ctx": "o wes élèves ont rendus leurs devoirs s en retard."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "Hello",
+   "newValue": "Ello",
+   "ctx": "uy bien!  ¿Qué tal? ¡Muy bien! Hello world. Bonjour à tous.  "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "MORFOLOGIK_RULE_ES",
+   "covered": "Hello",
+   "value": "Ello",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "world",
+   "newValue": "World",
+   "ctx": " bien!  ¿Qué tal? ¡Muy bien!  Ello world. Bonjour à tous.  Die S"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Ça fait longtemps qu'on ne s'est pas v﻿us!\nLe chat do"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Their",
+   "newValue": "They're",
+   "ctx": "I has a apple in \"my bag. Their going to the Store tomor"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "interes",
+   "value": "inters",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "sants",
+   "newValue": "sans",
+   "ctx": "sn't it? Ces livres sont tres inters—sants mais un peu long."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) .\nLa réunion a été reporté a "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "( ",
+   "value": "(",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "parenthèses",
+   "newValue": "parentheses",
+   "ctx": "ing. Les « guillemets »et les (parenthèses ) . This is a very"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . This is a very very good id"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illeemts »etl es ( parenthèses) .\nNous avons mAnger des pomme"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "cujourd'hui",
+   "value": "aujourd'hui",
+   "newRule": "FRENCH_ELISION",
+   "newCovered": "le aujourd'hui",
+   "newValue": "l'aujourd'hui",
+   "ctx": "u jour d'aLe chat dort sur le aujourd'hui, la technologie évolue très r"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "e it's not butter , isn't it?\nÇa va ? ça va !! ... …\nça va ? ç"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "s not butter , isn't it?\nça va? ça va !! ... …\nça va ? ça va "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "ot butter , isn't it?\nça va ? Ça va !! ... …\nça va ? ça va !! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "'t it?\nça va ? ça va !! ... …\nÇa va ? ça va !! ... …\nMr. Smith"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "?\nça va ? ça va !! ... …\nça va? ça va !! ... …\nMr. Smith arri"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "a va ? ça va !! ... …\nça va ? Ça va !! ... …\nMr. Smith arrived"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "   ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ça va? ça va !! ... …\n\nello world. o"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ? ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ez",
+   "newValue": "Ez",
+   "ctx": "e vous m'avez demandé , veuill ? ez le relrie."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Ça fait longte\udc00mps qu'on ne s'estࠄ pas vus!  Le 1er ja"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "!",
+   "value": " !",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "e\udc00mps que on ne s'estࠄ pas vus !  Le 1er janvier 20 26, à 14h3"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " Dupont (né en 1980) est venu. C'est une erreure que beaucoup"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "MORFOLOGIK_RULE_ES",
+   "covered": "Hello",
+   "value": "Ello",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "world",
+   "newValue": "World",
+   "ctx": "o esta j ugando en el parqu.\n\nEllo world. Bonjour à tous.\n\nMe gu"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . Les « guillemets »et les ( "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . 1. Premier point\n2. Secnod "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) .\n\nI can't believe it's not J"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "agréebutter , isn't it?\n\nça va? ça va !! ... …\n\nI can't belie"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "uillemes »et les ( parenthèses) .  ¿Qué tal? ¡Muy bien!  I ca"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " .",
+   "value": ".",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "llemes »et les ( parenthèses ).  ¿Qué tal? ¡Muy bien!  I can'"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "!",
+   "value": " !",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "hèses ) .  ¿Qué tal? ¡Muy bien !  I can't believe it's not but"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "RépJe",
+   "value": "¡RépJe",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "pense",
+   "newValue": "pensé",
+   "ctx": "— Dia¿Quélog⾫ue, dit-𝐞il.\n— ¡RépJe pense que c')onse !"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Ça fait longtemps qu'on ne s'est as vus!\n\nSi j!'aurai"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " !",
+   "value": "!",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "— Dial ogue, dit-il.\n— Réponse!  ¿Qué tal? ¡Muy bien!  Prix :"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Qué",
+   "newValue": "Que",
+   "ctx": "Dial ogue, dit-il.\n— Réponse ! ¿Qué tal? ¡Muy bien!  Prix : 1"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "dont",
+   "value": "doesn't",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " jumps over the lazy dog. She doesn't like coffee at all. I can't b"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Their",
+   "value": "They're",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "his is a very very good idea. They're going to the store tomorrow m"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Malgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "( ",
+   "value": "(",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Au jour(d'aujourd'hui, la technologie "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": ":",
+   "value": " :",
+   "newRule": "TYPOGRAPHIC_QUOTES",
+   "newCovered": "\"it's fine\"",
+   "newValue": "« it's fine »",
+   "ctx": "ith arrived at 10 a.m. He said : \"it's fine\". On a monté en ha"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fine\"",
+   "value": "« it's fine »",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "h arrived at 10 a.m. He said: « it's fine ». On a monté en haut de la tou"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "ES_SIGNOS_APERTURA",
+   "newCovered": "El",
+   "newValue": "¿El",
+   "ctx": " 10 a.m. He said: \"it's fine\". El niño esta jugandça va ? ça "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ne\".  El niño esta jugandça va? ça va !! ... …o en el \n\nparqu"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "ES_SIGNOS_APERTURA",
+   "newCovered": "ça",
+   "newValue": "¡ça",
+   "ctx": "ne\".  El niño esta jugandça va? ça va !! ... …o en el \n\nparqu"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "ça",
+   "value": "¡ça",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": ".  El niño esta jugandça va ? ¡ça va !! ... …o en el \n\nparque."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "llemets »et les ( parent hèses) .ᬩ"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ir",
+   "value": "Ir",
+   "newRule": "GERMAN_SPELLER_RULE",
+   "newCovered": "Ir",
+   "newValue": "Irr",
+   "ctx": "Ir gehen morgen insӛ Kino. Das i"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "!",
+   "value": " ! ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "rdin",
+   "newValue": "Rdin",
+   "ctx": " ça vale ja¿Qué tal? ¡Muy bien ! rdin pendan que leur parents d"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) .\nLe gouvernement a annoncé d"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "on #hashtag Ça fait longtemps qu'on ne s'est pas vus! — Dialogue,"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "derniǅère",
+   "value": "dernière",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "e nouvelle voiture la semaine dernière.  Je pense que c'est une bonn"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "Ça v a ? ça va !! ... …  e-mail "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ça v a? ça va !! ... …  e-mail : jean"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "ça v a ? Ça va !! ... …  e-mail : jean.ud"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "exemple.com, @mention #hashtag L'arbre, l'école , qu'il ; jus"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": ":",
+   "value": " :",
+   "newRule": "TYPOGRAPHIC_QUOTES",
+   "newCovered": "\"it's fine\"",
+   "newValue": "« it's fine »",
+   "ctx": "ith arrived at 10 a.m. He said : \"it's fine\"👨‍👩‍👧. ça va ? "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fine\"",
+   "value": "« it's fine »",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "h arrived at 10 a.m. He said: « it's fine »👨‍👩‍👧. ça va ? ça va !! ..."
+  },
+  {
+   "kind": "cache ≠ sans cache",
+   "language": "fr-FR",
+   "level": "default",
+   "text": "Hello world. Bonjour à tous.\n\nMalgré que il pleuvait, nous sommes sortis faire\r une promenade.\n\nles élèves ont rendus leurs d╛evoirs en retard.\n\nNous avons manger des pommes et des poires toute l)a journée.\n\nElle a acheter une nouvelle voiﬁture la semaine dernière.",
+   "a": "[[6,5,\"FR_SPELLING_RULE\",[\"orle\",\"Woolf\",\"bord\",\"gord\",\"lord\"],\"Faute de frappe possible trouvée.\",\"Hello world.\",{\"text\":\"Hello world. Bonjour à tous.  Malgré que il pleuvai...\",\"offset\":6,\"length\":5},false,null],[30,10,\"FR_REGISTRE\",[\"Bien que\",\"Quoique\"],\"« Malgré que » est critiqué dans la langue soignée ; préférez « bien que » ou « quoique ».\",\"Malgré que il pleuvait, nous sommes sortis faire",
+   "b": "[[6,5,\"FR_SPELLING_RULE\",[\"orle\",\"Woolf\",\"bord\",\"gord\",\"lord\"],\"Faute de frappe possible trouvée.\",\"Hello world.\",{\"text\":\"Hello world. Bonjour à tous.  Malgré que il pleuvai...\",\"offset\":6,\"length\":5},false,null],[30,10,\"FR_REGISTRE\",[\"Bien que\",\"Quoique\"],\"« Malgré que » est critiqué dans la langue soignée ; préférez « bien que » ou « quoique ».\",\"Malgré que il pleuvait, nous sommes sortis faire"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "nous",
+   "newValue": "Nous",
+   "ctx": "es.  Quand est-ce que tu viens ? nous voir ?"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ACCORD_NOMBRE",
+   "covered": "poire",
+   "value": "poires",
+   "newRule": "FRENCH_WHITESPACE",
+   "newCovered": "«",
+   "newValue": "« ",
+   "ctx": "vons manger des pommes et des poires«s toute la journée. Le chat d"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "e-mail",
+   "newValue": "E-mail",
+   "ctx": "eve it's not butter , isn't it ?\ne-mail : jean.dupont@exemple."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Its",
+   "newValue": "It's",
+   "ctx": "n fox jumps over the lazy dog. Its a beautiful day outside.  "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ça va? ça va !! ... … Hello world. B"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ,",
+   "value": ",",
+   "newRule": "SWISS_GERMAN_SPELLER_RULE",
+   "newCovered": "isn",
+   "newValue": "ins",
+   "ctx": " can't believe it's not butter, isn👨‍👩‍👧't it? — Dialogue,"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "MORFOLOGIK_RULE_ES",
+   "covered": "Hello",
+   "value": "Ello",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "world",
+   "newValue": "World",
+   "ctx": "voir www.exemple.fr/page?x=1. Ello world. Bonjour à tous. Me gus"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "ça",
+   "value": "¿ça",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "usta mucho la musica clasica. ¿ça va ? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "mucho la musica clasica. ça va? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "ES_SIGNOS_APERTURA",
+   "newCovered": "ça",
+   "newValue": "¡ça",
+   "ctx": "mucho la musica clasica. ça va? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "ça",
+   "value": "¡ça",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ho la musica clasica. ça va ? ¡ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "llemets »et les ( pⱎarenthèses) . Je suis aller a l'ecole hie"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": ".",
+   "value": ". ",
+   "newRule": "FR_ORDINAUX",
+   "newCovered": "Mr.",
+   "newValue": "M.",
+   "ctx": "idée, mais il faudait vérifier. Mr. Smith arrived at 10 "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . Je suis aller a l'ecole hie"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "dont",
+   "value": "doesn't",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "She doesn't like coffee at all. Its a bea"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Its",
+   "value": "It's",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "She dont like coffee at all. It's a beautiful day outside."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Malgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " il faudrait vérifier. Malgré qu'il pleuvait, nous s»ommes sortis"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " promenade. Ça fait longtemps qu'on ne s'est pas vus!"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ond point\n- tiret\n• puce ça va? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "llemeᅋts »et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "ia\u0000logue, dit- Il.\n— Réponse ! ça vae ? ça va !! ... …ᎇ"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que illes",
+   "value": "qu'illes",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "illes",
+   "newValue": "Yes",
+   "ctx": "urs devoirs en retard.\nMalgré qu'illes élèves ont r pleuvait, nous s"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": " habe das Buch gelessen. ça va? ça va !! ... … Wir gehen morg"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SI_CONDITIONNEL",
+   "covered": "aurais",
+   "value": "avais",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " )",
+   "newValue": ")",
+   "ctx": "s il faudrait vérifier.\n\nSi j'avais )su, je ne serais pas venu.\n\n"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "main soir.\n\nÇa fait longtemps qu'on ne s'est pas vus!\n\nElle a ach"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "s s'en re«ndre compte. Malgré qu'il pleu vait, nous sommes sortis"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": ":",
+   "value": " :",
+   "newRule": "TYPOGRAPHIC_QUOTES",
+   "newCovered": "\"it's fin\"",
+   "newValue": "« it's fin »",
+   "ctx": "ith arrived at 10 a.m. He said : \"it's fin\". Je suis aller a l"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fin\"",
+   "value": "« it's fin »",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "h arrived at 10 a.m. He said: « it's fin ». Je suis aller a l'ecole hier"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . Le 1er janvier 2026, à 14h3"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "GERMAN_SPELLER_RULE",
+   "covered": "ww",
+   "value": "w",
+   "newRule": "GERMAN_SPELLER_RULE",
+   "newCovered": "exemple",
+   "newValue": "exempel",
+   "ctx": "rix : 12,50 € ou 13.5$ - voir w.exemple.)fr/pgae?x=1."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Their",
+   "value": "They're",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "is is a very very good idea.\n\nThey're going to the store toǅmorrow "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que ous",
+   "value": "qu'ous",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "ous",
+   "newValue": "us",
+   "ctx": " trop tard. Voici le rapport  qu'ous m'avez demandé , veuillez le "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "GERMAN_SPELLER_RULE",
+   "covered": "Wi",
+   "value": "Wie",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "r",
+   "newValue": "R",
+   "ctx": "Ich habe das Buch gelessen.\n\nWie\nr gehen morgen ins Kino✋."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "( ",
+   "value": "(",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "parenhtèses",
+   "newValue": "parenthèses",
+   "ctx": "ée.  Les « guillemets »et les (parenhtèses ) .  aujourd’hui c"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenhtèses) .  aujourd’hui c’est l’été  L"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " .",
+   "value": ".",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "lemets »et les ( parenhtèses ).  aujourd’hui c’est l’été  Les"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "aujourd’hui",
+   "newValue": "Aujourd’hui",
+   "ctx": "mets »et les ( parenhtèses ) . aujourd’hui c’est l’été  Les r"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "nt que leur parents discutent. C'est une erreure que beaucoup"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "llemets »et (les ( parenthèses) .  Das ist ein sehr schöne⁠s "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " .",
+   "value": ".",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "emets »et (les ( parenthèses ).  Das ist ein sehr schöne⁠s Ha"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ç\u0000a",
+   "newValue": "Ç\u0000a",
+   "ctx": "Dupont (né en 1980) est veßnu. ç\u0000a va ? ça va !! ... …  e-mai"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "né en 1980) est veßnu.  ç\u0000a va? ça va !! ... …  e-mail : jean"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "ur",
+   "value": "Ur",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": ".",
+   "newValue": ". ",
+   "ctx": "! On a monté en haut de la to.Ur Eiffel pour voir Paris. Je su"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "arenthMalgré que il pleuvaèses) .  Quand est-ce que tu viens "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " .",
+   "value": ".",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "enthMalgré que il pleuvaèses ).  Quand est-ce que tu viens no"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": ",",
+   "value": ", ",
+   "newRule": "FRENCH_ELISION",
+   "newCovered": "ne idée",
+   "newValue": "n'idée",
+   "ctx": "?  Je pense- que c'est une bon, ne idée, mais il faudrait véri"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "L'arbre",
+   "value": "¡L'arbre",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "L'arbre",
+   "newValue": "Labre",
+   "ctx": "¡L'arbre, l'école , qu'il ; jusqu'à ! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "caapé",
+   "value": "capé",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " ,",
+   "newValue": ",",
+   "ctx": "e tu dis. Le chat dort sur le capé , il a l'air très fatigué. Il"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "mith",
+   "value": "Mith",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "Mith",
+   "newValue": "Mit",
+   "ctx": "volue très rapidement.\n\nMr. S Mith arrived at 10 a.m. He said: \""
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) .\n\nMr. Smith arrived at 10 a."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " aber das Hauss nicht. Malgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Its",
+   "value": "It's",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": " jumps over​ the la😀zy dog.\n\nIt's a beautiful day outside."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) .\nL'arbre, l'école , qu'il ; "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " .",
+   "value": ".",
+   "newRule": "ES_SIGNOS_APERTURA",
+   "newCovered": "L'arbre",
+   "newValue": "¡L'arbre",
+   "ctx": "lemets »et les ( parenthèses ).\nL'arbre, l'école , qu'il ; ju"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "L'arbre",
+   "value": "¡L'arbre",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "L'arbre",
+   "newValue": "Labre",
+   "ctx": "ets »et les ( parenthèses ) .\n¡L'arbre, l'école , qu'il ; jusqu'à ! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "wn fox jumps over the lazça va? ça va !!y dog.\nTheir going to"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "fox jumps over the lazça va ? Ça va !!y dog.\nTheir going to th"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Their",
+   "value": "They're",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "the lazça va ? ça va !!y dog.\nThey're going to the store tomorrow m"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "stinguées.\n\nÇa fait longtemps qu'on ne s'est pas vus!"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "fatiਘgué",
+   "value": "fatigué",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": " le c»anapé , il a l'air très fatigué.  TOUT EN MAJUSCULES AVEC DES"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "e-mail",
+   "newValue": "E-mail",
+   "ctx": " l'école , qu'il ; jusqu'à ! ? e-mail : jean.dupont@exemple.c"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Qué",
+   "newValue": "Que",
+   "ctx": "exemple.com, @mention #hashtag ¿Qué tal? ¡Muy bien!"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "pommvoir",
+   "value": "pouvoir",
+   "newRule": "ACCORD_NOMBRE",
+   "newCovered": "pouvoir",
+   "newValue": "pouvoirs",
+   "ctx": "re au reNous avons manger des pouvoir à personne. aujouୈrd’hui c’es"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "aujouୈrd’hui",
+   "value": "Aujouୈrd’hui",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "Aujouୈrd’hui",
+   "newValue": "Aujourd'hui",
+   "ctx": "nger des pommvoir à personne. Aujouୈrd’hui c’est l’été"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "!",
+   "value": " !",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "¿Qué tal? ¡Muy bien !  C'est une erreure ue beaucou"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "as",
+   "value": "As",
+   "newRule": "GERMAN_SPELLER_RULE",
+   "newCovered": "As",
+   "newValue": "Aß",
+   "ctx": "res in. He said: \"it's fine\". As ist ein sehr schönes Hauss."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WORD_REPEAT_RULE",
+   "covered": "texte texte",
+   "value": "texte",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "au:coups de problèmes dans ce texte.  Je p ense que cᮎ'est une bo"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Its",
+   "value": "It's",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "It's a beautiful day outside.\n\nThi"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "Its",
+   "value": "It's",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Hello world. Bonjour à tous.\n\nIt's a beautiful day outside.\n\n— D"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "EN_CONFUSION",
+   "covered": "dont",
+   "value": "doesn't",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "gue, dit-il.\n— Réponse !\n\nShe doesn't like coffee at all."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "ujourd’hui c’est l’été Malgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "10 a.m. He said: \"it's fine\". Ça va ? ça va !! ... … Les « gui"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "m. He said: \"it's fine\". ça va? ça va !! ... … Les « guilleme"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "He said: \"it's fine\". ça va ? Ça va !! ... … Les « guillemets "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": "( ",
+   "value": "(",
+   "newRule": "MORFOLOGIK_RULE_EN_GB",
+   "newCovered": "parenthèses",
+   "newValue": "parentheses",
+   "ctx": ".. … Les « guillemets »et les (parenthèses ) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "volue très rapidement.\nMalgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Je suis aller l'eco le hier matin ave૬c ­mes"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "le hier",
+   "value": "l'hier",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Je suis aller  l'eco l'hier matin ave૬c ­mes amis."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que on",
+   "value": "qu'on",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Ça fait longtemps qu'on ne s'est pas vus!\n\n— Dialogue"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "MORFOLOGIK_RULE_EN_US",
+   "covered": "oging",
+   "value": "going",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Their",
+   "newValue": "They're",
+   "ctx": "Their going t the store tomorrow ;morning"
+  },
+  {
+   "kind": "correction qui ne corrige pas",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ;",
+   "value": ";",
+   "again": "; ",
+   "ctx": "Their oging t the store tomorrow ;morning.  चça⫹ 👨‍👩‍👧va ? ça va !! ......"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "row ;morning.  चça⫹ 👨‍👩‍👧va? ça va !! ... …  She dont like"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": " ;morning.  चça⫹ 👨‍👩‍👧va ? Ça va !! ... …  She dont like co"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "Malgré qu'il pleuvait, nous sommes sortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": " a beautՙifulC'es day outside. ça va ? ça va !!La réuni🇫🇷on"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": " beautՙifulC'es day outside.  Ça va ? ça va !!La réuni🇫🇷on a"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "tՙifulC'es day outside.  ça va? ça va !!La réuni🇫🇷on a ét ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "fulC'es day outside.  ça va ? Ça va !!La réuni🇫🇷on a ét ... "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "Réponse",
+   "value": "¡Réponse",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " !",
+   "newValue": "!",
+   "ctx": "sica. — Dialoge?u, \ud800dit-il.\n— ¡Réponse !"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "🇷s a beautiful day outside.\n\nÇa va ? ça va !! ... …\n\nI has a "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " ?",
+   "value": "?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": " beautiful day outside.\n\nça va? ça va !! ... …\n\nI has a apple"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "UPPERCASE_SENTENCE_START",
+   "covered": "ça",
+   "value": "Ça",
+   "newRule": "MORFOLOGIK_RULE_EN_US",
+   "newCovered": "Ça",
+   "newValue": "Ca",
+   "ctx": "autiful day outside.\n\nça va ? Ça va !! ... …\n\nI has a apple in"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "L'arbre",
+   "value": "¡L'arbre",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "L'arbre",
+   "newValue": "Labre",
+   "ctx": "ño esta jugando en el parque. ¡L'arbre, l'école , qu'il ; jusqu'à ! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ? ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "is",
+   "newValue": "Is",
+   "ctx": "e proena𝐞de. Il faut que tu f ? is attention a ce que tu dis. "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "viendraitdemain",
+   "value": "viendrait demain",
+   "newRule": "FR_SPELLING_RULE",
+   "newCovered": "osir",
+   "newValue": "soir",
+   "ctx": "Elle m'a dit q'eLle viendrait demain osir."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": ":",
+   "value": " :",
+   "newRule": "TYPOGRAPHIC_QUOTES",
+   "newCovered": "\"it's fine\"",
+   "newValue": "« it's fine »",
+   "ctx": "ith arrived at 10 a.m. He said : \"it's fine\".\n\nIl faut que tu "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fine\"",
+   "value": "« it's fine »",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "h arrived at 10 a.m. He said: « it's fine ».\n\nIl faut que tu fais attenti"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "!",
+   "value": " !",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "aujourd’hui",
+   "newValue": "Aujourd’hui",
+   "ctx": "gtemps que on ne s'est pas vus ! aujourd’hui c’est l’été"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "v👨‍👩‍👧olue très rapidement. ça va ? ça va !! ... .…"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " !",
+   "value": "!",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": " — Dialogue, dit-il.\n— Réponse!  This is a very very good ide"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemet s»et les ( parenthèses) ."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "FR_ORDINAUX",
+   "newCovered": "Mr.",
+   "newValue": "M.",
+   "ctx": "ant que leur parent discutent. Mr. Smith arrived at 10 a.m. H"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": ":",
+   "value": " :",
+   "newRule": "TYPOGRAPHIC_QUOTES",
+   "newCovered": "\"it's fine\"",
+   "newValue": "« it's fine »",
+   "ctx": "ith arrived at 10 a.m. He said : \"it's fine\".  Il y a beles él"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fine\"",
+   "value": "« it's fine »",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "h arrived at 10 a.m. He said: « it's fine ».  Il y a beles élèveaucoups d"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "TYPOGRAPHIC_QUOTES",
+   "covered": "\"it's fine\"",
+   "value": "« it's fine »",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "h arrived at 10 a.m. He said: « it's fine ».  Il y a beles élèveaucoups d"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "tetxe",
+   "value": "texte",
+   "newRule": "WORD_REPEAT_RULE",
+   "newCovered": "texte texte",
+   "newValue": "texte",
+   "ctx": "ps de problèmes dans ce texte texte.  I can't believe it's not bu"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ?",
+   "newRule": "WHITESPACE_RULE",
+   "newCovered": "  ",
+   "newValue": " ",
+   "ctx": "eve it's not butter , isn't it ?  Elle a acheter une⁠ nouvelle"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "e voiture la semaine dernière. ça va ? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "Réponse",
+   "value": "¡Réponse",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " !",
+   "newValue": "!",
+   "ctx": "parque. ࡫— Dialogue, dit-i.\n— ¡Réponse ! Mr. Smith arrived at 10 a.m"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "L'arbre",
+   "value": "¡L'arbre",
+   "newRule": "MORFOLOGIK_RULE_ES",
+   "newCovered": "L'arbre",
+   "newValue": "Labre",
+   "ctx": "ño esta jugando en el parque. ¡L'arbre, l'école , qu'il ; jusqu'à ! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "ES_SIGNOS_APERTURA",
+   "covered": "L'arbre",
+   "value": "¡L'arbre",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "ño esta jugando en el parque. ¡L'arbre, l'école , qu'il ; jusqu'à ! "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_WHITESPACE",
+   "covered": "?",
+   "value": " ?",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "ça",
+   "newValue": "Ça",
+   "ctx": "çA va TOUT EN MAJUSCULES AVEC ? ça va !! ... …"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "COMMA_PARENTHESIS_WHITESPACE",
+   "covered": " )",
+   "value": ")",
+   "newRule": "COMMA_PARENTHESIS_WHITESPACE",
+   "newCovered": " .",
+   "newValue": ".",
+   "ctx": "illemets »et les ( parenthèses) . Me gusta mucho   la musica "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Their",
+   "newValue": "They're",
+   "ctx": "She dont like coffee at all. Their going to the store tomor"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Their",
+   "newValue": "They're",
+   "ctx": "to the store tomorrow morning. Their going to the store tomor"
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "WHITESPACE_RULE",
+   "covered": "  ",
+   "value": " ",
+   "newRule": "EN_CONFUSION",
+   "newCovered": "Its",
+   "newValue": "It's",
+   "ctx": "to the store tomorrow morning. Its a beautiful day outside.  "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FR_SPELLING_RULE",
+   "covered": "pendan",
+   "value": "pendant",
+   "newRule": "UPPERCASE_SENTENCE_START",
+   "newCovered": "t",
+   "newValue": "T",
+   "ctx": "enfant jouent dans\u0000 le jardin pendant t que leur parents discutent."
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "eur parents discutent.\nMalgré qu'il pleuvait, nous sommess ortis "
+  },
+  {
+   "kind": "correction qui crée une alerte confiante",
+   "rule": "FRENCH_ELISION",
+   "covered": "que il",
+   "value": "qu'il",
+   "newRule": "TYPOGRAPHIC_APOSTROPHE",
+   "newCovered": "'",
+   "newValue": "’",
+   "ctx": "ntion a ce que tu dis. Malgré qu'il pleuvait, nous sommes sortis "
+  }
+ ],
+ "confidentChecked": {
+  "FR_A_PREPOSITION": 23,
+  "FR_SUBJONCTIF": 32,
+  "COMMA_PARENTHESIS_WHITESPACE": 276,
+  "UPPERCASE_SENTENCE_START": 175,
+  "MORFOLOGIK_RULE_EN_US": 41,
+  "FRENCH_ELISION": 62,
+  "TYPOGRAPHIC_APOSTROPHE": 156,
+  "FRENCH_WHITESPACE": 157,
+  "MORFOLOGIK_RULE_ES": 83,
+  "FR_SPELLING_RULE": 198,
+  "WORD_REPEAT_RULE": 24,
+  "FR_PLUS_MEILLEUR": 22,
+  "EN_CONFUSION": 57,
+  "FR_AUX_INFINITIF": 57,
+  "WHITESPACE_RULE": 179,
+  "GERMAN_SPELLER_RULE": 25,
+  "TYPOGRAPHIC_QUOTES": 15,
+  "ACCORD_NOMBRE": 25,
+  "FR_SI_CONDITIONNEL": 23,
+  "FR_ORDINAUX": 14,
+  "EN_A_VS_AN": 19,
+  "ELLIPSIS": 19,
+  "SWISS_GERMAN_SPELLER_RULE": 12,
+  "ES_SIGNOS_APERTURA": 13,
+  "MORFOLOGIK_RULE_EN_GB": 14,
+  "DASH_RULE": 5,
+  "I_LOWERCASE": 1
+ }
+}

@@ -222,12 +222,16 @@ export const punctuationSpacingRule: Rule = {
         !(token.text === '.' && next?.kind === 'number') &&
         !(token.text === '.' && next?.kind === 'punct' && next.text === '.')
       ) {
+        // « demain ;matin » : l'espace est du mauvais côté, on la déplace en une seule correction
+        // (sinon une deuxième alerte « espace manquante » suivait la première). Pas pour le point
+        // (« un fichier .txt »).
+        const glued = next?.kind === 'word' && /^\p{L}/u.test(next.text) && token.text !== '.';
         hits.push({
           offset: previous.start,
           length: token.end - previous.start,
           message: t(SPACING_MESSAGES.before, ctx.base, { p: token.text }),
           shortMessage: short,
-          replacements: [token.text],
+          replacements: [glued ? `${token.text} ` : token.text],
           safe: true,
         });
         continue;

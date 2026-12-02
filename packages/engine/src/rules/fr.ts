@@ -113,7 +113,7 @@ const H_ASPIRE = new Set(
     'honteux honteuse hoquet horde hors hotte houle housse houx hublot huée huer huit huitième huitièmes hurlement hurler hutte hyène'
   ).split(' '),
 );
-const NO_ELISION = new Set(['onze', 'onzième', 'oui', 'ouistiti', 'ouate', 'uhlan', 'ululement', 'yacht', 'yaourt', 'yoga', 'yeux', 'un', 'une']);
+const NO_ELISION = new Set(['onze', 'onzième', 'oui', 'ouistiti', 'ouate', 'uhlan', 'ululement', 'yacht', 'yaourt', 'yoga', 'yeux']);
 
 function startsWithVowelSound(word: string): boolean {
   const w = word.toLowerCase().replace(/’/g, "'");
@@ -144,6 +144,9 @@ export const elisionRule: Rule = {
       if (key === 'si' && next !== 'il' && next !== 'ils') continue;
       if (key === 'ce' && !['est', 'était', 'étaient', 'eût', 'eut'].includes(next)) continue;
       if ((key === 'le' || key === 'la') && (next === 'un' || next === 'une')) continue;
+      // Mot suivant inconnu (« Je ense », faute pour « pense ») : l'élision serait fausse. La faute
+      // d'orthographe est signalée ; une fois corrigée, l'élision le sera à son tour si elle s'impose.
+      if (ctx.speller && !ctx.speller.isCorrect(b.text)) continue;
       const replacement = preserveCase(a.text, elided) + ctx.apostrophe + b.text;
       hits.push({
         offset: a.start,

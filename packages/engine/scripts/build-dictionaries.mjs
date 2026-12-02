@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FORMAT_VERSION = 3;
+const FORMAT_VERSION = 4;
 const PREFIX_MAX = 60;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '..', 'dictionaries');
@@ -67,9 +67,75 @@ function keep(word, source) {
   return true;
 }
 
+/** Découpe la chaîne de drapeaux d'une entrée selon la directive FLAG du fichier .aff. */
+function splitFlags(flags, type) {
+  if (type === 'long') return flags.match(/../gu) ?? [];
+  if (type === 'num') return flags.split(',').filter(Boolean);
+  return [...flags];
+}
+
+/**
+ * Retire du .dic les entrées qui ne sont pas des mots autonomes : ONLYINCOMPOUND (« haus »
+ * n'existe en allemand que dans « Rathaus ») et FORBIDDENWORD (formes listées pour être refusées).
+ * Sans ce filtre, « das haus » ou « der tisch » étaient acceptés : la majuscule des noms
+ * allemands n'était jamais vérifiée.
+ */
+function standaloneDictionary(dictionary) {
+  const aff = new TextDecoder().decode(dictionary.aff).replace(/\r\n/g, '\n');
+  const directive = (name) => new RegExp(`^${name}\\s+(\\S+)`, 'm').exec(aff)?.[1];
+  const type = directive('FLAG');
+  const excluded = [directive('ONLYINCOMPOUND'), directive('FORBIDDENWORD')].filter(Boolean);
+  const needAffix = directive('NEEDAFFIX');
+  const lines = new TextDecoder().decode(dictionary.dic).split('\n');
+  const kept = [];
+  const stems = [];
+  let dropped = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i] ?? '';
+    const entry = line.split(/[\t ]/)[0] ?? '';
+    const slash = entry.search(/(?<!\\)\//);
+    const flags = slash === -1 ? [] : splitFlags(entry.slice(slash + 1), type);
+    if (excluded.some((flag) => flags.includes(flag))) {
+      dropped++;
+      continue;
+    }
+    kept.push(line);
+    if (!needAffix || !flags.includes(needAffix)) stems.push(slash === -1 ? entry : entry.slice(0, slash));
+  }
+  const dic = `${kept.filter((l) => l.trim()).length}\n${kept.join('\n')}`;
+  // Règles d'affixe dont le résultat n'existe qu'en composition (« haus/hke » avec
+  // « PFX k 0 0/coy » redonne « haus » marqué ONLYINCOMPOUND) : nspell ignore ces drapeaux
+  // de continuation, on retire donc ces règles et on corrige le nombre de règles du groupe.
+  const onlyInCompound = directive('ONLYINCOMPOUND');
+  let affText = aff;
+  if (onlyInCompound) {
+    const affLines = aff.split('\n');
+    const out = [];
+    for (let i = 0; i < affLines.length; i++) {
+      const header = /^(PFX|SFX)\s+(\S+)\s+([YN])\s+(\d+)\s*$/.exec(affLines[i] ?? '');
+      if (!header) {
+        out.push(affLines[i]);
+        continue;
+      }
+      const count = Number(header[4]);
+      const rules = affLines.slice(i + 1, i + 1 + count).filter((rule) => {
+        const add = rule.split(/\s+/)[3] ?? '';
+        const slash = add.indexOf('/');
+        return slash === -1 || !splitFlags(add.slice(slash + 1), type).includes(onlyInCompound);
+      });
+      dropped += count - rules.length;
+      if (rules.length) out.push(`${header[1]} ${header[2]} ${header[3]} ${rules.length}`, ...rules);
+      i += count;
+    }
+    affText = out.join('\n');
+  }
+  return { dictionary: { aff: Buffer.from(affText, 'utf8'), dic: Buffer.from(dic, 'utf8') }, stems, dropped };
+}
+
 async function compile(source) {
   const nspell = (await import('nspell')).default;
-  const dictionary = (await import(source.pkg)).default;
+  const { dictionary, stems, dropped } = standaloneDictionary((await import(source.pkg)).default);
+  if (dropped) console.log(`[dicts] ${source.id}: ${dropped} entrées non autonomes retirées (composés, mots interdits)`);
   const spell = nspell(dictionary);
   const forms = new Set();
   for (const raw of Object.keys(spell.data)) {
@@ -77,9 +143,8 @@ async function compile(source) {
     if (keep(word, source)) forms.add(word);
   }
   if (source.addStems) {
-    const lines = new TextDecoder().decode(dictionary.dic).split('\n');
-    for (let i = 1; i < lines.length; i++) {
-      const word = normalizeForm((lines[i] ?? '').split('/')[0]?.trim() ?? '');
+    for (const stem of stems) {
+      const word = normalizeForm(stem.trim());
       if (keep(word, source)) forms.add(word);
     }
   }
