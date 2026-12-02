@@ -145,12 +145,12 @@ export interface SpellerOptions {
   base: BaseLanguage;
   /** de-CH : « ss » accepté à la place de « ß ». */
   swissGerman?: boolean;
-  /** Nombre maximal de recherches pour les candidats à distance 2 (défaut 20 000). */
+  /** Nombre maximal de recherches pour les candidats à distance 2 (défaut 40 000). */
   distance2Lookups?: number;
 }
 
 /** Budget par défaut de la distance 2, en recherches binaires (≈ 0,3 µs chacune). */
-const DISTANCE2_LOOKUPS = 20_000;
+const DISTANCE2_LOOKUPS = 40_000;
 
 /** Au-delà, aucune suggestion n'est calculée. */
 const MAX_SUGGEST_LENGTH = 30;

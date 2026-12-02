@@ -55,7 +55,7 @@ export interface EngineOptions {
   logger?: (event: EngineLogEvent) => void;
   /**
    * Budget des suggestions pour une vérification, en recherches binaires (≈ 0,3 µs chacune).
-   * La première moitié peut servir aux fautes de deux lettres ; une fois tout dépensé, les mots
+   * Les deux premiers tiers peuvent servir aux fautes de deux lettres ; une fois tout dépensé, les mots
    * inconnus restants sont signalés sans suggestion. Défaut 3 000 000, environ une seconde.
    */
   suggestionBudget?: number;
@@ -190,7 +190,7 @@ export class Engine {
     const fingerprint = hashString(rules.map((r) => r.id).sort().join(',') + `|${level}|${apostrophe}|${speller ? 1 : 0}`);
     const segments = splitSegments(text);
     const total = this.options.suggestionBudget ?? DEFAULT_SUGGESTION_BUDGET;
-    const budget: SuggestionBudget = { remaining: total, distance2Floor: total / 2, shortened: 0 };
+    const budget: SuggestionBudget = { remaining: total, distance2Floor: total / 3, shortened: 0 };
     const absolute: Array<SlimHit & { segmentStart: number }> = [];
     let cacheHits = 0;
     let cacheMisses = 0;
