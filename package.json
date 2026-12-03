@@ -27,7 +27,10 @@
     "api": "npm run dicts && npm run start -w @relis/api",
     "dev:api": "npm run dicts && npm run dev -w @relis/api",
     "dev:web": "npm run dicts && npm run dev -w @relis/web",
-    "dev": "npm run dicts && node scripts/dev.mjs"
+    "dev": "npm run dicts && node scripts/dev.mjs",
+    "bench": "npm run dicts && tsx bench/run.ts",
+    "bench:quality": "npm run dicts && tsx bench/run.ts --write-quality",
+    "bench:check": "npm run dicts && tsx bench/run.ts --check"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

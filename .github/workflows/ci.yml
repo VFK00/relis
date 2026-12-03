@@ -19,3 +19,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+
+  # Banc de fiabilité : la qualité mesurée des règles (packages/engine/src/rules/quality.ts) doit
+  # correspondre au corpus figé bench/corpus-ci. En local : npm run bench:check (npm run bench:quality
+  # pour régénérer le fichier après avoir modifié une règle).
+  fiabilite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run bench:check
