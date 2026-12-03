@@ -6,6 +6,7 @@
  */
 import type { Token } from '../text/tokenize.ts';
 import { startsWithVowelSound } from './fr-phonetics.ts';
+import { analysesOf, verbAgrees } from './morpho.ts';
 import { regexRule, words, type RegexPattern, type WordPattern } from './patterns.ts';
 import { adjacentWithSpace, lower, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
@@ -68,6 +69,12 @@ const IRREGULAR: Record<Person, Record<string, string[]>> = {
 /** Mots en -e/-es/-ent qui ne sont pas des verbes conjugués après un pronom (adverbes, mots outils). */
 const NOT_VERBS = new Set(['comme', 'entre', 'contre', 'même', 'mêmes', 'autre', 'autres', 'quelque', 'presque', 'ensemble', 'souvent', 'lentement', 'vraiment', 'seulement', 'notamment', 'pourtant', 'tellement', 'justement', 'exactement', 'évidemment', 'simplement', 'certes', 'jusque', 'puisque', 'lorsque']);
 
+/**
+ * Formes en -ent qui sont déjà des 3es personnes du singulier : venir et tenir (« il convient »,
+ * « il appartient »), mentir, sentir et leurs composés, se repentir.
+ */
+const THIRD_SINGULAR_ENT = /(?:[vt]ient|^(?:dé)?ment|^(?:re|con|pres|res)?sent|^repent)$/;
+
 /** Correction d'un verbe du 1er groupe mal conjugué (contrôlée par le dictionnaire). */
 function regularFix(verb: string, person: Person, isWord: (w: string) => boolean): string | null {
   if (NOT_VERBS.has(verb) || [...verb].length < 4) return null;
@@ -75,11 +82,12 @@ function regularFix(verb: string, person: Person, isWord: (w: string) => boolean
   const fromStem = (stem: string): string | null => (stem.endsWith('e') && isWord(stem) && isWord(stem + 'r') ? stem : null);
   if (person === '1s' || person === '3s') {
     if (verb.endsWith('es') && !verb.endsWith('ées')) return fromStem(verb.slice(0, -1));
-    if (verb.endsWith('ent') && [...verb].length >= 6) return fromStem(verb.slice(0, -2));
+    // « il convient », « il ment », « il sent », « il se repent » : déjà des 3e personnes du singulier.
+    if (verb.endsWith('ent') && [...verb].length >= 6 && !THIRD_SINGULAR_ENT.test(verb)) return fromStem(verb.slice(0, -2));
     return null;
   }
   if (person === '2s') {
-    if (verb.endsWith('ent') && [...verb].length >= 6) {
+    if (verb.endsWith('ent') && [...verb].length >= 6 && !THIRD_SINGULAR_ENT.test(verb)) {
       const stem = fromStem(verb.slice(0, -2));
       return stem ? stem + 's' : null;
     }
@@ -100,6 +108,8 @@ function regularFix(verb: string, person: Person, isWord: (w: string) => boolean
   }
   return null;
 }
+
+const PERSON_NUMBER: Record<Person, [1 | 2 | 3, 's' | 'p']> = { '1s': [1, 's'], '2s': [2, 's'], '3s': [3, 's'], '3p': [3, 'p'] };
 
 const PERSON_LABEL: Record<Person, string> = { '1s': 'je', '2s': 'tu', '3s': 'il, elle, on', '3p': 'ils, elles' };
 
@@ -136,6 +146,8 @@ export const subjectVerbAgreementRule: Rule = {
       const irregular = Object.hasOwn(IRREGULAR[person], v) ? IRREGULAR[person][v] : undefined;
       const replacements = irregular ?? (speller ? [regularFix(v, person, isWord)].filter((r): r is string => r !== null) : []);
       if (replacements.length === 0) continue;
+      // Le lexique connaît cette forme à cette personne (« il convient », « elle sent ») : pas de faute.
+      if (verbAgrees(ctx.lexicon, v, PERSON_NUMBER[person][0], PERSON_NUMBER[person][1])) continue;
       hits.push({
         offset: verb.start,
         length: verb.end - verb.start,
@@ -174,6 +186,8 @@ export const missingNeRule: Rule = {
       if (previous?.kind === 'word' && (CLITICS.has(p) || NEGATION_SUBJECTS.has(p) || PREPOSITIONS.has(p) || p === 'que' || p === "qu'")) continue;
       if ((s === 'ça' || s === 'cela') && previous?.kind === 'word') continue;
       if ((s === 'nous' || s === 'vous') && previous?.kind === 'word') continue;
+      // « ni elles à aucun piège » : « ni » porte déjà la négation.
+      if (p === 'ni') continue;
       let j = i + 1;
       while (j < tokens.length && j - i <= 3 && tokens[j]!.kind === 'word' && CLITICS.has(lower(tokens[j])) && joined(ctx, tokens[j - 1]!, tokens[j]!)) {
         if (lower(tokens[j]) === 'ne' || lower(tokens[j]) === "n'") break;
@@ -187,11 +201,14 @@ export const missingNeRule: Rule = {
       if (!joined(ctx, subject, first) || !joined(ctx, tokens[j - 1]!, verb) || !adjacentWithSpace(ctx, verb, negation)) continue;
       const v = lower(verb);
       if (NOT_A_VERB.has(v) || verb.text !== verb.text.toLowerCase() || verb.text.includes('-')) continue;
+      if (ctx.lexicon && !analysesOf(ctx.lexicon, verb.text).some((a) => a.pos === 'verb' || a.pos === 'auxiliary')) continue;
       const n = lower(negation);
       if (!NEGATIONS.has(n)) continue;
       const after = lower(tokens[j + 2]);
       // « pas mal de », « pas à pas » : pas une négation.
       if (n === 'pas' && (after === 'mal' || after === 'à')) continue;
+      // « comment il pourrait jamais sortir », « si tu as jamais fait » : « jamais » au sens de « un jour ».
+      if (n === 'jamais' && /\b(?:si|comment|plus|moins|sans|avant|que|qu|où|quand)\b[^.!?]*$/iu.test(ctx.text.slice(0, subject.start))) continue;
       let offset: number;
       let length: number;
       let replacement: string;
@@ -214,7 +231,8 @@ export const missingNeRule: Rule = {
         }),
         shortMessage: t({ fr: 'Négation', en: 'Negation' }, ctx.base),
         replacements: [withApostrophe(replacement, ctx.apostrophe)],
-        safe: true,
+        // Omission souvent voulue (dialogue, registre familier) : un clic, pas « Tout corriger ».
+        confident: false,
       });
     }
     return hits;
@@ -278,6 +296,11 @@ export const infinitiveRule: Rule = {
       // « pour » + participe adjectif (« pour fatigué qu'il soit ») : rare, mais on l'épargne avec « qu' » après.
       const after = lower(tokens[j + 1]);
       if (after === "qu'" || after === 'que') continue;
+      // « pour toujours délivrée. », « passait pour assuré, », « se sait condamné. » : attribut en fin de
+      // proposition ; « souhaite marquée par » : passif. Seuls les modaux gardent l'alerte.
+      const nextTok = tokens[j + 1];
+      const MODAL = /^(?:fa(?:ut|llait|udra|udrait)|d(?:oi|ev|evr)\p{L}*|p(?:eu|ouv|ourr)\p{L}*|v(?:eu|oul|oudr)\p{L}*|vais|va|vas|allons|allez|vont|allai[ts])$/u;
+      if (INFINITIVE_TRIGGERS.has(tr) && !MODAL.test(tr) && (!nextTok || nextTok.kind === 'punct' || after === 'par')) continue;
       hits.push({
         offset: word.start,
         length: word.end - word.start,
@@ -325,7 +348,9 @@ export const EXTRA_CONFUSIONS: WordPattern[] = [
     replacements: ['se'],
     message: { fr: 'Devant un verbe, le pronom réfléchi s’écrit « se » (« il se lève »).', en: 'Use the reflexive pronoun “se”.' },
     short: { fr: 'Confusion ce/se', en: 'ce/se' },
-    when: (_ctx, _m, before, after) => after?.kind === 'word' && !(before?.kind === 'word' && ['et', 'ou', 'à', 'de', 'pour', 'avec'].includes(lower(before))),
+    // « devant elle ce désir », « chez elle ce jour-là » : « elle » complément, « ce » déterminant.
+    when: (ctx, _m, before, after) => after?.kind === 'word' && !(before?.kind === 'word' && ['et', 'ou', 'à', 'de', 'pour', 'avec', 'en', 'sur', 'sous', 'chez', 'devant', 'derrière', 'contre', 'entre', 'vers', 'par', 'sans', 'malgré', 'après', 'avant', 'selon', 'envers', 'parmi', "d'"].includes(lower(before)))
+      && !/^\p{Lu}/u.test(after.text) && (!ctx.lexicon || analysesOf(ctx.lexicon, after.text).some((a) => a.pos === 'verb' || a.pos === 'auxiliary')),
   },
   {
     subId: 'SE_QUI',
@@ -428,6 +453,8 @@ export const EXTRA_CONFUSIONS: WordPattern[] = [
     message: { fr: 'Ici, c’est le verbe « voir » ; « voire » signifie « et même ».', en: 'Use the verb “voir”.' },
     short: { fr: 'Voir/voire', en: 'voir' },
     safe: true,
+    // « dans les années à venir voire à se pérenniser » : « voire » = « et même ».
+    when: (_ctx, _m, _before, after) => !(after?.kind === 'word' && ['à', 'au', 'aux', 'même', 'plus', 'moins', 'très', 'en', 'sur', 'dans', 'pour', 'de', 'des', 'du', 'carrément', 'parfois', 'jamais'].includes(lower(after))),
   },
   {
     subId: 'QUAND',
@@ -571,7 +598,7 @@ export const frenchTypographyRule = regexRule({
   issueType: 'typographical',
   languages: ['fr'],
   patterns: [
-    { subId: 'ETC', source: String.raw`etc(?:\s*\.{2,}|\s*…)`, replacements: ['etc.'], message: { fr: '« Etc. » s’écrit avec un seul point (jamais de points de suspension).', en: 'Write “etc.”.' }, short: { fr: 'Etc.', en: 'etc.' }, safe: true },
+    { subId: 'ETC', source: String.raw`etc(?:\s*\.{2,}|\s*…)`, replacements: ['etc.'], message: { fr: '« Etc. » s’écrit avec un seul point (jamais de points de suspension).', en: 'Write “etc.”.' }, short: { fr: 'Etc.', en: 'etc.' }, confident: false },
     { subId: 'ESPACE_UNITE', source: String.raw`(\p{N}+)(%|€)(?![0-9A-Fa-f]{2})`, replacements: [`$1${NBSP}$2`], message: { fr: 'En français, « % » et « € » sont précédés d’une espace insécable (« 10 % »).', en: 'Add a non-breaking space before % and €.' }, short: { fr: 'Espace', en: 'Space' }, safe: true },
     { subId: 'QU_EST_CE', source: String.raw`qu(['’])est\s+ce\s+(que|qui|qu['’])`, replacements: ['qu$1est-ce $2'], message: { fr: 'La tournure s’écrit « qu’est-ce que », avec un trait d’union.', en: 'Write “qu’est-ce que”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
     { subId: 'EST_CE', source: String.raw`(?<=^|[.!?…]\s+|(?:pourquoi|comment|quand|où|combien)\s+)([Ee])st\s+ce\s+(que|qu['’])`, replacements: ['$1st-ce $2'], message: { fr: 'La tournure interrogative s’écrit « est-ce que », avec un trait d’union.', en: 'Write “est-ce que”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
@@ -579,7 +606,7 @@ export const frenchTypographyRule = regexRule({
     { subId: 'AU_DESSUS', source: String.raw`(au|par|là)\s+(dessus|dessous)`, replacements: ['$1-$2'], message: { fr: 'Cette locution prend un trait d’union (« au-dessus », « par-dessous », « là-dessus »).', en: 'Hyphenate.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
     { subId: 'LA_HAUT', source: String.raw`là\s+haut`, replacements: ['là-haut'], message: { fr: '« Là-haut » prend un trait d’union.', en: 'Write “là-haut”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
     { subId: 'EN_DESSOUS', source: String.raw`en-(dessous|dessus)`, replacements: ['en $1'], message: { fr: '« En dessous » s’écrit sans trait d’union.', en: 'No hyphen in “en dessous”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
-    { subId: 'ENTRE_TEMPS', source: String.raw`entre\s+temps`, replacements: ['entre-temps'], message: { fr: '« Entre-temps » prend un trait d’union.', en: 'Write “entre-temps”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
+    { subId: 'ENTRE_TEMPS', source: String.raw`entre\s+temps`, replacements: ['entre-temps'], message: { fr: '« Entre-temps » prend un trait d’union.', en: 'Write “entre-temps”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, confident: false },
     { subId: 'RENDEZ_VOUS', source: String.raw`rendez\s+vous`, replacements: ['rendez-vous'], message: { fr: 'Le nom « rendez-vous » prend un trait d’union.', en: 'Write “rendez-vous”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
     { subId: 'APRES_MIDI', source: String.raw`(cet|l['’]|un|chaque|cette|les|des|bon|bonne)\s+après\s+midi`, replacements: ['$1 après-midi'], message: { fr: 'Le nom « après-midi » prend un trait d’union.', en: 'Write “après-midi”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
     { subId: 'ARC_EN_CIEL', source: String.raw`arcs?\s+en\s+ciel`, replacements: ['arc-en-ciel'], message: { fr: '« Arc-en-ciel » prend deux traits d’union.', en: 'Write “arc-en-ciel”.' }, short: { fr: 'Trait d’union', en: 'Hyphen' }, safe: true },
@@ -622,6 +649,8 @@ export const languageCaseRule: Rule = {
       // « en Français », « parler Anglais », « traduit de l'Espagnol », « cours d'Allemand ».
       const languageContext = b === 'en' || /^(?:parl\p{L}*|apprend\p{L}*|appris|étudi\p{L}*|tradu\p{L}*|comprend\p{L}*|écri\p{L}*)$/u.test(b) || ((b === "l'" || b === "d'") && ['cours', 'traduit', 'traduite', 'professeur', 'prof', 'leçon', 'examen', 'niveau', 'du'].includes(lower(tokens[i - 2])));
       if (!languageContext || !joined(ctx, before, token)) continue;
+      // « en Corse » : l'île, pas la langue.
+      if (b === 'en' && lower(token) === 'corse') continue;
       hits.push({
         offset: token.start,
         length: token.end - token.start,

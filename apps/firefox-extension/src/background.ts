@@ -3,7 +3,7 @@
  * Les content scripts lui envoient le texte d'un champ ; il interroge le serveur /v2/check
  * configuré (hors CSP de la page) ou, en secours, le moteur intégré.
  */
-import { Engine, MemoryCache, type CheckOptions, type DictionaryId } from '@relis/engine';
+import { Engine, MemoryCache, type CheckOptions, type ResourceId } from '@relis/engine';
 import type { EngineWorkerRequest, EngineWorkerResponse } from './engine.worker.ts';
 import { CheckError, checkRemote, fetchLanguages, filterPersonalDictionary, type CheckResponse } from '@relis/engine/client';
 import type { CheckReply, RequestMessage, StatusReply, TestReply, Via } from './shared/messages.ts';
@@ -23,7 +23,7 @@ function engine(): Engine {
     // Cache réduit dans le navigateur (1 000 segments) : le serveur garde 5 000.
     cache: new MemoryCache({ maxEntries: 1000 }),
     dictionaries: {
-      async load(id: DictionaryId) {
+      async load(id: ResourceId) {
         const response = await fetch(browser.runtime.getURL(`dicts/${id}.txt`));
         if (!response.ok) throw new Error(`Dictionnaire ${id} absent du paquet`);
         return response.text();

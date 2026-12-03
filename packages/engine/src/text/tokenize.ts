@@ -121,7 +121,9 @@ function isTerminal(tokens: Token[], i: number): boolean {
     if (previous && previous.kind === 'word') {
       const lower = previous.text.toLowerCase();
       const isInitial = previous.text.length === 1 && previous.text !== previous.text.toLowerCase();
-      if (ABBREVIATIONS.has(lower) || isInitial) {
+      // Abréviation à points internes : « i.e. », « e.g. », « p.ex. ».
+      const dotted = previous.text.length <= 2 && tokens[i - 2]?.text === '.' && tokens[i - 3]?.kind === 'word' && tokens[i - 3]!.text.length <= 2;
+      if (ABBREVIATIONS.has(lower) || isInitial || dotted) {
         // « etc. » peut finir une phrase si la suivante commence par une majuscule.
         return lower === 'etc' && startsUppercase(nextNonSpace(tokens, i + 1)) && nextNonSpace(tokens, i + 1) !== undefined;
       }

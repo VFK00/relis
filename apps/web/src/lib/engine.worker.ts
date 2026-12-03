@@ -3,7 +3,7 @@
  * Moteur local : le même moteur que l'API, exécuté dans un Web Worker (mode dégradé hors
  * ligne, ou par choix). Les dictionnaires sont téléchargés à la demande depuis `dicts/`.
  */
-import { Engine, MemoryCache, EngineError, type CheckOptions, type DictionaryId } from '@relis/engine';
+import { Engine, MemoryCache, EngineError, type CheckOptions, type ResourceId } from '@relis/engine';
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -29,7 +29,7 @@ const engine = new Engine({
     // Cache réduit dans le navigateur (1 000 segments) : le serveur garde 5 000.
     cache: new MemoryCache({ maxEntries: 1000 }),
   dictionaries: {
-    async load(id: DictionaryId) {
+    async load(id: ResourceId) {
       loading.add(id);
       post({ type: 'status', loading: id });
       try {

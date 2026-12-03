@@ -2,7 +2,7 @@
  * Web Worker du moteur intégré : l'analyse locale (chargement du dictionnaire ≈ 300 ms, règles)
  * ne bloque jamais le script d'arrière-plan, qui reste disponible pour les autres onglets.
  */
-import { Engine, MemoryCache, EngineError, type CheckOptions, type DictionaryId } from '@relis/engine';
+import { Engine, MemoryCache, EngineError, type CheckOptions, type ResourceId } from '@relis/engine';
 
 export type EngineWorkerRequest =
   | { type: 'init'; dictionaryBase: string }
@@ -22,7 +22,7 @@ const engine = new Engine({
     // Cache réduit dans le navigateur (1 000 segments) : le serveur garde 5 000.
     cache: new MemoryCache({ maxEntries: 1000 }),
   dictionaries: {
-    async load(id: DictionaryId) {
+    async load(id: ResourceId) {
       const response = await fetch(new URL(`${id}.txt`, dictionaryBase).href);
       if (!response.ok) throw new Error(`Dictionnaire ${id} absent du paquet`);
       return response.text();

@@ -204,6 +204,20 @@ async function main() {
   }
   manifest.formatVersion = FORMAT_VERSION;
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+  copyLexicon();
+}
+
+/**
+ * Lexique morphologique français (Grammalecte, MPL-2.0) : versionné dans lexicon/ (généré par
+ * scripts/build-lexicon.mjs), copié ici pour que l'éditeur et l'extension le publient sous dicts/.
+ */
+function copyLexicon() {
+  const lexiconDir = path.resolve(here, '..', 'lexicon');
+  for (const file of ['fr-lexicon.txt', 'LICENSE-fr-lexicon.txt']) {
+    const source = path.join(lexiconDir, file);
+    if (fs.existsSync(source)) fs.copyFileSync(source, path.join(outDir, file));
+    else console.warn(`[dicts] ${path.relative(path.resolve(here, '..'), source)} absent : lancez scripts/build-lexicon.mjs`);
+  }
 }
 
 main().catch((error) => {

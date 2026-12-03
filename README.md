@@ -370,4 +370,5 @@ Avant de proposer une modification : `npm test`, `npm run typecheck` et, si l'ex
 ## 15. Licences
 
 - **Dictionnaires** : français MPL-2.0, anglais (SCOWL, licence permissive), espagnol LGPL/MPL, allemand GPL-2.0/3.0. `npm run dicts` copie leurs textes dans `packages/engine/dictionaries/LICENSE-*.txt`, et ils sont distribués avec l'éditeur et l'extension (`dicts/LICENSE-*.txt`). Vérifiez-les avant toute redistribution, en particulier l'allemand (GPL).
+- **Lexique morphologique français** (`packages/engine/lexicon/fr-lexicon.txt`, versionné, régénérable par `node packages/engine/scripts/build-lexicon.mjs`) : dérivé du lexique Grammalecte v7.7 (© Olivier R., <https://grammalecte.net/>), ces données restent sous MPL-2.0 (`LICENSE-fr-lexicon.txt`, copié dans `dicts/` avec l'éditeur et l'extension) ; le code qui les lit reste sous MIT.
 - **Code de Relis** : licence MIT (voir [`LICENSE`](LICENSE)). Elle couvre le code du dépôt, pas les dictionnaires, qui gardent leurs propres licences ci-dessus.

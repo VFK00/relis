@@ -1,4 +1,5 @@
 import type { BaseLanguage, LanguageDef } from '../languages.ts';
+import type { Lexicon } from '../lexicon/lexicon.ts';
 import type { SpellChecker, SuggestionBudget } from '../spell/speller.ts';
 import type { Sentence, Token } from '../text/tokenize.ts';
 import type { CategoryId, IssueType, Level } from '../types.ts';
@@ -15,6 +16,14 @@ export interface RuleContext {
   base: BaseLanguage;
   level: Level;
   speller: SpellChecker | null;
+  /** Lexique morphologique (français) : nature, genre, nombre, personne des mots. Absent s'il n'a pas pu être chargé. */
+  lexicon: Lexicon | null;
+  /** Français : correcteur anglais, pour reconnaître les mots anglais (absent s'il n'est pas chargé). */
+  foreignSpeller?: SpellChecker | null;
+  /** Noms propres du document (mots à majuscule vus en milieu de phrase), présents dans ce segment. */
+  names?: ReadonlySet<string>;
+  /** Parmi `names`, ceux vus au moins deux fois en milieu de phrase dans le document. */
+  recurringNames?: ReadonlySet<string>;
   /** Le paragraphe précédent finit par « , ; : » (la phrase continue sur cette ligne). */
   continuesPreviousLine: boolean;
   /** Apostrophe la plus utilisée dans le texte (pour des suggestions cohérentes). */
@@ -31,7 +40,7 @@ export interface RuleHit {
   replacements: string[];
   subId?: string;
   safe?: boolean;
-  /** La première suggestion est très probablement la bonne (voir Match.confident). */
+  /** La première suggestion est très probablement la bonne (voir Match.confident) ; `false` : demander un clic. */
   confident?: boolean;
 }
 

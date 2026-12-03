@@ -2,6 +2,8 @@ import { EngineError, type CategoryId, type LanguageInfo } from './types.ts';
 
 export type BaseLanguage = 'fr' | 'en' | 'es' | 'de';
 export type DictionaryId = 'fr' | 'en-US' | 'en-GB' | 'es' | 'de';
+/** Fichiers chargés par un DictionaryProvider : dictionnaires orthographiques et lexique morphologique. */
+export type ResourceId = DictionaryId | 'fr-lexicon';
 
 export interface LanguageDef {
   /** Code long renvoyé par l'API (`fr-FR`, `en-US`, `de`…). */

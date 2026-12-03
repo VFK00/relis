@@ -25,7 +25,7 @@ function EnginePill({ status, settings, loadingDictionary, onClick }: { status: 
   let detail = '';
   let Icon = settings.mode === 'local' ? IconChip : IconServer;
   if (loadingDictionary) {
-    label = `Chargement du dictionnaire (${loadingDictionary})…`;
+    label = loadingDictionary === 'fr-lexicon' ? 'Chargement du lexique (fr)…' : `Chargement du dictionnaire (${loadingDictionary})…`;
     Icon = IconChip;
   } else if (status.kind === 'checking') {
     label = 'Analyse…';
