@@ -228,6 +228,35 @@ export const homophoneRule: Rule = {
       }
       return false;
     };
+    const fixedPhrase = (i: number): boolean => {
+      const p = lower(word(i - 1));
+      const before = lower(word(i - 2));
+      return (p === 'rapport' && before === 'par') || p === 'quant' || p === "jusqu'" || (p === 'tour' && lower(word(i + 1)) === 'tour');
+    };
+    /**
+     * Un verbe conjugué sans autre lecture précède « a » (index i) dans la même proposition, ou un
+     * participe l'ouvre (« Né a Nancy ») : « a » ne peut pas être un second verbe.
+     */
+    const clauseHasVerb = (i: number): boolean => {
+      if (!['la', "l'", 'un', 'une', 'ce', 'cette', 'quoi', 'peine', 'titre', 'ne', 'moins', 'partir', 'côté', 'travers', 'nouveau', 'cause', 'compter', 'plus', 'propos'].includes(lower(word(i + 1))) && !capitalized(tokens[i + 1] ?? tokens[i]!)) return false;
+      for (let j = i - 1; j >= 0 && i - j <= 8; j--) {
+        const tok = tokens[j]!;
+        if (tok.kind !== 'word') return false;
+        const w = lower(tok);
+        if (CLAUSE_BREAK.has(w) || ['comment', 'pourquoi', 'combien', 'lequel', 'laquelle', 'quel', 'quelle', 'ce', 'et', 'ou', "qu'"].includes(w)) return false;
+        const an = of(tok);
+        if (!an.length) continue;
+        if ((j === 0 || tokens[j - 1]!.kind === 'punct') && j === i - 1 && an.every(pastParticiple)) return true;
+        // « vit » est aussi un nom rarissime : les lectures de fréquence négligeable ne comptent pas.
+        const usual = an.filter((a) => (a.frequency ?? 0) >= Math.max(...an.map((x) => x.frequency ?? 0)) - 2);
+        if (usual.every((a) => isVerb(a) && FINITE.has(a.mood ?? ''))) {
+          if (SUBJECT_CLITICS.has(w)) return false;
+          // « Celui qui sait a la solution » : verbe d'une relative, « a » peut être le verbe principal.
+          return !tokens.slice(Math.max(0, j - 6), j).some((x) => x.kind === 'word' && ['qui', 'que', "qu'", 'dont', 'où'].includes(lower(x)));
+        }
+      }
+      return false;
+    };
     const finiteWithin = (from: number, span: number) => {
       for (let j = from; j < tokens.length && j < from + span; j++) {
         const tok = tokens[j]!;
@@ -327,7 +356,8 @@ export const homophoneRule: Rule = {
         }
       }
 
-      if (capitalized(next) && !initial.has(next)) continue;
+      // « Né a Nancy », « vit a Seattle » : devant un nom propre, seul « a » est examiné.
+      if (capitalized(next) && !initial.has(next) && !(cur.text === 'a' && clauseHasVerb(i))) continue;
 
       // « ça mère », « ça haute sainteté » → « sa ».
       if (key === 'ça' && p !== 'comme' && nextAnalyses.length > 0) {
@@ -499,6 +529,10 @@ export const homophoneRule: Rule = {
         } else if (cur.text === 'a' && !subject && ['la', "l'"].includes(n) && A_LOCUTION_NOUNS.has(lower(word(i + 2))) && ['de', 'du', 'des', "d'"].includes(lower(word(i + 3)))) {
           // « a la suite de », « a l'issue des », « a l'échelle de » : locution prépositive → « à ».
           found.push({ token: cur, replacement: 'à', subId: 'A_SANS_SUJET', ...A_GRAVE_TEXT, confident: false });
+        } else if (cur.text === 'a' && prev && !subject && !nextAnalyses.some(pastParticiple) && (fixedPhrase(i) || clauseHasVerb(i))) {
+          // « Il vit actuellement a Seattle », « Né a Nancy », « par rapport a » : la proposition a déjà
+          // son verbe, ou la locution n'admet que « à ».
+          found.push({ token: cur, replacement: 'à', subId: 'A_PROPOSITION', ...A_GRAVE_TEXT, confident: false });
         } else if (cur.text === 'a' && prev && !subject && !nextAnalyses.some(pastParticiple) && (!nextAnalyses.some((a) => a.pos === 'adverb') || nextAnalyses.some((a) => a.pos === 'determiner') || (nextAnalyses.every((a) => a.pos === 'adverb') && of(word(i + 2)).some(infinitive))) && !(nextAnalyses.length === 0 && ctx.foreignSpeller?.isCorrect(next.text)) && (withoutSubject(i) || governsA(prev))) {
           // « Je suis a cheval », « aboutissant a une », « comme a Fongueusemare », « 16,1 a Paris »,
           // « des élèves a l'allemand » : rien avant « a » ne peut être son sujet → « à ».

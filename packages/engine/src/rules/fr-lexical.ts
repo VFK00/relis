@@ -33,7 +33,7 @@ const SKIPPABLE = new Set([
   'tout', 'très', 'beaucoup', 'vraiment', 'me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', 'les', "l'", 'lui', 'leur', 'y', 'en', 'nous', 'vous', 'ne', "n'",
 ]);
 /** Noms sans déterminant après avoir/être (« avoir affaire », « c'est peine perdue »). */
-const IDIOM_NOUNS = new Set(['affaire', 'envie', 'confiance', 'force', 'peine', 'chose', 'cause', 'contrôle', 'escalade', 'besoin', 'faim', 'soif', 'peur', 'honte', 'raison', 'tort', 'lieu', 'droit', 'part', 'accès', 'recours', 'trait', 'mal', 'froid', 'chaud', 'crâne', 'charge', 'garde', 'vue', 'rapport', 'suite', 'cours', 'mesure', 'preuve', 'règle', 'coutume', 'mode', 'question', 'fête', 'grâce', 'pitié', 'hâte', 'tendance', 'dispense', 'urgence', 'conscience', 'connaissance', 'intérêt', 'priorité', 'obligation', 'vocation']);
+const IDIOM_NOUNS = new Set(['affaire', 'envie', 'confiance', 'force', 'peine', 'chose', 'cause', 'contrôle', 'escalade', 'besoin', 'faim', 'soif', 'peur', 'honte', 'raison', 'tort', 'lieu', 'droit', 'part', 'accès', 'recours', 'trait', 'mal', 'froid', 'chaud', 'crâne', 'charge', 'garde', 'vue', 'titre', 'rapport', 'suite', 'cours', 'mesure', 'preuve', 'règle', 'coutume', 'mode', 'question', 'fête', 'grâce', 'pitié', 'hâte', 'tendance', 'dispense', 'urgence', 'conscience', 'connaissance', 'intérêt', 'priorité', 'obligation', 'vocation']);
 const DETERMINERS = new Set(['les', 'des', 'un', 'une', 'le', 'la', "l'", 'ces', 'ses', 'mes', 'tes', 'nos', 'vos', 'leurs', 'aux', 'du', 'au']);
 
 const LETTERS = [...'abcdefghijklmnopqrstuvwxyzéèêëàâîïôûùüç'];

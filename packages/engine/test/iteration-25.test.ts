@@ -25,3 +25,19 @@ describe('« Tout corriger » : a/à, on/ont, son/sont', () => {
     }
   });
 });
+
+describe('a → à quand la proposition a déjà son verbe', () => {
+  it('propose « à », à un clic', async () => {
+    for (const text of ['Il vit actuellement a Seattle.', 'Né a Nancy, il est parti.', 'Par rapport a l’année passée, rien.']) {
+      const [match] = byRule(await check(text), 'FR_HOMOPHONES');
+      expect(match?.replacements[0]?.value).toBe('à');
+      expect(match?.confident).toBe(false);
+    }
+  });
+
+  it('se tait quand « a » peut être le verbe principal', async () => {
+    for (const text of ['Celui qui sait a la solution.', 'Ce que tu dis a du sens.', 'Voici comment Paul a la solution.']) {
+      expect(byRule(await check(text), 'FR_HOMOPHONES')).toEqual([]);
+    }
+  });
+});
