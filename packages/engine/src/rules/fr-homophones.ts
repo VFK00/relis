@@ -140,6 +140,26 @@ export const homophoneRule: Rule = {
       if (of(word(j + 1)).some((a) => a.pos === 'noun') && !of(word(j + 1)).some((a) => a.pos === 'preposition' || isVerb(a))) return false;
       return noVerbUntilBreak(j + 1);
     };
+    /** « et pleinement mobilisé », « et ensuite versée » : derrière un adverbe, la lecture nominale tombe. */
+    const adverbThenAttribute = (i: number): boolean => {
+      const adverb = word(i + 1);
+      const w = lower(adverb);
+      if (!adverb || !(/ment$/u.test(w) && of(adverb).some((a) => a.pos === 'adverb') || ['également', 'ensuite', 'aussi', 'désormais', 'déjà', 'très', 'donc', 'toujours', 'encore'].includes(w))) return false;
+      const an = of(word(i + 2));
+      if (!an.some((a) => pastParticiple(a) || a.pos === 'adjective') || an.some((a) => a.number === 'p')) return false;
+      return noVerbUntilBreak(i + 3);
+    };
+    /** « Arendonk et une commune de Belgique » : nom propre seul en tête, puis un groupe au singulier. */
+    const properSubject = (i: number): boolean => {
+      const first = word(i - 1);
+      if (!first || !initial.has(first) || !capitalized(first) || of(first).some((a) => a.pos !== 'proper-noun')) return false;
+      const det = lower(word(i + 1));
+      const noun = of(word(i + 2));
+      if (!['un', 'une'].includes(det) || !noun.some((a) => a.pos === 'noun' && a.number !== 'p')) return false;
+      const sentence = sentenceOf(tokens[i]!);
+      if (!sentence || !/\.\s*$/u.test(ctx.text.slice(sentence.start, sentence.end))) return false;
+      return !tokens.some((tok, j) => j > i && tok.start < sentence.end && tok.kind === 'word' && possibleVerb(tok) && !of(tok).some((a) => a.pos === 'noun' || a.pos === 'adjective' || a.pos === 'preposition') && !tokens.slice(i, j).some((x) => ['qui', 'que', "qu'", 'dont', 'où'].includes(lower(x))));
+    };
     const noVerbUntilBreak = (from: number): boolean => {
       for (let k = from; k < tokens.length && k < from + 12; k++) {
         const tok = tokens[k]!;
@@ -621,7 +641,12 @@ export const homophoneRule: Rule = {
         const coordinated = of(prev).some((a) => a.pos === 'adjective' || pastParticiple(a) || a.pos === 'adverb');
         if (attribute && !coordinated && clauseWithoutVerb(i)) {
           found.push({ token: cur, replacement: preserveCase(cur.text, 'est'), subId: 'ET_EST_PHRASE', ...ET_EST_TEXT, confident: false });
-        } else if (!coordinated && subjectClause(i) && predicateAfterEt(i)) {
+        } else if (
+          properSubject(i) ||
+          (!coordinated && subjectClause(i) && (predicateAfterEt(i) || adverbThenAttribute(i))) ||
+          // « des pays voisins et également préoccupante » : pluriel puis singulier, pas une coordination.
+          (of(prev).length > 0 && of(prev).every((a) => a.number === 'p') && subjectClause(i) && adverbThenAttribute(i))
+        ) {
           // « La mission et en cours », « Le Gouvernement et attentif à… », « Cette modalité et plébiscitée » :
           // sujet singulier en tête de proposition sans verbe, puis attribut ou participe → « est ».
           found.push({ token: cur, replacement: preserveCase(cur.text, 'est'), subId: 'ET_EST_PHRASE', ...ET_EST_TEXT, confident: false });

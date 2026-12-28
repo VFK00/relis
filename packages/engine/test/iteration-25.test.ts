@@ -41,3 +41,23 @@ describe('a → à quand la proposition a déjà son verbe', () => {
     }
   });
 });
+
+describe('et → est : attribut derrière un adverbe, sujet nom propre', () => {
+  it('propose « est », à un clic', async () => {
+    for (const text of [
+      'Le Ministre des Comptes publics et pleinement mobilisé pour agir.',
+      'La réaction des pays voisins et également préoccupante.',
+      'Arendonk et une commune de Belgique.',
+    ]) {
+      const [match] = byRule(await check(text), 'FR_HOMOPHONES');
+      expect(match?.replacements[0]?.value).toBe('est');
+      expect(match?.confident).toBe(false);
+    }
+  });
+
+  it('laisse les coordinations', async () => {
+    for (const text of ['Un homme et une femme.', 'Paris et une belle ville.', 'La France et également la Belgique ont signé.']) {
+      expect(byRule(await check(text), 'FR_HOMOPHONES')).toEqual([]);
+    }
+  });
+});
