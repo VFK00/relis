@@ -521,7 +521,9 @@ async function moreChecks() {
     }
     const text = (html) => html.replace(/<[^>]+>/g, '');
     const fixedText = text(fixedHtml);
-    const fixOk = Boolean(label) && /chevaux/.test(fixedText) && /beaucoup /.test(fixedText) && !/[a-zé](?:a la|bien)/.test(fixedText) && /<i>|<u>|<b>/.test(fixedHtml);
+    // « Tout corriger » n'applique que les corrections sûres (« sa va » → « ça va ») ; les fautes de
+    // frappe (« chevals », « beaucoups ») restent signalées, corrigées en un clic.
+    const fixOk = Boolean(label) && /ça va/.test(fixedText) && /chevals/.test(fixedText) && /<i>|<u>|<b>/.test(fixedHtml);
     const undoOk = text(restoredHtml) === text(originalHtml);
     expect('Éditeur riche mis en forme : correction unitaire', singleOk, single.slice(0, 90));
     expect('Éditeur riche mis en forme : Tout corriger puis Annuler', fixOk && undoOk, `${label} → « ${fixedText.slice(0, 110)} » ; Annuler rend le texte d'origine : ${undoOk}`);
@@ -579,8 +581,9 @@ async function moreChecks() {
         if (toast) await realClick(`document.querySelector('.relis-toast .relis-btn-ghost')`);
         await sleep(500);
         const restored = await evaluate(`${ta}.value`);
-        // « aller » a 4 suggestions (allé, allée…) : à vérifier à la main, pas corrigé d'office.
-        ok = !/fôte/.test(fixed) && /faute/.test(fixed) && /suis aller/.test(fixed) && Boolean(toast) && restored === original;
+        // « Tout corriger » : corrections sûres seulement (« Sa va » → « Ça va ») ; « aller » (plusieurs
+        // suggestions) et la faute de frappe « fôte » restent à corriger d'un clic.
+        ok = /Ça va/.test(fixed) && /fôte/.test(fixed) && /suis aller/.test(fixed) && Boolean(toast) && restored === original;
         detail = `${label} → « ${fixed.slice(0, 70)}… » ; ${toast ?? 'pas de confirmation'} ; Annuler rend le texte d'origine : ${restored === original}`;
       }
     }

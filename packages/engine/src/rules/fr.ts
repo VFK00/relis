@@ -2,6 +2,11 @@ import { STOPWORD_SETS } from '../data/stopwords.ts';
 import { FRENCH_GRAMMAR_RULES } from './fr-grammar.ts';
 import type { Token } from '../text/tokenize.ts';
 import { sentenceInitialWords } from './spelling.ts';
+import { H_ASPIRE, startsWithVowelSound } from './fr-phonetics.ts';
+import { EXTRA_CONFUSIONS, FRENCH_EXTRA_RULES } from './fr-extra.ts';
+import { homophoneRule } from './fr-homophones.ts';
+import { lexicalAgreementRule } from './fr-lexical.ts';
+import { analysesOf } from './morpho.ts';
 import { regexRule, wordPatternRule, words, type RegexPattern, type WordPattern } from './patterns.ts';
 import { adjacentWithSpace, lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
@@ -45,6 +50,8 @@ export const frenchWhitespaceRule: Rule = {
             replacements: [space + value + (glued ? ' ' : '')],
             subId: 'MISSING',
             safe: true,
+            // « Yahoo! News », « Go! » : nom de marque possible, un clic.
+            ...(value === '!' && previous.kind === 'word' && /^\p{Lu}/u.test(previous.text) && next && next.kind !== 'newline' ? { confident: false } : {}),
           });
           continue;
         }
@@ -102,25 +109,46 @@ const ELIDABLE: Record<string, string> = {
   si: 's',
 };
 
-/** Mots commençant par un h aspiré (pas d'élision) - formes courantes. */
-const H_ASPIRE = new Set(
-  (
-    'hache haches hacher haché haie haies haillon haillons haine haïr hais hait haïssent hall halle halles halte haltes hamac hamacs hameau hameaux ' +
-    'hamster hamsters hanche hanches handball handicap handicaps handicapé handicapée handicapés hangar hangars hanter hanté hantise harcèlement ' +
-    'harceler hardi hardie hardiesse hareng harengs haricot haricots harnais harpe harpes harpon hasard hasards hâte hâter hausse hausses ' +
-    'hausser haut haute hautes hauts hauteur hauteurs havre hennir hérisson hérissons hernie héron héros hêtre hêtres heurt heurter heurts ' +
-    'hibou hiboux hic hiérarchie hiérarchies hippie hippies hisser hobby hobbies hocher hockey hollandais hollandaise homard homards honte ' +
-    'honteux honteuse hoquet horde hors hotte houle housse houx hublot huée huer huit huitième huitièmes hurlement hurler hutte hyène'
-  ).split(' '),
-);
-const NO_ELISION = new Set(['onze', 'onzième', 'oui', 'ouistiti', 'ouate', 'uhlan', 'ululement', 'yacht', 'yaourt', 'yoga', 'yeux', 'un', 'une']);
+/** Conjonctions qui ne s'élident que devant il(s), elle(s), on, en, un(e), ainsi (« puisque après »). */
+const LIMITED_ELISION = new Set(['lorsque', 'puisque', 'quoique']);
+const LIMITED_ELISION_NEXT = new Set(['il', 'ils', 'elle', 'elles', 'on', 'en', 'un', 'une', 'ainsi']);
+const ROMAN_ORDINAL = /^[IVXLCDM]+(?:e|er|re|ème|eme)?$/;
+const QUANTITY_AFTER_UN = new Set(['à', 'ou', 'et']);
 
-function startsWithVowelSound(word: string): boolean {
-  const w = word.toLowerCase().replace(/’/g, "'");
-  if (w === 'y') return true;
-  if (NO_ELISION.has(w)) return false;
-  if (/^h/.test(w)) return !H_ASPIRE.has(w);
-  return /^[aeiouàâäéèêëîïôöùûüœæ]/.test(w);
+/**
+ * Cas où l'élision ne s'impose pas ou ne se prononce pas : « le IIe siècle », « puisque après »,
+ * « de un à trois » (mais « plus d’un million »), « que où », mot étranger (« la United States… », « de heavy metal ») ou
+ * pronom suivi d'un mot qui ne peut pas être son verbe (« Take on me avec », « Dis le encore »).
+ */
+function elisionExpected(ctx: RuleContext, key: string, a: Token, b: Token, initial: Set<Token>): boolean {
+  const next = lower(b);
+  if (ROMAN_ORDINAL.test(b.text)) return false;
+  // « Bite Me est », « La eBox », « de Ac. » : titre étranger, marque, abréviation.
+  if (/^\p{Lu}/u.test(a.text) && !initial.has(a)) return false;
+  if (/\p{Ll}\p{Lu}/u.test(b.text) || (/^\p{Lu}/u.test(b.text) && [...b.text].length <= 2)) return false;
+  if (LIMITED_ELISION.has(key) && !LIMITED_ELISION_NEXT.has(next)) return false;
+  if (key === 'que' && next === 'où') return false;
+  // « parce que et parce qu'est-ce… », « que ou » : coordination, pas d'élision.
+  if ((key === 'que' || key === 'parce que') && (next === 'et' || next === 'ou')) return false;
+  if (key === 'de' && next === 'un') {
+    const after = ctx.significant[ctx.significant.indexOf(b) + 1];
+    if (after && (after.kind === 'number' || QUANTITY_AFTER_UN.has(lower(after)))) return false;
+  }
+  if (!ctx.lexicon) return true;
+  // Forme à trait d'union (« est-ce », « éperonnait-elle ») : le premier élément porte l'analyse.
+  let analyses = analysesOf(ctx.lexicon, b.text);
+  if (analyses.length === 0 && b.text.includes('-')) analyses = analysesOf(ctx.lexicon, b.text.split('-')[0]!);
+  // Mot inconnu du lexique français (« de ovocné knedliky », « de Urolak ») : mot ou nom étranger.
+  if (analyses.length === 0) return false;
+  // Nom commun à majuscule en milieu de phrase (« réimpressions de Album ») : titre, on ne sait pas.
+  if (/^\p{Lu}/u.test(b.text) && !initial.has(b) && !analyses.some((x) => x.pos === 'proper-noun')) return false;
+  if (key === 'me' || key === 'te' || key === 'se') {
+    return next === 'y' || next === 'en' || analyses.some((a) => a.pos === 'verb' || a.pos === 'auxiliary');
+  }
+  if (key === 'le' || key === 'la') {
+    return analyses.some((a) => ['noun', 'proper-noun', 'adjective', 'verb', 'auxiliary', 'numeral'].includes(a.pos));
+  }
+  return true;
 }
 
 export const elisionRule: Rule = {
@@ -132,6 +160,7 @@ export const elisionRule: Rule = {
   check(ctx) {
     const hits: RuleHit[] = [];
     const tokens = ctx.significant;
+    const initial = sentenceInitialWords(ctx);
     for (let i = 0; i + 1 < tokens.length; i++) {
       const a = tokens[i]!;
       const b = tokens[i + 1]!;
@@ -141,9 +170,26 @@ export const elisionRule: Rule = {
       if (!elided || !adjacentWithSpace(ctx, a, b)) continue;
       const next = lower(b);
       if (!startsWithVowelSound(next)) continue;
+      // Sigle ou lettre isolée (« le Y-1 », « de HIP 12961 ») et nom propre en H (« de Hollande »,
+      // « La Haye », « de Hardy ») : h aspiré ou usage variable, on ne sait pas trancher.
+      // « y » et « a » (« n'y », « m'a ») restent élidables, sauf après l'article (« le a », lettre).
+      const single = [...b.text].length === 1;
+      if (single && (key === 'le' || key === 'la' || !['y', 'a'].includes(b.text))) continue;
+      if (!single && b.text === b.text.toUpperCase() && b.text !== b.text.toLowerCase()) continue;
+      if (/^\p{Lu}/u.test(b.text) && /^h/i.test(b.text)) continue;
       if (key === 'si' && next !== 'il' && next !== 'ils') continue;
       if (key === 'ce' && !['est', 'était', 'étaient', 'eût', 'eut'].includes(next)) continue;
       if ((key === 'le' || key === 'la') && (next === 'un' || next === 'une')) continue;
+      // « le ou les jurys », « la ou les pièces » : déterminants coordonnés, pas d'élision.
+      if ((key === 'le' || key === 'la') && (next === 'ou' || next === 'et')) continue;
+      // « la e-lettre », « le e-commerce » : lettre épelée.
+      if (/^\p{L}-/u.test(b.text)) continue;
+      // Mot suivant inconnu (« Je ense », faute pour « pense ») : l'élision serait fausse. La faute
+      // d'orthographe est signalée ; une fois corrigée, l'élision le sera à son tour si elle s'impose.
+      if (ctx.speller && !ctx.speller.isCorrect(b.text)) continue;
+      // h aspiré reconnu par le lemme (« la haïssait » : haïr, « se hâler » : hâler).
+      if (/^h/u.test(next) && ctx.lexicon && analysesOf(ctx.lexicon, next).some((x) => H_ASPIRE.has(x.lemma))) continue;
+      if (!elisionExpected(ctx, key, a, b, initial)) continue;
       const replacement = preserveCase(a.text, elided) + ctx.apostrophe + b.text;
       hits.push({
         offset: a.start,
@@ -171,7 +217,11 @@ const NOT_NOUNS = new Set([
   'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'cent', 'mille', 'autre', 'même',
   'uns', 'unes', 'non', 'sans', 'avant', 'après', 'pendant', 'dont', 'que', 'qui', 'quoi', 'prend', 'apprend', 'comprend', 'rend', 'vend', 'attend',
   'entend', 'perd', 'mord', 'fait', 'dit', 'met', 'bat', 'sait', 'connaît', 'connait', 'est', 'suis', 'était', 'sera', 'ont', 'avait', 'aura', 'veut', 'peut',
+  // Participes présents (« certains ayant », « plusieurs étant »), mots invariables ou pluriels latins.
+  'ayant', 'étant', 'super', 'bio', 'people', 'minima', 'maxima', 'optima', 'extrema', 'desiderata', 'errata', 'média', 'standard',
 ]);
+/** Ordinaux coordonnés : « aux première et deuxième conférences », « les XVIe et XVIIe siècles ». */
+const ORDINAL = /^(?:premier|première|second|seconde|dernier|dernière|\p{L}+ième)$/u;
 
 function pluralCandidates(word: string): string[] {
   if (/al$/.test(word)) return [word.slice(0, -2) + 'aux', word + 's'];
@@ -200,11 +250,46 @@ export const pluralAgreementRule: Rule = {
       const n = noun.text;
       if (n !== n.toLowerCase() || [...n].length < 3 || /[sxz]$/.test(n) || NOT_NOUNS.has(n) || STOPWORD_SETS.fr.has(n) || n.includes('-')) continue;
       const previous = tokens[i - 1];
-      // « je les mange », « Marie les prend » : « les » pronom devant un verbe.
-      if (d === 'les' && previous?.kind === 'word' && (SUBJECTS.has(lower(previous)) || /^\p{Lu}/u.test(previous.text))) continue;
+      // « je les mange », « Marie les prend », « en les obligeant » : « les » pronom devant un verbe.
+      // « Dans les année », « Pour les projet » : une préposition en majuscule n'est pas un sujet.
+      if (d === 'les' && previous?.kind === 'word' && (SUBJECTS.has(lower(previous)) || lower(previous) === 'en' || (/^\p{Lu}/u.test(previous.text) && !analysesOf(ctx.lexicon, previous.text.toLowerCase()).some((a) => ['preposition', 'conjunction', 'adverb', 'determiner'].includes(a.pos ?? ''))))) continue;
+      if (ORDINAL.test(n) && ['et', 'ou'].includes(lower(tokens[i + 2]))) continue;
+      // « un fait divers deviné », « des femmes si différentes pénètre » : adjectif postposé, pas déterminant.
+      if (['divers', 'diverses', 'différents', 'différentes', 'certains', 'certaines', 'nombreux', 'nombreuses'].includes(d) && previous?.kind === 'word'
+        && (['si', 'très', 'fort', 'bien', 'trop', 'assez', 'plus', 'moins', 'aussi'].includes(lower(previous)) || analysesOf(ctx.lexicon, previous.text).some((a) => a.pos === 'noun'))
+        && !['de', 'des', 'les', 'ces', 'mes', 'ses', 'tes', 'nos', 'vos', 'leurs'].includes(lower(previous))) continue;
+      // « les samedi 18 et dimanche 19 », « leurs père et mère », « plusieurs aller et retour » : usage admis.
+      const following = tokens[i + 2];
+      if (following?.kind === 'number' && ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'].includes(n)) continue;
+      if (following?.kind === 'word' && ['et', 'ou'].includes(lower(following)) && tokens[i + 3]?.kind === 'word' && !PLURAL_DETERMINERS.has(lower(tokens[i + 3])) && analysesOf(ctx.lexicon, tokens[i + 3]!.text).some((a) => (a.pos === 'noun' || a.pos === 'verb') && a.number !== 'p')) continue;
+      // Forme seulement verbale (« pénètre ») : pas un nom.
+      { const an = analysesOf(ctx.lexicon, n); if (an.length > 0 && !an.some((a) => a.pos === 'noun' || a.pos === 'adjective' || (a.mood === 'participle'))) continue; }
+      // « divers droite », « divers gauche » : étiquette politique.
+      if (d === 'divers' && ['droite', 'gauche', 'centre'].includes(n)) continue;
+      // « certains ayant », « plusieurs venant », « les accompagnant » : pronom suivi d'un participe présent.
+      // Pour « les », seulement si le lexique ne connaît pas ce mot comme nom (« les enfant » reste fautif).
+      if (['certains', 'certaines', 'plusieurs'].includes(d) && n.endsWith('ant')) continue;
+      if (d === 'les' && n.endsWith('ant')) {
+        const analyses = analysesOf(ctx.lexicon, n);
+        if (analyses.some((a) => a.mood === 'participle' && a.tense === 'present') && !analyses.some((a) => a.pos === 'noun')) continue;
+      }
+      // « les placer », « les vit », « les remettra » : « les » pronom devant un verbe que le lexique
+      // connaît (hors participe passé) ; s'abstenir dès qu'une lecture verbale existe.
+      // « Les aide sont plafonnées », « Les plaine s'étendent » : un verbe pluriel suit, « les » est déterminant.
+      const pluralVerbNext = following?.kind === 'word' && (['sont', 'ont', 'étaient', 'avaient', 'seront', 'auront', 'doivent', 'peuvent', 'vont', 'font', "s'", 'se'].includes(lower(following)));
+      if (d === 'les' && ctx.lexicon && !pluralVerbNext) {
+        const analyses = analysesOf(ctx.lexicon, n);
+        if (analyses.some((a) => (a.pos === 'verb' || a.pos === 'auxiliary') && !(a.mood === 'participle' && a.tense === 'past'))) continue;
+      }
+      // « les new Warriors » : mot accepté par l'orthographe mais inconnu du lexique, suivi d'une majuscule.
+      if (ctx.lexicon && !analysesOf(ctx.lexicon, n).length && following?.kind === 'word' && /^\p{Lu}/u.test(following.text)) continue;
+      // « les new Warriors » : mot étranger.
+      if (ctx.foreignSpeller?.isCorrect(n) && !analysesOf(ctx.lexicon, n).length) continue;
+      // « DES court de pharmacie » : sigle, pas un déterminant.
+      if (det.text.length > 1 && det.text === det.text.toUpperCase()) continue;
       if (!speller.isCorrect(n)) continue;
       // Forme verbale probable (« trouve » → « trouvent ») : on s'abstient.
-      if (d === 'les' && speller.isCorrect(n + 'nt')) continue;
+      if (d === 'les' && !pluralVerbNext && speller.isCorrect(n + 'nt')) continue;
       const candidates = pluralCandidates(n).filter((c) => speller.isCorrect(c));
       if (candidates.length === 0) continue;
       hits.push({
@@ -255,10 +340,13 @@ export const auxiliaryParticipleRule: Rule = {
       if (!isEtre && !isAvoir) continue;
       const previous = tokens[i - 1];
       const p = lower(previous);
-      if (a === 'a' && !['il', 'elle', 'on', 'qui', 'ça', 'cela', 'ceci', 'tout'].includes(p)) continue;
+      // « n'a », « l'a », « lui a » : « a » est forcément le verbe avoir.
+      if (a === 'a' && !['il', 'elle', 'on', 'qui', 'ça', 'cela', 'ceci', 'tout', "n'", "l'", "m'", "t'", 'lui', 'leur', 'nous', 'vous'].includes(p)) continue;
       if (a === 'as' && p !== 'tu') continue;
       if (a === 'ai' && p !== "j'" && p !== 'je') continue;
       if (a === 'est' && (p === "c'" || p === 'ce' || p === "l'" || p === 'qu\'')) continue;
+      // « c'était flatter son mari que de… », « ce n'est pas payer cher » : infinitif sujet réel.
+      if (isEtre && (p === "c'" || p === 'ce' || p === 'pas' || p === 'plus' || p === 'jamais')) continue;
       let j = i + 1;
       let skipped = 0;
       while (j < tokens.length && tokens[j]!.kind === 'word' && ADVERBS.has(lower(tokens[j])) && skipped < 2) {
@@ -274,6 +362,8 @@ export const auxiliaryParticipleRule: Rule = {
       const stem = v.slice(0, -2);
       const participle = stem + 'é';
       if (!speller.isCorrect(v) || !speller.isCorrect(participle)) continue;
+      // « était officier de police » : nom en -er.
+      if (isEtre && analysesOf(ctx.lexicon, v).some((x) => x.pos === 'noun') && ['de', "d'", 'du', 'des'].includes(lower(tokens[j + 1]))) continue;
       if (/ier$/.test(v) && !speller.isCorrect(stem + 'ons')) continue;
       let replacements: string[];
       if (isAvoir) replacements = [participle];
@@ -302,6 +392,75 @@ export const auxiliaryParticipleRule: Rule = {
 /* ------------------------------------------------------------------------------------------ */
 const PRONOUNS_AFTER = words('je', "j'", 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'le', 'la', 'les', "l'", 'ce', "c'", 'cette', 'un', 'une', 'mon', 'ma', 'mes');
 
+/** Verbes qui suivent « où » dans une question (« où va », « où sont », « où est-il »…). */
+const WHERE_VERBS = words(
+  'va', 'vas', 'vont', 'allez', 'allons', 'allait', 'allaient', 'ira', 'iront',
+  'est', 'sont', 'êtes', 'sommes', 'était', 'étaient', 'sera', 'seront',
+  'habite', 'habites', 'habitez', 'habitent', 'vit', 'vis', 'vivez', 'vivent',
+  'pars', 'part', 'partez', 'partent', 'mène', 'mènent', 'menez',
+  'est-il', 'est-elle', 'est-on', 'sont-ils', 'sont-elles', 'es-tu', 'êtes-vous', 'sommes-nous',
+  'va-t-il', 'va-t-elle', 'va-t-on', 'vas-tu', 'allez-vous', 'allons-nous', 'vont-ils', 'vont-elles',
+  'habites-tu', 'habitez-vous', 'vit-il', 'vit-elle', 'vivez-vous', 'pars-tu', 'partez-vous',
+  'étais-tu', 'était-il', 'était-elle', 'étiez-vous',
+);
+
+/** La phrase qui contient ce mot se termine par un point d'interrogation. */
+function isQuestion(ctx: RuleContext, token: Token): boolean {
+  const sentence = ctx.sentences.find((s) => token.start >= s.start && token.end <= s.end);
+  if (!sentence) return false;
+  return /\?[\s»"”’)]*$/u.test(ctx.text.slice(token.end, sentence.end)) || /^[\s»"”’)]*\?/u.test(ctx.text.slice(sentence.end));
+}
+
+/** Début d'un complément de préposition : déterminant, locution (« à cause », « à force »), nom propre. */
+const AFTER_PREPOSITION = new Set([
+  'la', 'le', 'les', "l'", 'leur', 'leurs', 'un', 'une', 'des', 'du', 'de', "d'", 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre',
+  'nos', 'votre', 'vos', 'ce', 'cet', 'cette', 'ces', 'chaque', 'tout', 'toute', 'tous', 'toutes', 'certains', 'certaines', 'plusieurs', 'cause',
+  'force', 'partir', 'travers', 'propos', 'peine', 'nouveau', 'moins', 'condition', 'mesure', 'savoir', 'priori', 'posteriori', 'jamais', 'présent',
+  'cet', 'quel', 'quelle', 'quels', 'quelles', 'quoi', 'qui', 'moi', 'toi', 'lui', 'elle', 'eux', 'elles', 'nous', 'vous',
+]);
+const PREPOSITION_BEFORE = new Set(['par', 'pour', 'avec', 'sans', 'chez', 'contre', 'entre', 'vers', 'sur', 'sous', 'de', "d'", 'comme', 'que', "qu'", 'en', 'à', 'devant', 'derrière', 'après', 'avant', 'selon', 'envers', 'malgré', 'parmi']);
+/**
+ * « quand au bout de quelques jours la fleur fut fanée », « quand à la belle saison j'avais » : « quand »
+ * conjonction, une proposition (sujet propre + verbe) suit le complément. « Quant aux salariés qui
+ * exercent… », « quant aux décisions … sont prises » : groupe nominal (relative, verbe sans nouveau sujet).
+ */
+function clauseFollows(ctx: RuleContext, from: Token): boolean {
+  const tokens = ctx.significant;
+  const start = tokens.indexOf(from);
+  const PREP = new Set(['de', 'du', 'des', "d'", 'à', 'au', 'aux', 'en', 'dans', 'sur', 'sous', 'par', 'pour', 'avec', 'chez', 'vers', 'entre']);
+  let subjectNP = false;
+  for (let k = start + 1; k < tokens.length && k <= start + 9; k++) {
+    const tok = tokens[k]!;
+    if (tok.kind === 'punct') return false;
+    if (tok.kind !== 'word') continue;
+    const w = lower(tok);
+    if (['qui', 'que', "qu'", 'dont', 'où', 'lequel', 'laquelle', 'lesquels', 'lesquelles', 'auquel', 'auxquels', 'auxquelles'].includes(w)) return false;
+    // « quant à elle », « quant à eux » : pronom tonique complément de « à ».
+    if (k === start + 1 && ['moi', 'toi', 'lui', 'elle', 'nous', 'vous', 'eux', 'elles', 'cela', 'ça', 'ceci'].includes(w)) return false;
+    if (['je', "j'", 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles'].includes(w)) return k - start <= 5;
+    if (['le', 'la', 'les', "l'", 'un', 'une', 'ce', 'cet', 'cette', 'ces', 'mon', 'ma', 'mes', 'son', 'sa', 'ses', 'leur', 'leurs', 'notre', 'votre'].includes(w) && k > start + 2 && !PREP.has(lower(tokens[k - 1]))) {
+      subjectNP = true;
+      continue;
+    }
+    if (!subjectNP) continue;
+    if (['est', 'sont', 'était', 'étaient', 'fut', 'furent', 'sera', 'seront', 'a', 'ont', 'avait', 'avaient', 'eut', 'aura'].includes(w)) return true;
+    if (!ctx.lexicon) continue;
+    const an = analysesOf(ctx.lexicon, tok.text);
+    // Fréquence : « fut » (verbe, 8) l'emporte sur le nom rectifié « fut » ; « bout » (nom, 8) sur bouillir (5).
+    const verbFreq = Math.max(-1, ...an.filter((a) => (a.pos === 'verb' || a.pos === 'auxiliary') && ['indicative', 'subjunctive', 'conditional'].includes(a.mood ?? '')).map((a) => a.frequency ?? 0));
+    const otherFreq = Math.max(-1, ...an.filter((a) => ['noun', 'determiner', 'preposition', 'adjective'].includes(a.pos ?? '') && a.variant !== 'reform1990').map((a) => a.frequency ?? 0));
+    if (verbFreq >= 0 && verbFreq >= otherFreq) return true;
+  }
+  return false;
+}
+const LOCUTION_AFTER_A = new Set(['cause', 'force', 'partir', 'travers', 'propos', 'peine', 'nouveau', 'moins', 'condition', 'mesure', 'savoir', 'priori', 'posteriori', 'leur']);
+function prepositionComplement(ctx: RuleContext, after: Token): boolean {
+  if (after.kind === 'number') return true;
+  if (after.kind !== 'word') return false;
+  if (AFTER_PREPOSITION.has(lower(after)) || /^\p{Lu}/u.test(after.text)) return true;
+  return analysesOf(ctx.lexicon, after.text).some((a) => a.pos === 'determiner' || (a.pos === 'verb' && a.mood === 'infinitive'));
+}
+
 const CONFUSIONS: WordPattern[] = [
   {
     subId: 'A_ACCENT',
@@ -310,6 +469,18 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['a'],
     message: { fr: '« à » est une préposition ; ici, il faut le verbe avoir : « a ».', en: 'Use the verb “a”, not the preposition “à”.' },
     short: { fr: 'Confusion a/à', en: 'a/à' },
+    // « qui à leur tour », « qui à la fois », « cela à la légère », « offerts par elle à de jeunes
+    // fiancés » : une préposition suivie de son complément est juste. Après « il », « elle », « on »
+    // sujets, « à la » reste une faute probable (« il à la grippe »), sauf locution (« à cause »).
+    when: (ctx, matched, before, after) => {
+      if (before?.kind === 'word' && PREPOSITION_BEFORE.has(lower(before))) return false;
+      if (after?.kind === 'word' && LOCUTION_AFTER_A.has(lower(after))) return false;
+      // « laisser ça à papa » : « ça » complément d'un verbe ; « à deux reprises » : nombre.
+      if (after?.kind === 'word' && ctx.lexicon && analysesOf(ctx.lexicon, after.text).some((a) => a.pos === 'numeral')) return false;
+      if (['ça', 'cela'].includes(lower(matched[0])) && before?.kind === 'word' && ctx.lexicon && analysesOf(ctx.lexicon, before.text).some((a) => a.pos === 'verb')) return false;
+      if (['qui', 'ça', 'cela'].includes(lower(matched[0]))) return !after || !prepositionComplement(ctx, after);
+      return true;
+    },
   },
   {
     subId: 'A_CAUSE',
@@ -318,7 +489,9 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['à'],
     message: { fr: 'Dans cette locution, il faut la préposition « à ».', en: 'Use the preposition “à” here.' },
     short: { fr: 'Confusion a/à', en: 'a/à' },
-    when: (_ctx, _m, before) => !before || !['il', 'elle', 'on', 'qui', 'y'].includes(lower(before)),
+    // « a peu de rapports » : seulement « à peu près ».
+    // « A partir de » (majuscule sans accent) : laissé à FR_HOMOPHONES/A_MAJUSCULE, en un clic.
+    when: (_ctx, m, before) => m[0]!.text !== 'A' && (!before || !['il', 'elle', 'on', 'qui', 'y'].includes(lower(before))) && (lower(m[1]) !== 'peu' || lower(m[2]) === 'près'),
   },
   {
     subId: 'A_LOCUTION',
@@ -340,7 +513,8 @@ const CONFUSIONS: WordPattern[] = [
   },
   {
     subId: 'SA_CA',
-    words: [words('sa'), words('va', 'fait', 'marche', 'suffit', 'dépend', 'commence', 'vaut', 'ira', 'irait', 'allait', 'sert', 'me', 'te', 'y', 'ne', 'veut', 'devient', 'leur', 'lui')],
+    // Pas « marche » : « accélérait sa marche » (le nom) est fréquent.
+    words: [words('sa'), words('va', 'fait', 'suffit', 'dépend', 'commence', 'vaut', 'ira', 'irait', 'allait', 'sert', 'me', 'te', 'y', 'ne', 'veut', 'devient', 'leur', 'lui')],
     replace: [0, 0],
     replacements: ['ça'],
     message: { fr: '« sa » est un déterminant possessif ; ici, il s’agit du pronom « ça ».', en: 'Use the pronoun “ça”.' },
@@ -353,6 +527,8 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['ont'],
     message: { fr: 'Après « ils » ou « elles », le verbe avoir s’écrit « ont ».', en: 'Use “ont” after “ils/elles”.' },
     short: { fr: 'Confusion on/ont', en: 'on/ont' },
+    // « Derrière elles on voyait », « d'elles on n'eût » : « elles » complément, « on » sujet.
+    when: (_ctx, _m, before) => !(before?.kind === 'word' && PREPOSITION_BEFORE.has(lower(before))),
   },
   {
     subId: 'QUANT_A',
@@ -361,6 +537,8 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['quant'],
     message: { fr: 'La locution s’écrit « quant à » (au sens de « en ce qui concerne »).', en: 'The phrase is “quant à”.' },
     short: { fr: 'Quant à', en: 'quant à' },
+    // « quand au bout de quelques jours la fleur fut fanée » : « quand » conjonction, une proposition suit.
+    when: (ctx, matched) => !clauseFollows(ctx, matched[1]!),
   },
   {
     subId: 'QUEL_QUE_SOIT',
@@ -385,6 +563,8 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['quand même'],
     message: { fr: '« Comme même » est une déformation de « quand même ».', en: 'Use “quand même”.' },
     short: { fr: 'Quand même', en: 'quand même' },
+    // « et comme même chez les êtres supérieurs » : « comme, même… » existe aussi.
+    confident: false,
   },
   {
     subId: 'OU_ACCENT',
@@ -393,7 +573,39 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ['où'],
     message: { fr: 'Pronom relatif de lieu ou de temps : écrivez « où » avec un accent.', en: 'Use the relative pronoun “où”.' },
     short: { fr: 'Confusion ou/où', en: 'ou/où' },
-    when: (_ctx, _m, _before, after) => after?.kind === 'word' && PRONOUNS_AFTER.has(lower(after)),
+    when: (ctx, matched, _before, after) => {
+      if (!(after?.kind === 'word' && PRONOUNS_AFTER.has(lower(after)))) return false;
+      // « un jour ou l'autre », « le soir ou un autre jour », « une année ou un trimestre » : coordination.
+      const tokens = ctx.significant;
+      const k = tokens.indexOf(after);
+      const next = tokens[k + 1];
+      const next2 = tokens[k + 2];
+      if ([next, next2].some((t) => t?.kind === 'word' && ['autre', 'autres'].includes(lower(t)))) return false;
+      if (['un', 'une'].includes(lower(after)) && (!next2 || next2.kind === 'punct')) return false;
+      void matched;
+      return true;
+    },
+  },
+  {
+    // « Bonjour ou va le monde ? », « Ou sont mes clés ? » : dans une question, « ou » suivi d'un verbe
+    // de lieu ou d'existence est l'adverbe interrogatif « où ». (« Tu viens ou tu restes ? » : pas de verbe.)
+    subId: 'OU_INTERROGATIF',
+    words: [words('ou'), WHERE_VERBS],
+    replace: [0, 0],
+    replacements: ['où'],
+    message: { fr: 'Dans une question sur le lieu, « où » prend un accent (« Où va le monde ? »).', en: 'Use the interrogative “où”.' },
+    short: { fr: 'Confusion ou/où', en: 'ou/où' },
+    when: (ctx, matched) => isQuestion(ctx, matched[0]!),
+  },
+  {
+    subId: 'D_OU',
+    // L'élision est découpée avant les règles : « d' » + « ou ».
+    words: [words("d'", "jusqu'"), words('ou')],
+    replace: [1, 1],
+    replacements: ['où'],
+    message: { fr: 'Ici, « ou » est l’adverbe « où » : il prend un accent.', en: 'Use “où”.' },
+    short: { fr: 'Confusion ou/où', en: 'ou/où' },
+    safe: true,
   },
   {
     subId: 'CES_CEST',
@@ -402,7 +614,8 @@ const CONFUSIONS: WordPattern[] = [
     replacements: ["c'est"],
     message: { fr: 'Il s’agit probablement de « c’est » (cela est).', en: 'Probably “c’est”.' },
     short: { fr: 'Confusion ces/c’est', en: 'c’est' },
-    when: (_ctx, matched) => !(lower(matched[0]) === "s'est" && lower(matched[1]) === 'parti'),
+    // « On entendit ses pas », « ces pas » : le nom « pas ».
+    when: (_ctx, matched) => !(lower(matched[0]) === "s'est" && lower(matched[1]) === 'parti') && !(lower(matched[1]) === 'pas' && lower(matched[0]) !== "s'est"),
   },
   {
     subId: 'PALLIER_A',
@@ -412,6 +625,7 @@ const CONFUSIONS: WordPattern[] = [
     message: { fr: '« Pallier » est transitif direct : on pallie quelque chose (sans « à »).', en: '“Pallier” takes a direct object.' },
     short: { fr: 'Pallier', en: 'pallier' },
   },
+  ...EXTRA_CONFUSIONS,
 ];
 
 export const confusionRule: Rule = (() => {
@@ -516,6 +730,16 @@ export const pleonasmRule = regexRule({
     pleonasm('GRAND_MAXIMUM', String.raw`au\s+grand\s+maximum`, ['au maximum']),
     pleonasm('APPLAUDIR', String.raw`(applaudi\p{L}*)\s+des\s+deux\s+mains`, ['$1']),
     pleonasm('PERIODE_DE_TEMPS', String.raw`(périodes?)\s+de\s+temps`, ['$1']),
+    pleonasm('REPORTER_PLUS_TARD', String.raw`(report\p{L}*)\s+à\s+plus\s+tard`, ['$1']),
+    pleonasm('PUIS_APRES', String.raw`puis\s+après`, ['puis', 'après']),
+    pleonasm('COMMENCER_D_ABORD', String.raw`(commenc\p{L}*)\s+d['’]abord(?=\s+par)`, ['$1']),
+    pleonasm('MONOPOLE_EXCLUSIF', String.raw`(monopoles?)\s+exclusifs?`, ['$1']),
+    pleonasm('TOLLE_GENERAL', String.raw`(tollés?)\s+(?:général|généraux)`, ['$1']),
+    pleonasm('HEMORRAGIE_SANG', String.raw`(hémorragies?)\s+de\s+sang`, ['$1']),
+    pleonasm('ABOLIR_TOTALEMENT', String.raw`(aboli\p{L}*)\s+(?:complètement|totalement|entièrement)`, ['$1']),
+    pleonasm('UNIR_ENSEMBLE', String.raw`(un(?:ir|is|it|issent|issons|issez|ie|ies))\s+ensemble`, ['$1']),
+    pleonasm('FAUX_PRETEXTE', String.raw`faux\s+(prétextes?)`, ['$1']),
+    pleonasm('S_ESCLAFFER', String.raw`(s['’]esclaff\p{L}*)\s+de\s+rire`, ['$1']),
   ],
 });
 
@@ -563,7 +787,7 @@ export const ordinalRule = regexRule({
       replacements: ['$1re$2'],
       message: { fr: 'L’abréviation de « première » est « 1re ».', en: 'Use “1re”.' },
       short: { fr: 'Ordinal', en: 'Ordinal' },
-      safe: true,
+      confident: false,
     },
     {
       subId: 'IEME',
@@ -579,7 +803,8 @@ export const ordinalRule = regexRule({
       replacements: ['M.'],
       message: { fr: 'En français, « Monsieur » s’abrège « M. » (« Mr » est l’abréviation anglaise).', en: 'Use “M.” in French.' },
       short: { fr: 'Abréviation', en: 'Abbreviation' },
-      safe: true,
+      // « Mr Nobody », « Mr. October » : titres et surnoms anglais fréquents, un clic.
+      confident: false,
       caseSensitive: true,
     },
   ],
@@ -609,15 +834,59 @@ export const daysMonthsRule: Rule = {
       const beforeWord = ctx.tokens[i - 2];
       if (before?.kind === 'punct' && /[«"“]/.test(before.text)) return;
       if (beforeWord?.kind === 'punct' && /[«"“]/.test(beforeWord.text)) return;
+      // Hors d'une date, la majuscule désigne souvent un nom propre ou un titre : « les massacres de
+      // Septembre », « la Nuit d'Octobre », « le Vendredi saint », « le mont Février ».
+      const k = ctx.significant.indexOf(token);
+      const prev = ctx.significant[k - 1];
+      const next = ctx.significant[k + 1];
+      const isNumber = (x: Token | undefined) => Boolean(x && /^\d/u.test(x.text));
+      const date = isNumber(prev) || isNumber(next);
+      if (!date) {
+        const p = prev?.kind === 'word' ? lower(prev) : '';
+        if (!['le', 'les', 'en', 'chaque', 'ce', 'dès', 'depuis', 'jusqu', "jusqu'", 'fin', 'début', 'mi', 'ou', 'et', 'au'].includes(p)) return;
+        if (next?.kind === 'word' && /^\p{Ll}/u.test(next.text) && !['de', 'à', 'au', 'et', 'ou', 'matin', 'soir', 'midi', 'après-midi', 'prochain', 'dernier'].includes(lower(next))) return;
+        if (next?.kind === 'word' && /^\p{Lu}/u.test(next.text)) return;
+      }
       hits.push({
         offset: token.start,
         length: token.end - token.start,
         message: t({ fr: 'En français, les noms de jours et de mois s’écrivent en minuscules.', en: 'Days and months are lowercase in French.' }, ctx.base),
         shortMessage: t({ fr: 'Minuscule', en: 'Lowercase' }, ctx.base),
         replacements: [value.toLowerCase()],
-        safe: true,
+        safe: date ? true : undefined,
+        confident: date ? undefined : false,
       });
     });
+    return hits;
+  },
+};
+
+/** Salutation en tête de phrase suivie d'un mot : « Bonjour Marie » → « Bonjour, Marie ». */
+const GREETINGS = words('bonjour', 'bonsoir', 'salut', 'coucou', 'hello');
+const NOT_VOCATIVE = words('à', 'a', 'au', 'aux', 'et', 'ou', 'tout', 'tous', 'toutes', 'aussi', 'encore', 'de', 'du', 'des', "d'", 'bonjour', 'bonsoir', 'salut');
+
+export const greetingCommaRule: Rule = {
+  id: 'FR_VIRGULE_SALUTATION',
+  description: { fr: 'Virgule après une salutation (« Bonjour, Marie »)', en: 'French: comma after a greeting' },
+  category: 'PUNCTUATION',
+  issueType: 'typographical',
+  languages: ['fr'],
+  check(ctx) {
+    const hits: RuleHit[] = [];
+    for (const first of sentenceInitialWords(ctx)) {
+      if (!GREETINGS.has(lower(first))) continue;
+      const index = ctx.significant.indexOf(first);
+      const next = ctx.significant[index + 1];
+      if (!next || next.kind !== 'word' || NOT_VOCATIVE.has(lower(next)) || !adjacentWithSpace(ctx, first, next)) continue;
+      hits.push({
+        offset: first.start,
+        length: first.end - first.start,
+        message: t({ fr: 'Après une salutation, une virgule sépare la suite : « {r} … ».', en: 'Add a comma after the greeting.' }, ctx.base, { r: `${first.text},` }),
+        shortMessage: t({ fr: 'Virgule', en: 'Comma' }, ctx.base),
+        replacements: [`${first.text},`],
+        safe: true,
+      });
+    }
     return hits;
   },
 };
@@ -633,5 +902,9 @@ export const FRENCH_RULES: Rule[] = [
   hyphenationRule,
   ordinalRule,
   daysMonthsRule,
+  greetingCommaRule,
   ...FRENCH_GRAMMAR_RULES,
+  ...FRENCH_EXTRA_RULES,
+  homophoneRule,
+  lexicalAgreementRule,
 ];

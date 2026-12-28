@@ -24,3 +24,9 @@ stress/firefox.pid
 
 # Notes locales de revue visuelle
 .unslop-anything/
+release/
+
+# Banc de fiabilité : corpus téléchargés (licences diverses, ~250 Mo) et rapports locaux.
+# Le corpus de la CI, figé et sous licences permissives, est versionné dans bench/corpus-ci/.
+bench/corpus/
+bench/report/

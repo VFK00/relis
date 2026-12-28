@@ -1,3 +1,4 @@
+import os from 'node:os';
 import path from 'node:path';
 
 export interface ApiConfig {
@@ -18,6 +19,10 @@ export interface ApiConfig {
   wordsFile: string | null;
   llm: { baseUrl: string; apiKey: string | null; model: string; timeoutMs: number } | null;
   logLevel: string;
+  /** Threads de vérification (0 : tout dans le thread principal). */
+  workers: number;
+  /** Requêtes en cours ou en attente au-delà desquelles /v2/check répond 503. */
+  queueLimit: number;
 }
 
 const list = (value: string | undefined): string[] =>
@@ -50,6 +55,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
       ? { baseUrl: env.LLM_BASE_URL, apiKey: env.LLM_API_KEY ?? null, model: env.LLM_MODEL, timeoutMs: int(env.LLM_TIMEOUT_MS, 8000) }
       : null,
     logLevel: env.LOG_LEVEL ?? 'info',
+    workers: env.WORKERS !== undefined && /^\d+$/.test(env.WORKERS.trim()) ? Number(env.WORKERS) : defaultWorkers(),
+    queueLimit: int(env.QUEUE_LIMIT, 2000),
   };
 }
 
@@ -60,4 +67,10 @@ export function isDefaultAllowedOrigin(origin: string): boolean {
     /^chrome-extension:\/\/[a-p]{32}$/.test(origin) ||
     /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(origin)
   );
+}
+
+/** Un thread par cœur disponible, en en laissant un au thread principal ; quatre au plus par défaut. */
+function defaultWorkers(): number {
+  const cores = typeof os.availableParallelism === 'function' ? os.availableParallelism() : os.cpus().length;
+  return Math.max(1, Math.min(4, cores - 1));
 }

@@ -1,13 +1,14 @@
 import cors from '@fastify/cors';
 import formbody from '@fastify/formbody';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
-import { EngineError, type AnnotatedText, type CheckOptions, type Engine, type Level } from '@relis/engine';
+import { EngineError, type AnnotatedText, type CheckOptions, type Level } from '@relis/engine';
 import { isDefaultAllowedOrigin, type ApiConfig } from './config.ts';
+import type { Checker } from './pool.ts';
 import type { WordsStore } from './words-store.ts';
 
 export interface AppDependencies {
   config: ApiConfig;
-  engine: Engine;
+  engine: Checker;
   words: WordsStore;
   /** Flux de journalisation (tests) ; sinon sortie standard. */
   logStream?: NodeJS.WritableStream;
@@ -96,6 +97,7 @@ export function parseCheckParams(params: Params): CheckOptions & { username?: st
 
 function sendError(reply: FastifyReply, error: unknown, request: FastifyRequest): FastifyReply {
   if (error instanceof EngineError) {
+    if (error.status === 503) reply.header('Retry-After', '1');
     return reply.code(error.status).type('text/plain; charset=utf-8').send(`Error: ${error.message}`);
   }
   if (error && typeof error === 'object' && 'statusCode' in error && typeof (error as { statusCode: unknown }).statusCode === 'number') {
@@ -155,8 +157,16 @@ export async function buildApp(deps: AppDependencies): Promise<FastifyInstance> 
     }
   };
 
-  /** Identifiant du dictionnaire personnel : username, sinon clé API. */
-  const userId = (username: string | undefined, apiKey: string | undefined): string | null => username || (apiKey ? `key:${apiKey}` : null);
+  /**
+   * Identifiant du dictionnaire personnel : username, sinon clé API. Avec API_KEYS, le nom est
+   * rangé sous la clé : un client ne peut pas lire ni modifier le dictionnaire d'un autre en
+   * donnant simplement son nom d'utilisateur.
+   */
+  const userId = (username: string | undefined, apiKey: string | undefined): string | null => {
+    if (username && username.length > 200) throw new EngineError('Invalid username (max 200 characters)', 400, 'invalid_word');
+    if (config.apiKeys.length > 0) return apiKey ? `key:${apiKey}${username ? `:${username}` : ''}` : null;
+    return username || (apiKey ? `key:${apiKey}` : null);
+  };
 
   const handleCheck = async (request: FastifyRequest, reply: FastifyReply, params: Params) => {
     try {

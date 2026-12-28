@@ -6,6 +6,7 @@
  */
 import type { Token } from '../text/tokenize.ts';
 import { regexRule } from './patterns.ts';
+import { analysesOf } from './morpho.ts';
 import { adjacentWithSpace, lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
 type Person = '1s' | '2s' | '3s' | '1p' | '2p' | '3p';
@@ -146,6 +147,18 @@ const CONDITIONAL_TO_IMPERFECT: Record<string, string> = {
   ferais: 'faisais', ferait: 'faisait', irais: 'allais', irait: 'allait', devrais: 'devais', devrait: 'devait',
 };
 
+const INDIRECT_LEMMAS = new Set(['savoir', 'demander', 'ignorer', 'dire', 'voir', 'chercher', 'comprendre', 'vérifier', 'dépendre', 'deviner', 'examiner', 'juger', 'décider', 'interroger', 'douter', 'préciser', 'indiquer', 'regarder', 'choix', 'question', 'incertitude', 'doute', 'essayer', 'tester', 'évaluer', 'hésiter', 'informer', 'renseigner', 'découvrir', 'apprendre']);
+function indirectQuestion(ctx: RuleContext, siIndex: number): boolean {
+  const tokens = ctx.significant;
+  for (let k = siIndex - 1; k >= 0 && k >= siIndex - 7; k--) {
+    const tok = tokens[k]!;
+    if (tok.kind === 'punct' && /[.;:!?]/.test(tok.text)) return false;
+    if (tok.kind !== 'word') continue;
+    if (ctx.lexicon && analysesOf(ctx.lexicon, tok.text).some((a) => INDIRECT_LEMMAS.has(a.lemma))) return true;
+  }
+  return false;
+}
+
 export const siConditionalRule: Rule = {
   id: 'FR_SI_CONDITIONNEL',
   description: { fr: '« Si » suivi du conditionnel (« si j’aurais »)', en: 'French: no conditional after “si”' },
@@ -164,6 +177,9 @@ export const siConditionalRule: Rule = {
       const verb = tokens[i + 2];
       const imperfect = verb ? CONDITIONAL_TO_IMPERFECT[lower(verb)] : undefined;
       if (!verb || !imperfect || !joined(ctx, subject, verb)) continue;
+      // Interrogation indirecte (« il m'a demandé si je serais prêt », « je ne sais pas s'il aurait ») :
+      // le conditionnel y est correct.
+      if (indirectQuestion(ctx, i)) continue;
       hits.push({
         offset: verb.start,
         length: verb.end - verb.start,

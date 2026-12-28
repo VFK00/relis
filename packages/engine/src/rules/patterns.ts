@@ -37,6 +37,8 @@ export interface WordPattern {
   message: Messages;
   short: Messages;
   safe?: boolean;
+  /** false : jamais de « Tout corriger » (sens ambigu). */
+  confident?: boolean;
   /** Condition supplémentaire sur le contexte (tokens précédant/suivant la séquence). */
   when?: (ctx: RuleContext, matched: Token[], before: Token | undefined, after: Token | undefined) => boolean;
 }
@@ -96,6 +98,7 @@ export function wordPatternRule(options: {
             replacements: pattern.replacements.map((r) => withApostrophe(fitElision(original, preserveCase(original, r), ctx.text[last.end]), ctx.apostrophe)),
             subId: pattern.subId,
             safe: pattern.safe,
+            ...(pattern.confident === false ? { confident: false } : {}),
           });
         }
       }
@@ -114,6 +117,8 @@ export interface RegexPattern {
   message: Messages;
   short: Messages;
   safe?: boolean;
+  /** false : jamais de « Tout corriger ». */
+  confident?: boolean;
   caseSensitive?: boolean;
 }
 
@@ -160,6 +165,7 @@ export function regexRule(options: {
             }),
             subId: pattern.subId,
             safe: pattern.safe,
+            ...(pattern.confident === false ? { confident: false } : {}),
           });
         }
       }

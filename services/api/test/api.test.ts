@@ -10,7 +10,7 @@ const logs: string[] = [];
 let app: FastifyInstance;
 
 beforeAll(async () => {
-  const config = { ...loadConfig({ MAX_TEXT_LENGTH: '2000', LOG_LEVEL: 'info' }), apiKeys: [] };
+  const config = { ...loadConfig({ MAX_TEXT_LENGTH: '2000', LOG_LEVEL: 'info', WORKERS: '0' }), apiKeys: [] };
   const services = await createServices(config);
   const logStream = new Writable({
     write(chunk, _enc, cb) {
@@ -26,7 +26,9 @@ afterAll(async () => {
   await app.close();
 });
 
-const SECRET_TEXT = 'Mon code secret est 4242 et je suis aller a la banque.';
+// Marqueur sans chiffres seuls : « 4242 » pouvait apparaître par hasard dans un horodatage
+// ou une durée du journal (test instable).
+const SECRET_TEXT = 'Mon code secret est QZX4242W et je suis aller a la banque.';
 
 describe('API /v2', () => {
   it('GET /v2/languages liste les langues', async () => {
@@ -111,7 +113,7 @@ describe('API /v2', () => {
     await app.inject({ method: 'GET', url: `/v2/check?language=fr&text=${encodeURIComponent(SECRET_TEXT)}` });
     const all = logs.join('\n');
     expect(all.length).toBeGreaterThan(0);
-    expect(all).not.toContain('4242');
+    expect(all).not.toContain('QZX4242W');
     expect(all).not.toContain('secret');
   });
 });

@@ -1,0 +1,16 @@
+fr origine 1 faute(s) n 409 rappel@1 84.4% rappel@5 98.5% ms/mot 27.19
+fr origine 2 faute(s) n 191 rappel@1 35.6% rappel@5 47.1% ms/mot 27.55
+fr courant 1 faute(s) n 409 rappel@1 84.4% rappel@5 98.5% ms/mot 5.20
+fr courant 2 faute(s) n 191 rappel@1 44.5% rappel@5 54.5% ms/mot 5.20
+en origine 1 faute(s) n 415 rappel@1 83.4% rappel@5 96.1% ms/mot 23.56
+en origine 2 faute(s) n 185 rappel@1 50.3% rappel@5 63.8% ms/mot 23.72
+en courant 1 faute(s) n 415 rappel@1 83.4% rappel@5 96.1% ms/mot 4.35
+en courant 2 faute(s) n 185 rappel@1 44.3% rappel@5 56.2% ms/mot 4.36
+es origine 1 faute(s) n 414 rappel@1 83.1% rappel@5 97.8% ms/mot 24.94
+es origine 2 faute(s) n 186 rappel@1 31.2% rappel@5 47.3% ms/mot 25.31
+es courant 1 faute(s) n 414 rappel@1 83.1% rappel@5 97.8% ms/mot 4.88
+es courant 2 faute(s) n 186 rappel@1 34.4% rappel@5 53.2% ms/mot 4.88
+de origine 1 faute(s) n 411 rappel@1 88.1% rappel@5 99.8% ms/mot 24.30
+de origine 2 faute(s) n 189 rappel@1 36.5% rappel@5 50.3% ms/mot 24.09
+de courant 1 faute(s) n 411 rappel@1 88.1% rappel@5 99.8% ms/mot 5.04
+de courant 2 faute(s) n 189 rappel@1 40.7% rappel@5 56.6% ms/mot 5.09

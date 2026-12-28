@@ -1,0 +1,7 @@
+{"vague":"200 × 2 000 car. réalistes","requêtes":200,"total_s":"0.4","statuts":{"200":200},"p50":263,"p95":373,"max":390,"health_max_ms":100,"health_n":7,"rss_mo":null}
+{"vague":"50 × 20 000 car. réalistes","requêtes":50,"total_s":"0.3","statuts":{"200":50},"p50":127,"p95":228,"max":249,"health_max_ms":21,"health_n":5,"rss_mo":null}
+{"vague":"10 × 100 000 car. mots inventés","requêtes":10,"total_s":"3.8","statuts":{"200":10},"p50":2102,"p95":3723,"max":3723,"health_max_ms":31,"health_n":72,"rss_mo":null}
+{"vague":"10 × 100 000 car. néerlandais en fr-FR","requêtes":10,"total_s":"0.4","statuts":{"200":10},"p50":287,"p95":404,"max":404,"health_max_ms":7,"health_n":8,"rss_mo":null}
+{"vague":"10 × 100 000 car. néerlandais en auto","requêtes":10,"total_s":"0.4","statuts":{"200":10},"p50":238,"p95":347,"max":347,"health_max_ms":20,"health_n":7,"rss_mo":null}
+{"vague":"100 × 5 000 car. mots inventés","requêtes":100,"total_s":"5.1","statuts":{"200":100},"p50":4651,"p95":5012,"max":5031,"health_max_ms":45,"health_n":97,"rss_mo":null}
+{"rss_final_mo":null}

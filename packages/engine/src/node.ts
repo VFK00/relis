@@ -4,13 +4,13 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import type { DictionaryProvider } from './engine.ts';
-import type { DictionaryId } from './languages.ts';
+import type { ResourceId } from './languages.ts';
 
 export const DEFAULT_DICTIONARY_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dictionaries');
 
 export function fileDictionaryProvider(directory: string = DEFAULT_DICTIONARY_DIR): DictionaryProvider {
   return {
-    async load(id: DictionaryId): Promise<string> {
+    async load(id: ResourceId): Promise<string> {
       const file = path.join(directory, `${id}.txt`);
       if (!existsSync(file)) {
         throw new Error(`Dictionnaire introuvable : ${file}. Lancez « npm run dicts » à la racine du projet.`);

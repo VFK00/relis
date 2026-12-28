@@ -29,6 +29,12 @@ export class LocalEngine {
     worker.addEventListener('error', (event) => {
       for (const [, pending] of this.pending) pending.reject(new Error(event.message || 'Moteur local indisponible'));
       this.pending.clear();
+      // Worker planté (mémoire, erreur de chargement) : on le remplace à la prochaine vérification
+      // au lieu de lui envoyer des requêtes qui ne recevraient jamais de réponse.
+      if (this.worker === worker) {
+        worker.terminate();
+        this.worker = null;
+      }
     });
     const init: WorkerRequest = { type: 'init', dictionaryBase: new URL(IN_EXTENSION ? '../dicts/' : 'dicts/', document.baseURI).href };
     worker.postMessage(init);

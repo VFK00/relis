@@ -44,7 +44,9 @@ export const whitespaceRule: Rule = {
 /* Mot répété (« le le »)                                                                      */
 /* ------------------------------------------------------------------------------------------ */
 const REPEAT_EXCEPTIONS: Record<string, Set<string>> = {
-  fr: new Set(['nous', 'vous', 'si', 'très', 'non', 'oui', 'bla', 'ha', 'hi', 'pan', 'toc', 'tic', 'tac', 'cha']),
+  // « le premier premier ministre » : deux sens différents, souvent voulu.
+  // « faire faire » (faire exécuter), « à qui mieux mieux » : correct.
+  fr: new Set(['nous', 'vous', 'si', 'très', 'non', 'oui', 'bla', 'ha', 'hi', 'pan', 'toc', 'tic', 'tac', 'cha', 'premier', 'première', 'faire', 'mieux']),
   en: new Set(['had', 'that', 'is', 'very', 'no', 'yes', 'ha', 'bye', 'bla', 'blah', 'ho']),
   es: new Set(['no', 'sí', 'muy', 'ja', 'bla']),
   de: new Set(['die', 'das', 'der', 'sie', 'ja', 'nein', 'bla']),
@@ -65,7 +67,9 @@ export const wordRepeatRule: Rule = {
       // Forme élidée répétée : « c'est c'est », « j'ai j'ai ».
       const c = words[i + 2];
       const d = words[i + 3];
-      if (a.elided && c?.elided && d && lower(a) === lower(c) && lower(b) === lower(d) && a.end === b.start && c.end === d.start && adjacentWithSpace(ctx, b, c)) {
+      // Titre à majuscule en milieu de phrase (« Memphis Tennessee, D'accord d'accord ») : voulu.
+      const titleCase = /^\p{Lu}/u.test(a.text) && !sentenceInitialWords(ctx).has(a);
+      if (!titleCase && a.elided && c?.elided && d && lower(a) === lower(c) && lower(b) === lower(d) && a.end === b.start && c.end === d.start && adjacentWithSpace(ctx, b, c)) {
         hits.push({
           offset: a.start,
           length: d.end - a.start,
@@ -80,6 +84,16 @@ export const wordRepeatRule: Rule = {
       if (a.kind !== 'word' || b.kind !== 'word' || a.elided || b.elided) continue;
       if (lower(a) !== lower(b) || !adjacentWithSpace(ctx, a, b)) continue;
       if (REPEAT_EXCEPTIONS[ctx.base]?.has(lower(a))) continue;
+      if (ctx.base === 'fr') {
+        // « en en mettant » : préposition du gérondif + pronom « en ».
+        if (lower(a) === 'en' && /ant$/u.test(words[i + 2]?.text ?? '')) continue;
+        // Nom trinomial (« Phalacrocorax carbo carbo ») : genre à majuscule juste avant.
+        const genus = words[i - 1];
+        if (genus?.kind === 'word' && /^\p{Lu}\p{Ll}+$/u.test(genus.text) && !sentenceInitialWords(ctx).has(genus) && /^\p{Ll}{4,}$/u.test(a.text)) continue;
+      }
+      // Noms propres et noms scientifiques (« Duran Duran », « Jar Jar Binks », « Modiolus modiolus ») :
+      // une majuscule ailleurs qu'en tête de phrase indique un nom, pas une faute de frappe.
+      if (/^\p{Lu}/u.test(b.text) || (/^\p{Lu}/u.test(a.text) && !sentenceInitialWords(ctx).has(a))) continue;
       hits.push({
         offset: a.start,
         length: b.end - a.start,
@@ -124,12 +138,23 @@ export const uppercaseSentenceStartRule: Rule = {
     ctx.sentences.forEach((sentence, index) => {
       if (index === 0 && ctx.continuesPreviousLine) return;
       let first: Token | undefined;
+      let listItem = false;
       for (let i = sentence.tokenStart; i < sentence.tokenEnd; i++) {
         const token = ctx.tokens[i]!;
         if (token.kind === 'space') continue;
+        // Élément de liste (« - au niveau de l'entreprise ; ») : la minuscule est d'usage.
+        if (token.kind === 'punct' && /^[-–—•]$/.test(token.text)) listItem = true;
         if (token.kind === 'punct' && OPENING.has(token.text)) continue;
+        if (token.kind === 'punct' && token.text === '•') continue;
         if (token.kind === 'word') first = token;
         break;
+      }
+      if (listItem && ctx.base === 'fr') return;
+      // Après « ! », « ? » ou « … », la phrase peut continuer en minuscule (« Oh ! pas avant midi »,
+      // « Hélas ! je ne savais pas ») : usage correct en français, on ne le signale pas.
+      if (ctx.base === 'fr' && index > 0) {
+        const before = ctx.text.slice(0, sentence.start).trimEnd();
+        if (/[!?…]$|\.\.\.$/.test(before.replace(/[»"”’)\]]+$/u, ''))) return;
       }
       if (!first || first.elided) {
         // « l'arbre… » : on regarde le préfixe élidé lui-même.
@@ -220,14 +245,20 @@ export const punctuationSpacingRule: Rule = {
         beforePrevious &&
         (beforePrevious.kind === 'word' || beforePrevious.kind === 'number' || (beforePrevious.kind === 'punct' && /[)\]»”"]/.test(beforePrevious.text))) &&
         !(token.text === '.' && next?.kind === 'number') &&
-        !(token.text === '.' && next?.kind === 'punct' && next.text === '.')
+        !(token.text === '.' && next?.kind === 'punct' && next.text === '.') &&
+        // Lettres isolées séparées par des points (« e . a . a ») : jeu de lettres, pas du texte.
+        !(token.text === '.' && beforePrevious.kind === 'word' && [...beforePrevious.text].length === 1 && (tokens[i - 3]?.kind === 'space' || i < 3))
       ) {
+        // « demain ;matin » : l'espace est du mauvais côté, on la déplace en une seule correction
+        // (sinon une deuxième alerte « espace manquante » suivait la première). Pour le point,
+        // seulement devant une majuscule (« monde .Bonjour », mais « un fichier .txt »).
+        const glued = next?.kind === 'word' && (token.text === '.' ? /^\p{Lu}\p{Ll}/u.test(next.text) : /^\p{L}/u.test(next.text));
         hits.push({
           offset: previous.start,
           length: token.end - previous.start,
           message: t(SPACING_MESSAGES.before, ctx.base, { p: token.text }),
           shortMessage: short,
-          replacements: [token.text],
+          replacements: [glued ? `${token.text} ` : token.text],
           safe: true,
         });
         continue;
@@ -396,7 +427,8 @@ export const ellipsisRule: Rule = {
   check(ctx) {
     if (ctx.base !== 'fr' && ctx.level !== 'picky') return [];
     return ctx.tokens
-      .filter((token) => token.kind === 'punct' && token.text === '...')
+      // « etc... » : la règle française propose « etc. » (jamais « etc… »).
+      .filter((token) => token.kind === 'punct' && token.text === '...' && !(ctx.base === 'fr' && /\betc\s*$/i.test(ctx.text.slice(Math.max(0, token.start - 6), token.start))))
       .map((token) => ({
         offset: token.start,
         length: 3,

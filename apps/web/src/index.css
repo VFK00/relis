@@ -246,6 +246,17 @@ body {
   }
 }
 
+/* Panneau latéral de Firefox (≈ 300 à 500 px) : une seule colonne, marges resserrées. */
+.in-sidebar .dashboard {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'editor' 'rail' 'alerts';
+  gap: 12px;
+  padding: 12px 10px;
+}
+.in-sidebar .editor-shared {
+  padding: 16px 14px 28px;
+}
+
 /*
  * Signature : le trait du correcteur. Partout où une famille d'alerte est nommée, elle porte
  * le même soulignement que dans le texte, au lieu de pastilles ou de bandes de couleur.

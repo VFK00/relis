@@ -3,7 +3,7 @@
  * Moteur local : le même moteur que l'API, exécuté dans un Web Worker (mode dégradé hors
  * ligne, ou par choix). Les dictionnaires sont téléchargés à la demande depuis `dicts/`.
  */
-import { Engine, MemoryCache, EngineError, type CheckOptions, type DictionaryId } from '@relis/engine';
+import { Engine, MemoryCache, EngineError, type CheckOptions, type ResourceId } from '@relis/engine';
 
 declare const self: DedicatedWorkerGlobalScope;
 
@@ -19,7 +19,8 @@ export type WorkerResponse =
   | { type: 'status'; loading: string | null };
 
 let dictionaryBase = './dicts/';
-const cancelled = new Set<number>();
+/** Vérifications en cours : « cancel » arrête vraiment le calcul (entre deux paragraphes). */
+const running = new Map<number, AbortController>();
 const loading = new Set<string>();
 
 const post = (message: WorkerResponse) => self.postMessage(message);
@@ -28,7 +29,7 @@ const engine = new Engine({
     // Cache réduit dans le navigateur (1 000 segments) : le serveur garde 5 000.
     cache: new MemoryCache({ maxEntries: 1000 }),
   dictionaries: {
-    async load(id: DictionaryId) {
+    async load(id: ResourceId) {
       loading.add(id);
       post({ type: 'status', loading: id });
       try {
@@ -50,7 +51,7 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
     return;
   }
   if (message.type === 'cancel') {
-    cancelled.add(message.id);
+    running.get(message.id)?.abort();
     return;
   }
   if (message.type === 'warmup') {
@@ -58,17 +59,21 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
     return;
   }
   const { id, options } = message;
+  const controller = new AbortController();
+  running.set(id, controller);
   try {
-    const response = await engine.check(options);
-    if (cancelled.delete(id)) return;
+    const response = await engine.check({ ...options, signal: controller.signal });
+    if (controller.signal.aborted) return;
     post({ type: 'result', id, response });
   } catch (error) {
-    if (cancelled.delete(id)) return;
+    if (controller.signal.aborted) return;
     post({
       type: 'error',
       id,
       message: error instanceof Error ? error.message : String(error),
       status: error instanceof EngineError ? error.status : undefined,
     });
+  } finally {
+    running.delete(id);
   }
 });
