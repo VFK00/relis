@@ -74,3 +74,10 @@ describe('accents : adverbe entre auxiliaire et participe, formes figées', () =
     expect(await first('Il se voila la face.')).not.toContain('voilà');
   });
 });
+
+describe('orthographe : mots courants absents du dictionnaire', () => {
+  it('ne signale ni « cyber », « covid », « dvd » ni les composés en « co- »', async () => {
+    const text = 'Le co-président a parlé du covid, de la cyber sécurité et du dvd.';
+    expect(byRule(await check(text), 'FR_SPELLING_RULE')).toEqual([]);
+  });
+});

@@ -216,7 +216,9 @@ const PREFIXES = [
   'thermo', 'trans', 'ultra', 'énergo', 'cardio', 'neuro', 'agro', 'euro', 'franco', 'infra', 'supra',
 ];
 /** Premiers éléments de composés savants, seulement devant un trait d'union (« médico-éducatif »). */
-const HYPHEN_PREFIXES = new Set(['médico', 'masso', 'pluri', 'para', 'péri', 'poly', 'mono', 'bi', 'tri', 'quadri', 'sino', 'gréco', 'judéo', 'afro', 'indo', 'italo', 'hispano', 'anglo', 'germano', 'russo', 'austro', 'américano', 'socio', 'politico', 'juridico', 'technico', 'économico', 'physico', 'chimico', 'oto', 'gastro', 'broncho', 'uro', 'ortho', 'immuno', 'onco', 'pédo', 'gynéco', 'psycho', 'sexo', 'éthno', 'ethno', 'ethnico', 'judiciaro', 'médio', 'mi', 'demi', 'néo', 'proto', 'pan', 'post', 'pré']);
+const HYPHEN_PREFIXES = new Set(['médico', 'masso', 'pluri', 'para', 'péri', 'poly', 'mono', 'bi', 'tri', 'quadri', 'sino', 'gréco', 'judéo', 'afro', 'indo', 'italo', 'hispano', 'anglo', 'germano', 'russo', 'austro', 'américano', 'socio', 'politico', 'juridico', 'technico', 'économico', 'physico', 'chimico', 'oto', 'gastro', 'broncho', 'uro', 'ortho', 'immuno', 'onco', 'pédo', 'gynéco', 'psycho', 'sexo', 'éthno', 'ethno', 'ethnico', 'judiciaro', 'médio', 'mi', 'demi', 'néo', 'proto', 'pan', 'post', 'pré', 'co', 'viti']);
+/** Mots courants absents du dictionnaire (« dvd » devenait « dcd »). */
+const ACCEPTED_WORDS = new Set(['cyber', 'covid', 'dvd', 'vhs']);
 /** Terminaisons latines d'une épithète d'espèce (« Vespa velutina », « Lactobacillus casei »). */
 // Pas de -is, -us, -a seuls : « Paris parmis » resterait muet.
 const LATIN_EPITHET = /(?:ae|ii|ei|ea|ensis|ax|ix|ata|atus|atum|ana|anus|oides|ella|ica|icus|icum|alis|ina|inus|orum|arum|ium|ula|ulus)$/u;
@@ -230,6 +232,7 @@ const NAME_PARTICLES = new Set(['di', 'del', 'della', 'degli', 'dei', 'von', 'va
 function frenchAccepted(ctx: RuleContext, token: Token, word: string, speller: SpellChecker): boolean {
   const lowerWord = word.toLowerCase();
   const known = (w: string) => w.length > 0 && (speller.isCorrect(w) || speller.isCorrect(w.toLowerCase()) || /^\p{Lu}{2,}$/u.test(w) || /^\p{N}+$/u.test(w));
+  if (ACCEPTED_WORDS.has(lowerWord)) return true;
   const elided = /^grand['’](\p{L}+)$/u.exec(word);
   if (elided && known(elided[1]!)) return true;
   if (word.includes('-')) {
