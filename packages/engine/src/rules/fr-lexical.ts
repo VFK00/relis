@@ -11,7 +11,7 @@ import type { Analysis, Lexicon } from '../lexicon/lexicon.ts';
 import type { Token } from '../text/tokenize.ts';
 import { genderAgreementHits } from './fr-gender.ts';
 import { analysesOf } from './morpho.ts';
-import { lower, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
+import { lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
 const isVerb = (a: Analysis) => a.pos === 'verb' || a.pos === 'auxiliary';
 const nominal = (a: Analysis) => a.pos === 'noun' || a.pos === 'adjective';
@@ -35,6 +35,11 @@ const SKIPPABLE = new Set([
 /** Noms sans déterminant après avoir/être (« avoir affaire », « c'est peine perdue »). */
 const IDIOM_NOUNS = new Set(['affaire', 'envie', 'confiance', 'force', 'peine', 'chose', 'cause', 'contrôle', 'escalade', 'besoin', 'faim', 'soif', 'peur', 'honte', 'raison', 'tort', 'lieu', 'droit', 'part', 'accès', 'recours', 'trait', 'mal', 'froid', 'chaud', 'crâne', 'charge', 'garde', 'vue', 'titre', 'rapport', 'suite', 'cours', 'mesure', 'preuve', 'règle', 'coutume', 'mode', 'question', 'fête', 'grâce', 'pitié', 'hâte', 'tendance', 'dispense', 'urgence', 'conscience', 'connaissance', 'intérêt', 'priorité', 'obligation', 'vocation']);
 const DETERMINERS = new Set(['les', 'des', 'un', 'une', 'le', 'la', "l'", 'ces', 'ses', 'mes', 'tes', 'nos', 'vos', 'leurs', 'aux', 'du', 'au']);
+
+const FIXED_ACCENTS = new Map([
+  ['voila', 'voilà'], ['vis-a-vis', 'vis-à-vis'], ['la-dessus', 'là-dessus'], ['la-dessous', 'là-dessous'], ['la-bas', 'là-bas'],
+  ['la-haut', 'là-haut'], ['la-dedans', 'là-dedans'], ['au-dela', 'au-delà'], ['au-deca', 'au-deçà'],
+]);
 
 const LETTERS = [...'abcdefghijklmnopqrstuvwxyzéèêëàâîïôûùüç'];
 /** Mots à une lettre près (insertion, suppression, substitution, inversion). */
@@ -158,7 +163,8 @@ export const lexicalAgreementRule: Rule = {
       const fixedAnalyses = analysesOf(lexicon, fixed);
       if (!fixedAnalyses.some(pastParticiple)) continue;
       let j = i - 1;
-      while (j > 0 && word(j) && SKIPPABLE.has(lower(word(j))) && !of(word(j)).some((a) => a.pos === 'auxiliary')) j--;
+      const adverb = (tok: Token | undefined) => of(tok).length > 0 && of(tok).every((a) => a.pos === 'adverb');
+      while (j > 0 && word(j) && (SKIPPABLE.has(lower(word(j))) || adverb(word(j))) && !of(word(j)).some((a) => a.pos === 'auxiliary')) j--;
       const before = word(j);
       if (!before || !glued(before, tokens[j + 1]!)) continue;
       const b = lower(before);
@@ -186,6 +192,15 @@ export const lexicalAgreementRule: Rule = {
       push(target, fixed, 'PARTICIPE', { fr: `Il s’agit du participe passé : « ${fixed} ».`, en: `Use the past participle “${fixed}”.` }, { fr: 'Participe passé', en: 'Past participle' });
       // « Des allumes barbecues » (allume-barbecues) : après un déterminant, un clic.
       if (!afterAuxiliary) hits[hits.length - 1]!.confident = false;
+    }
+    // Formes figées : « voila », « la-dessus », « vis-a-vis ».
+    for (const tok of tokens) {
+      if (tok.kind !== 'word') continue;
+      const fixed = FIXED_ACCENTS.get(lower(tok));
+      // « il se voila la face » : passé simple de « voiler ».
+      if (!fixed || (fixed === 'voilà' && ['se', 'la', 'le', "l'", 'les', 'lui', 'il', 'elle', 'on'].includes(lower(tokens[tokens.indexOf(tok) - 1])))) continue;
+      push(tok, preserveCase(tok.text, fixed), 'ACCENT_FIGE', { fr: `On écrit « ${fixed} ».`, en: `Write “${fixed}”.` }, { fr: 'Accent', en: 'Accent' });
+      hits[hits.length - 1]!.confident = false;
     }
     // « a été inventer », « avait été exécuter », « a-t-il été nommer » → participe passé.
     for (let i = 1; i + 1 < tokens.length; i++) {

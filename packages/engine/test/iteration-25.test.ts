@@ -61,3 +61,16 @@ describe('et → est : attribut derrière un adverbe, sujet nom propre', () => {
     }
   });
 });
+
+describe('accents : adverbe entre auxiliaire et participe, formes figées', () => {
+  const first = async (text: string) => (await check(text)).map((m) => m.replacements[0]?.value);
+
+  it('propose l’accent', async () => {
+    expect(await first('La-dessus, il se tait.')).toContain('Là-dessus');
+    expect(await first('Me voila parti.')).toContain('voilà');
+  });
+
+  it('laisse le verbe « voiler »', async () => {
+    expect(await first('Il se voila la face.')).not.toContain('voilà');
+  });
+});
