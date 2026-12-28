@@ -140,6 +140,26 @@ export const homophoneRule: Rule = {
       if (of(word(j + 1)).some((a) => a.pos === 'noun') && !of(word(j + 1)).some((a) => a.pos === 'preposition' || isVerb(a))) return false;
       return noVerbUntilBreak(j + 1);
     };
+    /** « et pleinement mobilisé », « et ensuite versée » : derrière un adverbe, la lecture nominale tombe. */
+    const adverbThenAttribute = (i: number): boolean => {
+      const adverb = word(i + 1);
+      const w = lower(adverb);
+      if (!adverb || !(/ment$/u.test(w) && of(adverb).some((a) => a.pos === 'adverb') || ['également', 'ensuite', 'aussi', 'désormais', 'déjà', 'très', 'donc', 'toujours', 'encore'].includes(w))) return false;
+      const an = of(word(i + 2));
+      if (!an.some((a) => pastParticiple(a) || a.pos === 'adjective') || an.some((a) => a.number === 'p')) return false;
+      return noVerbUntilBreak(i + 3);
+    };
+    /** « Arendonk et une commune de Belgique » : nom propre seul en tête, puis un groupe au singulier. */
+    const properSubject = (i: number): boolean => {
+      const first = word(i - 1);
+      if (!first || !initial.has(first) || !capitalized(first) || of(first).some((a) => a.pos !== 'proper-noun')) return false;
+      const det = lower(word(i + 1));
+      const noun = of(word(i + 2));
+      if (!['un', 'une'].includes(det) || !noun.some((a) => a.pos === 'noun' && a.number !== 'p')) return false;
+      const sentence = sentenceOf(tokens[i]!);
+      if (!sentence || !/\.\s*$/u.test(ctx.text.slice(sentence.start, sentence.end))) return false;
+      return !tokens.some((tok, j) => j > i && tok.start < sentence.end && tok.kind === 'word' && possibleVerb(tok) && !of(tok).some((a) => a.pos === 'noun' || a.pos === 'adjective' || a.pos === 'preposition') && !tokens.slice(i, j).some((x) => ['qui', 'que', "qu'", 'dont', 'où'].includes(lower(x))));
+    };
     const noVerbUntilBreak = (from: number): boolean => {
       for (let k = from; k < tokens.length && k < from + 12; k++) {
         const tok = tokens[k]!;
@@ -216,6 +236,45 @@ export const homophoneRule: Rule = {
         return true;
       }
       // Un nom pluriel juste avant ne suffit pas : « un ensemble de dispositifs a vocation ».
+      return false;
+    };
+    /** Un verbe conjugué sans autre lecture précède-t-il « a » (index i) dans la phrase ? */
+    const verbBefore = (i: number): boolean => {
+      const sentence = sentenceOf(tokens[i]!);
+      if (!sentence) return false;
+      for (let j = i - 1; j >= 0 && tokens[j]!.start >= sentence.start; j--) {
+        const an = of(word(j));
+        if (an.length > 0 && an.every((a) => isVerb(a) && FINITE.has(a.mood ?? ''))) return true;
+      }
+      return false;
+    };
+    const fixedPhrase = (i: number): boolean => {
+      const p = lower(word(i - 1));
+      const before = lower(word(i - 2));
+      return (p === 'rapport' && before === 'par') || p === 'quant' || p === "jusqu'" || (p === 'tour' && lower(word(i + 1)) === 'tour');
+    };
+    /**
+     * Un verbe conjugué sans autre lecture précède « a » (index i) dans la même proposition, ou un
+     * participe l'ouvre (« Né a Nancy ») : « a » ne peut pas être un second verbe.
+     */
+    const clauseHasVerb = (i: number): boolean => {
+      if (!['la', "l'", 'un', 'une', 'ce', 'cette', 'quoi', 'peine', 'titre', 'ne', 'moins', 'partir', 'côté', 'travers', 'nouveau', 'cause', 'compter', 'plus', 'propos'].includes(lower(word(i + 1))) && !capitalized(tokens[i + 1] ?? tokens[i]!)) return false;
+      for (let j = i - 1; j >= 0 && i - j <= 8; j--) {
+        const tok = tokens[j]!;
+        if (tok.kind !== 'word') return false;
+        const w = lower(tok);
+        if (CLAUSE_BREAK.has(w) || ['comment', 'pourquoi', 'combien', 'lequel', 'laquelle', 'quel', 'quelle', 'ce', 'et', 'ou', "qu'"].includes(w)) return false;
+        const an = of(tok);
+        if (!an.length) continue;
+        if ((j === 0 || tokens[j - 1]!.kind === 'punct') && j === i - 1 && an.every(pastParticiple)) return true;
+        // « vit » est aussi un nom rarissime : les lectures de fréquence négligeable ne comptent pas.
+        const usual = an.filter((a) => (a.frequency ?? 0) >= Math.max(...an.map((x) => x.frequency ?? 0)) - 2);
+        if (usual.every((a) => isVerb(a) && FINITE.has(a.mood ?? ''))) {
+          if (SUBJECT_CLITICS.has(w)) return false;
+          // « Celui qui sait a la solution » : verbe d'une relative, « a » peut être le verbe principal.
+          return !tokens.slice(Math.max(0, j - 6), j).some((x) => x.kind === 'word' && ['qui', 'que', "qu'", 'dont', 'où'].includes(lower(x)));
+        }
+      }
       return false;
     };
     const finiteWithin = (from: number, span: number) => {
@@ -317,7 +376,8 @@ export const homophoneRule: Rule = {
         }
       }
 
-      if (capitalized(next) && !initial.has(next)) continue;
+      // « Né a Nancy », « vit a Seattle » : devant un nom propre, seul « a » est examiné.
+      if (capitalized(next) && !initial.has(next) && !(cur.text === 'a' && clauseHasVerb(i))) continue;
 
       // « ça mère », « ça haute sainteté » → « sa ».
       if (key === 'ça' && p !== 'comme' && nextAnalyses.length > 0) {
@@ -357,7 +417,10 @@ export const homophoneRule: Rule = {
         const adverb = nextAnalyses.length > 0 && nextAnalyses.every((a) => a.pos === 'adverb' || a.pos === 'conjunction');
         // « Je reconnais son pas » : déterminant + nom après un verbe.
         const afterVerb = n === 'pas' && of(prev).some((a) => isVerb(a)) && !['ils', 'elles'].includes(p);
-        if (!afterVerb && (plural || participle || AFTER_SONT.has(n) || (pluralSubject && adverb))) {
+        // « Des marées son présentes », « Les gestes son vagues » : sujet pluriel et attribut au pluriel.
+        const attributes = nextAnalyses.filter((a) => a.pos === 'adjective' || a.pos === 'noun' || pastParticiple(a));
+        const pluralAttribute = pluralSubject && attributes.length > 0 && attributes.every((a) => a.number === 'p') && attributes.some((a) => a.pos === 'adjective' || pastParticiple(a));
+        if (!afterVerb && (plural || participle || pluralAttribute || AFTER_SONT.has(n) || (pluralSubject && adverb))) {
           found.push({
             token: cur, replacement: preserveCase(cur.text, 'sont'), subId: 'SON_SONT',
             message: { fr: 'Il s’agit du verbe être au pluriel : « sont » (« ils sont partis »).', en: 'Use the verb “sont”.' },
@@ -447,6 +510,19 @@ export const homophoneRule: Rule = {
         continue;
       }
 
+      // « Ont y retrouve », « Ont la loue » : un pronom complément puis un verbe conjugué → « on ».
+      if (key === 'ont' && initial.has(cur) && ['y', 'le', 'la', 'les', "l'", 'ne', "n'", 'se', "s'"].includes(n)) {
+        const verb = of(word(i + 2));
+        if (verb.some(finite3s) && !verb.some((a) => pastParticiple(a) || a.pos === 'noun' || a.pos === 'adjective')) {
+          found.push({
+            token: cur, replacement: preserveCase(cur.text, 'on'), subId: 'ONT_ON',
+            message: { fr: 'Devant un verbe conjugué, il faut le pronom « on ».', en: 'Use the pronoun “on” before a conjugated verb.' },
+            short: { fr: 'Confusion on/ont', en: 'on/ont' }, confident: false,
+          });
+          continue;
+        }
+      }
+
       // « reste a voir » → « à » ; « A quel moment » en tête de phrase → « À ».
       if (cur.text === 'a' || cur.text === 'A') {
         const subject = SUBJECT_CLITICS.has(p) || p === 'ce' || p === "c'" || p === 'il';
@@ -458,14 +534,25 @@ export const homophoneRule: Rule = {
           // « L'équipe a manger » : « à manger » ou « a mangé » ? Si le mot d'avant peut être un
           // sujet, les deux lectures sont proposées et l'utilisateur choisit.
           const maybeSubject = prev !== undefined && (capitalized(prev) || of(prev).some((a) => a.pos === 'noun' || a.pos === 'proper-noun' || a.pos === 'pronoun'));
-          if (maybeSubject && /er$/u.test(next.text)) {
-            found.push({ token: cur, end: next, replacement: `${preserveCase(cur.text, 'à')} ${next.text}`, more: [`${cur.text} ${next.text.slice(0, -2)}é`], subId: 'A_INFINITIF', ...A_GRAVE_TEXT, confident: false });
+          // « Le décret du 29 octobre 2021 a fixer », « (CHMP) a estimer », « la Russie, …, a activer » :
+          // le verbe principal manque encore, « a fixé » passe devant.
+          const before = tokens[i - 1];
+          const missingVerb = before !== undefined && /er$/u.test(next.text) && (before.kind === 'number' || /^[,)»"”]$/u.test(before.text) || (maybeSubject && !verbBefore(i)));
+          if ((maybeSubject || missingVerb) && /er$/u.test(next.text)) {
+            const preposition = `${preserveCase(cur.text, 'à')} ${next.text}`;
+            const participle = `${cur.text} ${next.text.slice(0, -2)}é`;
+            const [first, second] = missingVerb ? [participle, preposition] : [preposition, participle];
+            found.push({ token: cur, end: next, replacement: first, more: [second], subId: 'A_INFINITIF', ...A_GRAVE_TEXT, confident: false });
           } else {
             found.push({ token: cur, replacement: preserveCase(cur.text, 'à'), subId: 'A_INFINITIF', ...A_GRAVE_TEXT, ...(maybeSubject ? { confident: false } : {}) });
           }
         } else if (cur.text === 'a' && !subject && ['la', "l'"].includes(n) && A_LOCUTION_NOUNS.has(lower(word(i + 2))) && ['de', 'du', 'des', "d'"].includes(lower(word(i + 3)))) {
           // « a la suite de », « a l'issue des », « a l'échelle de » : locution prépositive → « à ».
           found.push({ token: cur, replacement: 'à', subId: 'A_SANS_SUJET', ...A_GRAVE_TEXT, confident: false });
+        } else if (cur.text === 'a' && prev && !subject && !nextAnalyses.some(pastParticiple) && (fixedPhrase(i) || clauseHasVerb(i))) {
+          // « Il vit actuellement a Seattle », « Né a Nancy », « par rapport a » : la proposition a déjà
+          // son verbe, ou la locution n'admet que « à ».
+          found.push({ token: cur, replacement: 'à', subId: 'A_PROPOSITION', ...A_GRAVE_TEXT, confident: false });
         } else if (cur.text === 'a' && prev && !subject && !nextAnalyses.some(pastParticiple) && (!nextAnalyses.some((a) => a.pos === 'adverb') || nextAnalyses.some((a) => a.pos === 'determiner') || (nextAnalyses.every((a) => a.pos === 'adverb') && of(word(i + 2)).some(infinitive))) && !(nextAnalyses.length === 0 && ctx.foreignSpeller?.isCorrect(next.text)) && (withoutSubject(i) || governsA(prev))) {
           // « Je suis a cheval », « aboutissant a une », « comme a Fongueusemare », « 16,1 a Paris »,
           // « des élèves a l'allemand » : rien avant « a » ne peut être son sujet → « à ».
@@ -554,7 +641,12 @@ export const homophoneRule: Rule = {
         const coordinated = of(prev).some((a) => a.pos === 'adjective' || pastParticiple(a) || a.pos === 'adverb');
         if (attribute && !coordinated && clauseWithoutVerb(i)) {
           found.push({ token: cur, replacement: preserveCase(cur.text, 'est'), subId: 'ET_EST_PHRASE', ...ET_EST_TEXT, confident: false });
-        } else if (!coordinated && subjectClause(i) && predicateAfterEt(i)) {
+        } else if (
+          properSubject(i) ||
+          (!coordinated && subjectClause(i) && (predicateAfterEt(i) || adverbThenAttribute(i))) ||
+          // « des pays voisins et également préoccupante » : pluriel puis singulier, pas une coordination.
+          (of(prev).length > 0 && of(prev).every((a) => a.number === 'p') && subjectClause(i) && adverbThenAttribute(i))
+        ) {
           // « La mission et en cours », « Le Gouvernement et attentif à… », « Cette modalité et plébiscitée » :
           // sujet singulier en tête de proposition sans verbe, puis attribut ou participe → « est ».
           found.push({ token: cur, replacement: preserveCase(cur.text, 'est'), subId: 'ET_EST_PHRASE', ...ET_EST_TEXT, confident: false });

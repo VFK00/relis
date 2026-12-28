@@ -11,7 +11,7 @@ import type { Analysis, Lexicon } from '../lexicon/lexicon.ts';
 import type { Token } from '../text/tokenize.ts';
 import { genderAgreementHits } from './fr-gender.ts';
 import { analysesOf } from './morpho.ts';
-import { lower, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
+import { lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
 
 const isVerb = (a: Analysis) => a.pos === 'verb' || a.pos === 'auxiliary';
 const nominal = (a: Analysis) => a.pos === 'noun' || a.pos === 'adjective';
@@ -33,8 +33,13 @@ const SKIPPABLE = new Set([
   'tout', 'très', 'beaucoup', 'vraiment', 'me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', 'les', "l'", 'lui', 'leur', 'y', 'en', 'nous', 'vous', 'ne', "n'",
 ]);
 /** Noms sans déterminant après avoir/être (« avoir affaire », « c'est peine perdue »). */
-const IDIOM_NOUNS = new Set(['affaire', 'envie', 'confiance', 'force', 'peine', 'chose', 'cause', 'contrôle', 'escalade', 'besoin', 'faim', 'soif', 'peur', 'honte', 'raison', 'tort', 'lieu', 'droit', 'part', 'accès', 'recours', 'trait', 'mal', 'froid', 'chaud', 'crâne', 'charge', 'garde', 'vue', 'rapport', 'suite', 'cours', 'mesure', 'preuve', 'règle', 'coutume', 'mode', 'question', 'fête', 'grâce', 'pitié', 'hâte', 'tendance', 'dispense', 'urgence', 'conscience', 'connaissance', 'intérêt', 'priorité', 'obligation', 'vocation']);
+const IDIOM_NOUNS = new Set(['affaire', 'envie', 'confiance', 'force', 'peine', 'chose', 'cause', 'contrôle', 'escalade', 'besoin', 'faim', 'soif', 'peur', 'honte', 'raison', 'tort', 'lieu', 'droit', 'part', 'accès', 'recours', 'trait', 'mal', 'froid', 'chaud', 'crâne', 'charge', 'garde', 'vue', 'titre', 'rapport', 'suite', 'cours', 'mesure', 'preuve', 'règle', 'coutume', 'mode', 'question', 'fête', 'grâce', 'pitié', 'hâte', 'tendance', 'dispense', 'urgence', 'conscience', 'connaissance', 'intérêt', 'priorité', 'obligation', 'vocation']);
 const DETERMINERS = new Set(['les', 'des', 'un', 'une', 'le', 'la', "l'", 'ces', 'ses', 'mes', 'tes', 'nos', 'vos', 'leurs', 'aux', 'du', 'au']);
+
+const FIXED_ACCENTS = new Map([
+  ['voila', 'voilà'], ['vis-a-vis', 'vis-à-vis'], ['la-dessus', 'là-dessus'], ['la-dessous', 'là-dessous'], ['la-bas', 'là-bas'],
+  ['la-haut', 'là-haut'], ['la-dedans', 'là-dedans'], ['au-dela', 'au-delà'], ['au-deca', 'au-deçà'],
+]);
 
 const LETTERS = [...'abcdefghijklmnopqrstuvwxyzéèêëàâîïôûùüç'];
 /** Mots à une lettre près (insertion, suppression, substitution, inversion). */
@@ -96,7 +101,10 @@ export const lexicalAgreementRule: Rule = {
         // « son unanimes » est plutôt « sont unanimes » : après un possessif ou « ce » (homophones de
         // sont, ça, se…), un adjectif seul ne tranche pas ; il faut un nom.
         const ambiguousDeterminer = ['son', 'sa', 'ce', 'ces', 'mon', 'ton', 'ma', 'ta'].includes(key) && !nominals.some((a) => a.pos === 'noun');
-        if (onlyNominal && !numeral && !ambiguousDeterminer && nominals.every((a) => a.number === 'p')) {
+        // « les représentants son élus » : c'est « sont » (FR_HOMOPHONES), pas un singulier à rétablir.
+        const before = of(word(i - 1));
+        const forSont = key === 'son' && (['ils', 'elles'].includes(lower(word(i - 1))) || (before.length > 0 && before.every((a) => a.pos === 'noun' && a.number === 'p')));
+        if (onlyNominal && !numeral && !ambiguousDeterminer && !forSont && nominals.every((a) => a.number === 'p')) {
           const singular = singularOf(lexicon, n, nominals);
           if (singular) {
             push(next, singular, 'DET_SINGULIER', { fr: 'Après le déterminant singulier « {d} », le nom s’accorde au singulier : « {r} ».'.replace('{d}', cur.text).replace('{r}', singular), en: 'Use the singular after a singular determiner.' }, { fr: 'Accord en nombre', en: 'Number agreement' });
@@ -155,11 +163,14 @@ export const lexicalAgreementRule: Rule = {
       const fixedAnalyses = analysesOf(lexicon, fixed);
       if (!fixedAnalyses.some(pastParticiple)) continue;
       let j = i - 1;
-      while (j > 0 && word(j) && SKIPPABLE.has(lower(word(j))) && !of(word(j)).some((a) => a.pos === 'auxiliary')) j--;
+      const adverb = (tok: Token | undefined) => of(tok).length > 0 && of(tok).every((a) => a.pos === 'adverb');
+      while (j > 0 && word(j) && (SKIPPABLE.has(lower(word(j))) || adverb(word(j))) && !of(word(j)).some((a) => a.pos === 'auxiliary')) j--;
       const before = word(j);
       if (!before || !glued(before, tokens[j + 1]!)) continue;
       const b = lower(before);
       const beforeAnalyses = of(before);
+      // « Ont y retrouve », « ont la loue » : un participe suit son auxiliaire sans pronom complément.
+      if (tokens.slice(j + 1, i).some((tok) => ['me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', 'les', "l'", 'lui', 'leur', 'y', 'nous', 'vous', 'ne', "n'"].includes(lower(tok))) && beforeAnalyses.some((a) => a.pos === 'auxiliary')) continue;
       // « a », « ont », « été », « fut », « ayant »… (« à » n'est pas un auxiliaire).
       const afterAuxiliary = beforeAnalyses.some((a) => a.pos === 'auxiliary');
       const afterDeterminer = j === i - 1 && DETERMINERS.has(b) && fixedAnalyses.some(nominal);
@@ -181,6 +192,15 @@ export const lexicalAgreementRule: Rule = {
       push(target, fixed, 'PARTICIPE', { fr: `Il s’agit du participe passé : « ${fixed} ».`, en: `Use the past participle “${fixed}”.` }, { fr: 'Participe passé', en: 'Past participle' });
       // « Des allumes barbecues » (allume-barbecues) : après un déterminant, un clic.
       if (!afterAuxiliary) hits[hits.length - 1]!.confident = false;
+    }
+    // Formes figées : « voila », « la-dessus », « vis-a-vis ».
+    for (const tok of tokens) {
+      if (tok.kind !== 'word') continue;
+      const fixed = FIXED_ACCENTS.get(lower(tok));
+      // « il se voila la face » : passé simple de « voiler ».
+      if (!fixed || (fixed === 'voilà' && ['se', 'la', 'le', "l'", 'les', 'lui', 'il', 'elle', 'on'].includes(lower(tokens[tokens.indexOf(tok) - 1])))) continue;
+      push(tok, preserveCase(tok.text, fixed), 'ACCENT_FIGE', { fr: `On écrit « ${fixed} ».`, en: `Write “${fixed}”.` }, { fr: 'Accent', en: 'Accent' });
+      hits[hits.length - 1]!.confident = false;
     }
     // « a été inventer », « avait été exécuter », « a-t-il été nommer » → participe passé.
     for (let i = 1; i + 1 < tokens.length; i++) {
