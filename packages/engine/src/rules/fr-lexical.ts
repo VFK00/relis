@@ -96,7 +96,10 @@ export const lexicalAgreementRule: Rule = {
         // « son unanimes » est plutôt « sont unanimes » : après un possessif ou « ce » (homophones de
         // sont, ça, se…), un adjectif seul ne tranche pas ; il faut un nom.
         const ambiguousDeterminer = ['son', 'sa', 'ce', 'ces', 'mon', 'ton', 'ma', 'ta'].includes(key) && !nominals.some((a) => a.pos === 'noun');
-        if (onlyNominal && !numeral && !ambiguousDeterminer && nominals.every((a) => a.number === 'p')) {
+        // « les représentants son élus » : c'est « sont » (FR_HOMOPHONES), pas un singulier à rétablir.
+        const before = of(word(i - 1));
+        const forSont = key === 'son' && (['ils', 'elles'].includes(lower(word(i - 1))) || (before.length > 0 && before.every((a) => a.pos === 'noun' && a.number === 'p')));
+        if (onlyNominal && !numeral && !ambiguousDeterminer && !forSont && nominals.every((a) => a.number === 'p')) {
           const singular = singularOf(lexicon, n, nominals);
           if (singular) {
             push(next, singular, 'DET_SINGULIER', { fr: 'Après le déterminant singulier « {d} », le nom s’accorde au singulier : « {r} ».'.replace('{d}', cur.text).replace('{r}', singular), en: 'Use the singular after a singular determiner.' }, { fr: 'Accord en nombre', en: 'Number agreement' });
@@ -160,6 +163,8 @@ export const lexicalAgreementRule: Rule = {
       if (!before || !glued(before, tokens[j + 1]!)) continue;
       const b = lower(before);
       const beforeAnalyses = of(before);
+      // « Ont y retrouve », « ont la loue » : un participe suit son auxiliaire sans pronom complément.
+      if (tokens.slice(j + 1, i).some((tok) => ['me', "m'", 'te', "t'", 'se', "s'", 'le', 'la', 'les', "l'", 'lui', 'leur', 'y', 'nous', 'vous', 'ne', "n'"].includes(lower(tok))) && beforeAnalyses.some((a) => a.pos === 'auxiliary')) continue;
       // « a », « ont », « été », « fut », « ayant »… (« à » n'est pas un auxiliaire).
       const afterAuxiliary = beforeAnalyses.some((a) => a.pos === 'auxiliary');
       const afterDeterminer = j === i - 1 && DETERMINERS.has(b) && fixedAnalyses.some(nominal);

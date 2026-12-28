@@ -218,6 +218,16 @@ export const homophoneRule: Rule = {
       // Un nom pluriel juste avant ne suffit pas : « un ensemble de dispositifs a vocation ».
       return false;
     };
+    /** Un verbe conjugué sans autre lecture précède-t-il « a » (index i) dans la phrase ? */
+    const verbBefore = (i: number): boolean => {
+      const sentence = sentenceOf(tokens[i]!);
+      if (!sentence) return false;
+      for (let j = i - 1; j >= 0 && tokens[j]!.start >= sentence.start; j--) {
+        const an = of(word(j));
+        if (an.length > 0 && an.every((a) => isVerb(a) && FINITE.has(a.mood ?? ''))) return true;
+      }
+      return false;
+    };
     const finiteWithin = (from: number, span: number) => {
       for (let j = from; j < tokens.length && j < from + span; j++) {
         const tok = tokens[j]!;
@@ -357,7 +367,10 @@ export const homophoneRule: Rule = {
         const adverb = nextAnalyses.length > 0 && nextAnalyses.every((a) => a.pos === 'adverb' || a.pos === 'conjunction');
         // « Je reconnais son pas » : déterminant + nom après un verbe.
         const afterVerb = n === 'pas' && of(prev).some((a) => isVerb(a)) && !['ils', 'elles'].includes(p);
-        if (!afterVerb && (plural || participle || AFTER_SONT.has(n) || (pluralSubject && adverb))) {
+        // « Des marées son présentes », « Les gestes son vagues » : sujet pluriel et attribut au pluriel.
+        const attributes = nextAnalyses.filter((a) => a.pos === 'adjective' || a.pos === 'noun' || pastParticiple(a));
+        const pluralAttribute = pluralSubject && attributes.length > 0 && attributes.every((a) => a.number === 'p') && attributes.some((a) => a.pos === 'adjective' || pastParticiple(a));
+        if (!afterVerb && (plural || participle || pluralAttribute || AFTER_SONT.has(n) || (pluralSubject && adverb))) {
           found.push({
             token: cur, replacement: preserveCase(cur.text, 'sont'), subId: 'SON_SONT',
             message: { fr: 'Il s’agit du verbe être au pluriel : « sont » (« ils sont partis »).', en: 'Use the verb “sont”.' },
@@ -447,6 +460,19 @@ export const homophoneRule: Rule = {
         continue;
       }
 
+      // « Ont y retrouve », « Ont la loue » : un pronom complément puis un verbe conjugué → « on ».
+      if (key === 'ont' && initial.has(cur) && ['y', 'le', 'la', 'les', "l'", 'ne', "n'", 'se', "s'"].includes(n)) {
+        const verb = of(word(i + 2));
+        if (verb.some(finite3s) && !verb.some((a) => pastParticiple(a) || a.pos === 'noun' || a.pos === 'adjective')) {
+          found.push({
+            token: cur, replacement: preserveCase(cur.text, 'on'), subId: 'ONT_ON',
+            message: { fr: 'Devant un verbe conjugué, il faut le pronom « on ».', en: 'Use the pronoun “on” before a conjugated verb.' },
+            short: { fr: 'Confusion on/ont', en: 'on/ont' }, confident: false,
+          });
+          continue;
+        }
+      }
+
       // « reste a voir » → « à » ; « A quel moment » en tête de phrase → « À ».
       if (cur.text === 'a' || cur.text === 'A') {
         const subject = SUBJECT_CLITICS.has(p) || p === 'ce' || p === "c'" || p === 'il';
@@ -458,8 +484,15 @@ export const homophoneRule: Rule = {
           // « L'équipe a manger » : « à manger » ou « a mangé » ? Si le mot d'avant peut être un
           // sujet, les deux lectures sont proposées et l'utilisateur choisit.
           const maybeSubject = prev !== undefined && (capitalized(prev) || of(prev).some((a) => a.pos === 'noun' || a.pos === 'proper-noun' || a.pos === 'pronoun'));
-          if (maybeSubject && /er$/u.test(next.text)) {
-            found.push({ token: cur, end: next, replacement: `${preserveCase(cur.text, 'à')} ${next.text}`, more: [`${cur.text} ${next.text.slice(0, -2)}é`], subId: 'A_INFINITIF', ...A_GRAVE_TEXT, confident: false });
+          // « Le décret du 29 octobre 2021 a fixer », « (CHMP) a estimer », « la Russie, …, a activer » :
+          // le verbe principal manque encore, « a fixé » passe devant.
+          const before = tokens[i - 1];
+          const missingVerb = before !== undefined && /er$/u.test(next.text) && (before.kind === 'number' || /^[,)»"”]$/u.test(before.text) || (maybeSubject && !verbBefore(i)));
+          if ((maybeSubject || missingVerb) && /er$/u.test(next.text)) {
+            const preposition = `${preserveCase(cur.text, 'à')} ${next.text}`;
+            const participle = `${cur.text} ${next.text.slice(0, -2)}é`;
+            const [first, second] = missingVerb ? [participle, preposition] : [preposition, participle];
+            found.push({ token: cur, end: next, replacement: first, more: [second], subId: 'A_INFINITIF', ...A_GRAVE_TEXT, confident: false });
           } else {
             found.push({ token: cur, replacement: preserveCase(cur.text, 'à'), subId: 'A_INFINITIF', ...A_GRAVE_TEXT, ...(maybeSubject ? { confident: false } : {}) });
           }
