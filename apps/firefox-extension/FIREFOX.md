@@ -15,23 +15,15 @@ Firefox démarre avec un profil neuf (vos données ne sont pas touchées) et rec
 
 > **Firefox Snap (Ubuntu)** : il ne peut pas lire un profil créé dans `/tmp`, d'où l'erreur `connect ECONNREFUSED 127.0.0.1:…`. Le lanceur le détecte et place le profil temporaire dans `~/snap/firefox/common/tmp`. Diagnostic : `npm run firefox -- --verbose`. Autre version de Firefox : `npm run firefox -- --firefox=deved` (ou un chemin vers l'exécutable).
 
-**Option C - vérification automatique (sans fenêtre)** : `npm run test:firefox` installe l'extension dans votre vrai Firefox (invisible, profil jetable), clique dans les champs de la page de test et affiche ✅/❌ pour chaque contrôle : injection ; soulignements et pastille sur textarea, input, éditeur riche, champ façon React, Shadow DOM ; correction appliquée et vue par l'application ; traits alignés sur les lignes visibles ; cadre qui défile (le trait suit et est coupé au bord) ; champ agrandi par `transform`, zoom CSS, densité de pixels 1,5 ; iframe `srcdoc` et éditeur `designMode` ; champ ajouté après chargement ; champs exclus ; fenêtre flottante pendant le défilement de la page. Le zoom navigateur (Ctrl +) lui-même n'est pas pilotable sans fenêtre : il reste à vérifier à la main. `node scripts/firefox-check.mjs --show` fait la même chose avec une fenêtre visible ; `--screens <dossier>` enregistre une capture de chaque champ.
+**Option C - vérification automatique (sans fenêtre)** : `npm run test:firefox` installe l'extension dans votre vrai Firefox (invisible, profil jetable), clique dans les champs de la page de test et affiche ✅/❌ pour chaque contrôle : injection ; soulignements et pastille sur textarea, input, éditeur riche, champ façon React, Shadow DOM ; correction appliquée et vue par l'application ; traits alignés sur les lignes visibles ; cadre qui défile (le trait suit et est coupé au bord) ; champ agrandi par `transform`, zoom CSS, densité de pixels 1,5 ; iframe `srcdoc` et éditeur `designMode` ; champ ajouté après chargement ; champs exclus ; fenêtre flottante pendant le défilement de la page ; éditeur embarqué ; reformulation avec un faux Ollama qui applique la même règle d'origine que le vrai ; Tout corriger puis Annuler ; texte de plus de 20 000 caractères ; champ vidé par la page. Le zoom navigateur (Ctrl +) lui-même n'est pas pilotable sans fenêtre : il reste à vérifier à la main. `node scripts/firefox-check.mjs --show` fait la même chose avec une fenêtre visible ; `--screens <dossier>` enregistre une capture de chaque champ (ces deux commandes supposent l'extension déjà construite).
 
-**Éditeur et tableau de bord embarqués** : l'icône Relis → **Ouvrir l'éditeur Relis**, ou dans un champ, la pastille → **Ouvrir dans l'éditeur Relis ↗** (le texte du champ y est transmis). C'est l'éditeur web (`apps/web`), construit dans `dist/editor/` par `npm run build:extension` ; il fonctionne sans serveur avec le moteur intégré. Note de relecture, alertes par catégorie, statistiques, **Tout corriger** (annulable), thème sombre. Le linter Mozilla signale 2 avertissements `UNSAFE_VAR_ASSIGNMENT` venant du code de React (`innerHTML` interne) ; Relis n'utilise pas `dangerouslySetInnerHTML`.
+**Éditeur embarqué, Tout corriger, Ollama** : l'usage est décrit dans le [`README.md`](../../README.md), § 7 à § 9. Côté Gecko : pour Ollama, l'arrière-plan retire l'en-tête `Origin` des seules requêtes que **Relis** envoie vers `localhost`, `127.0.0.1` ou `[::1]` sur `/api/…` (permission `webRequestBlocking`). Dans un champ, **Tout corriger (N)** n'applique que la première suggestion des alertes sûres ou confiantes, sans chevauchement ; **Annuler** reste proposé 6 secondes et Ctrl+Z fonctionne aussi.
 
-**Reformuler avec Ollama** (onglet Reformuler de l'éditeur embarqué) : Ollama refuse par défaut l'origine `moz-extension://` (403). L'arrière-plan retire l'en-tête `Origin` des requêtes que **Relis** envoie vers `localhost`, `127.0.0.1` ou `[::1]` sur `/api/…` (permission `webRequestBlocking`) ; les requêtes des sites web ne sont pas touchées. Vérifié par `npm run test:firefox` avec un faux Ollama.
-
-**Tout corriger dans les champs** : la liste de la pastille (2 alertes ou plus) propose **Tout corriger (N)** (première suggestion de chaque alerte, sans chevauchement), puis **Annuler** pendant 6 secondes (Ctrl+Z fonctionne aussi).
-
-**Option B - manuelle, dans votre Firefox habituel** :
-1. Depuis le dossier `app/` : `npm run build:extension`
-2. Dans Firefox, ouvrir l'adresse `about:debugging#/runtime/this-firefox` (ou `about:debugging` → **Ce Firefox**).
-3. **Charger un module complémentaire temporaire…** → choisir `apps/firefox-extension/dist/manifest.json`.
-4. Cliquer l'icône Relis dans la barre d'outils (menu « pièce de puzzle » si elle n'est pas épinglée) ; si un message demande l'accès aux sites, cliquer **Autoriser l'accès**.
-5. Recharger les onglets déjà ouverts, puis écrire « Je suis aller a l'ecole » dans n'importe quel champ : des soulignements et une pastille apparaissent en bas à droite du champ.
-6. Page de test complète : `node scripts/firefox.mjs --page-only` (ou `python3 -m http.server 8000 --directory apps/firefox-extension/test-pages`) puis ouvrir `http://localhost:8000/champs-complexes.html`.
-
-L'extension temporaire disparaît à la fermeture de Firefox : la recharger via `about:debugging` (bouton **Recharger** après chaque `npm run build:extension`). Pour voir ses erreurs : bouton **Examiner** de la carte Relis (console de l'arrière-plan) et console web de la page (F12) pour le script injecté.
+**Option B - manuelle, dans votre Firefox habituel** : suivre [« Installer l'extension » du `README.md`](../../README.md#installer-lextension). En complément :
+- l'icône Relis peut se trouver dans le menu « pièce de puzzle » si elle n'est pas épinglée ; des soulignements et une pastille apparaissent en bas à droite du champ ;
+- l'extension temporaire se recharge via `about:debugging` (bouton **Recharger** après chaque `npm run build:extension`) ;
+- ses erreurs se lisent avec le bouton **Examiner** de la carte Relis (console de l'arrière-plan) et la console web de la page (F12) pour le script injecté ;
+- page de test complète : `node scripts/firefox.mjs --page-only` (ou `python3 -m http.server 8000 --directory apps/firefox-extension/test-pages`) puis ouvrir `http://localhost:8000/champs-complexes.html`.
 
 Sans serveur lancé, l'extension utilise son moteur intégré (pastille normale, popup « Moteur intégré ») : tout fonctionne hors ligne.
 
@@ -71,9 +63,9 @@ Sans serveur lancé, l'extension utilise son moteur intégré (pastille normale,
 ## 4. Checklist de test manuel dans `about:debugging`
 
 Préparation :
-1. `npm install && npm run build:extension` à la racine du projet.
+1. `npm install && npm run build:extension` à la racine du dépôt.
 2. Facultatif : `npm run api` dans un autre terminal (serveur sur `http://localhost:8010`).
-3. Servir la page de test : `python3 -m http.server 8000 --directory apps/firefox-extension/test-pages` puis ouvrir `http://localhost:8000/champs-complexes.html` (ou l'ouvrir en `file://`).
+3. Ouvrir la page de test (§ 0, option B ; elle s'ouvre aussi en `file://`).
 
 Chargement :
 - [ ] Firefox ≥ 140 → `about:debugging` → **Ce Firefox** → **Charger un module complémentaire temporaire…** → `apps/firefox-extension/dist/manifest.json`.
