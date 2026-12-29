@@ -110,6 +110,7 @@ app/
 │   ├── FIREFOX.md            Audit Gecko, positionnement, checklist de test manuel
 │   └── test-pages/           Page de test des champs difficiles
 ├── scripts/                  dev.mjs, firefox.mjs (lanceur), firefox-check.mjs (tests dans le vrai Firefox)
+├── bench/                    Banc de fiabilité : fausses alertes et fautes corrigées, mesurées règle par règle
 ├── stress/                   Stress test : scripts, pages pièges, résultats et RAPPORT.md
 ├── docs/captures/            Captures d'écran de ce README
 ├── docker-compose.yml        API + éditeur (+ Redis en option)
@@ -279,9 +280,11 @@ Ollama n'accepte par défaut que les pages servies depuis cet ordinateur (`local
 
 ### Installer l'extension
 
-Firefox 140 ou plus récent (142 sur Android). Le plus simple : `npm run firefox` ouvre un Firefox jetable avec l'extension déjà chargée.
+Firefox 140 ou plus récent (142 sur Android).
 
-Dans votre Firefox habituel :
+**Pour l'utiliser** : [Relis sur addons.mozilla.org](https://addons.mozilla.org/firefox/addon/relis-correcteur/). Elle est signée par Mozilla et reste installée.
+
+**Pour la développer** : `npm run firefox` ouvre un Firefox jetable avec l'extension déjà chargée. Pour charger votre version dans votre Firefox habituel :
 
 ```bash
 npm run build:extension          # produit apps/firefox-extension/dist/
@@ -292,7 +295,7 @@ npm run build:extension          # produit apps/firefox-extension/dist/
 3. Si la popup affiche « Relis n'a pas encore accès aux pages web », cliquer **Autoriser l'accès**.
 4. Recharger les onglets ouverts, puis écrire « Je suis aller a l'ecole » dans un champ.
 
-L'extension temporaire disparaît à la fermeture de Firefox. Pour une installation durable, elle doit être signée par Mozilla (addons.mozilla.org, distribution publique ou non listée). Archive à envoyer : `npm run package -w @relis/firefox-extension` (nécessite `zip`).
+L'extension temporaire disparaît à la fermeture de Firefox. Pour publier une nouvelle version, l'archive à envoyer à Mozilla se construit avec `npm run package -w @relis/firefox-extension` (nécessite `zip`).
 
 Détails techniques (divergences Gecko, positionnement, latence) et checklist de test manuel : [`apps/firefox-extension/FIREFOX.md`](apps/firefox-extension/FIREFOX.md).
 
@@ -309,15 +312,19 @@ Détails techniques (divergences Gecko, positionnement, latence) et checklist de
 | `npm run build:all` | Éditeur, extension et vérification des types. |
 | `npm run firefox` | Lance Firefox avec l'extension et la page de test (`-- --verbose`, `-- --firefox=deved`). |
 | `npm test` | Tests unitaires (moteur, API, éditeur). |
-| `npm run verify` | Tests, construction de tout et vérification des types : ce que lance la vérification GitHub. |
+| `npm run verify` | Tests, construction de tout et vérification des types. Lancé par la vérification GitHub. |
+| `npm run bench:check` | Vérifie que la qualité mesurée des règles est à jour (~1,5 min). Lancé par la vérification GitHub. |
+| `npm run bench:quality` | Régénère cette mesure après avoir modifié une règle (à commiter). |
+| `npm run bench` | Mesure complète, rapport dans `bench/report/` (~10 min). |
 | `npm run test:firefox` | Vérification automatique de l'extension dans le vrai Firefox, sans fenêtre. |
 | `npm run typecheck` | Vérification TypeScript de tous les paquets. |
 
 ## 11. Tests et qualité
 
-- **`npm test`** : 152 tests (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux, pool de threads, cloisonnement par clé, persistance) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
+- **`npm test`** : tests unitaires (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux, pool de threads, cloisonnement par clé, persistance) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
 - **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, reformulation avec Ollama depuis l'extension (avec un faux Ollama qui applique la même règle d'origine que le vrai), Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
-- **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify` à chaque envoi sur `main` et à chaque pull request (ou à la main : onglet *Actions* → *CI* → *Run workflow*).
+- **Banc de fiabilité** ([`bench/README.md`](bench/README.md)) : mesure, règle par règle, les fausses alertes sur du texte publié et relu, et les fautes bien corrigées. Après avoir modifié une règle, lancer `npm run bench:quality`, sinon la vérification GitHub échoue.
+- **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify` et `npm run bench:check` à chaque envoi sur `main` et à chaque pull request (ou à la main : onglet *Actions* → *CI* → *Run workflow*).
 - **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
 
 ### Stress test
