@@ -12,7 +12,7 @@ import { describe, type Rule } from './types.ts';
  * Registre des règles. Pour ajouter une règle : créer un objet `Rule` (voir rules/types.ts) et
  * l'ajouter à la liste de sa langue, puis incrémenter RULES_VERSION (invalide le cache).
  */
-export const RULES_VERSION = '2026.12.1';
+export const RULES_VERSION = '2026.12.2';
 
 const LANGUAGE_RULES = {
   fr: FRENCH_RULES,

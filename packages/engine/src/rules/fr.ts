@@ -5,6 +5,7 @@ import { sentenceInitialWords } from './spelling.ts';
 import { H_ASPIRE, startsWithVowelSound } from './fr-phonetics.ts';
 import { EXTRA_CONFUSIONS, FRENCH_EXTRA_RULES } from './fr-extra.ts';
 import { homophoneRule } from './fr-homophones.ts';
+import { frenchConfusionsRule } from './fr-confusions.ts';
 import { lexicalAgreementRule } from './fr-lexical.ts';
 import { analysesOf } from './morpho.ts';
 import { regexRule, wordPatternRule, words, type RegexPattern, type WordPattern } from './patterns.ts';
@@ -254,6 +255,9 @@ export const pluralAgreementRule: Rule = {
       // « Dans les année », « Pour les projet » : une préposition en majuscule n'est pas un sujet.
       if (d === 'les' && previous?.kind === 'word' && (SUBJECTS.has(lower(previous)) || lower(previous) === 'en' || (/^\p{Lu}/u.test(previous.text) && !analysesOf(ctx.lexicon, previous.text.toLowerCase()).some((a) => ['preposition', 'conjunction', 'adverb', 'determiner'].includes(a.pos ?? ''))))) continue;
       if (ORDINAL.test(n) && ['et', 'ou'].includes(lower(tokens[i + 2]))) continue;
+      // « il ses trompé », « leurs dire » : ce n'est pas un déterminant, la règle des confusions s'en charge.
+      if (d === 'ses' && previous?.kind === 'word' && ['il', 'elle', 'on', 'qui'].includes(lower(previous))) continue;
+      if (d === 'leurs' && ['dire', 'devoir', 'pouvoir'].includes(n)) continue;
       // « un fait divers deviné », « des femmes si différentes pénètre » : adjectif postposé, pas déterminant.
       if (['divers', 'diverses', 'différents', 'différentes', 'certains', 'certaines', 'nombreux', 'nombreuses'].includes(d) && previous?.kind === 'word'
         && (['si', 'très', 'fort', 'bien', 'trop', 'assez', 'plus', 'moins', 'aussi'].includes(lower(previous)) || analysesOf(ctx.lexicon, previous.text).some((a) => a.pos === 'noun'))
@@ -362,6 +366,8 @@ export const auxiliaryParticipleRule: Rule = {
       const stem = v.slice(0, -2);
       const participle = stem + 'é';
       if (!speller.isCorrect(v) || !speller.isCorrect(participle)) continue;
+      // « elle avait été chercher son fils » : « être » vaut « aller ».
+      if (a === 'été' && AVOIR.has(p) && ['le', 'la', "l'", 'les', 'un', 'une', 'des', 'du', 'son', 'sa', 'ses', 'leur', 'leurs', 'mon', 'ma', 'mes'].includes(lower(tokens[j + 1]))) continue;
       // « était officier de police » : nom en -er.
       if (isEtre && analysesOf(ctx.lexicon, v).some((x) => x.pos === 'noun') && ['de', "d'", 'du', 'des'].includes(lower(tokens[j + 1]))) continue;
       if (/ier$/.test(v) && !speller.isCorrect(stem + 'ons')) continue;
@@ -907,4 +913,5 @@ export const FRENCH_RULES: Rule[] = [
   ...FRENCH_EXTRA_RULES,
   homophoneRule,
   lexicalAgreementRule,
+  frenchConfusionsRule,
 ];
