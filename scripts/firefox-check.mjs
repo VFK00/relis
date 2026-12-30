@@ -599,10 +599,12 @@ try {
   console.error('Échec :', error.message);
   code = 2;
 } finally {
+  // Firefox en paquet Snap refuse le signal (EACCES) : on lui demande d'abord de se fermer lui-même.
+  firefox.on('error', () => {});
   try {
-    await send('session.end', {});
+    await Promise.race([send('browser.close', {}), sleep(5000)]);
   } catch {}
-  firefox.kill('SIGTERM');
+  if (firefox.exitCode === null) firefox.kill('SIGTERM');
   server.close();
   await sleep(500);
   rmSync(profile, { recursive: true, force: true });
