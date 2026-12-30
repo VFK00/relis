@@ -22,6 +22,18 @@ export function verbAgrees(lexicon: Lexicon | null, form: string, person: 1 | 2 
     .some((a) => usable(a) && (a.pos === 'verb' || a.pos === 'auxiliary') && FINITE.has(a.mood ?? '') && a.person === person && a.number === number);
 }
 
+const MAX_RECENT = 4000;
+const recent = new WeakMap<Lexicon, Map<string, Analysis[]>>();
+
 export function analysesOf(lexicon: Lexicon | null, form: string): Analysis[] {
-  return lexicon ? lexicon.analyses(form).filter(usable) : [];
+  if (!lexicon) return [];
+  let known = recent.get(lexicon);
+  if (!known) recent.set(lexicon, (known = new Map()));
+  let found = known.get(form);
+  if (!found) {
+    // Plusieurs règles relisent les mêmes mots : on garde les derniers, sans laisser grossir la mémoire.
+    if (known.size >= MAX_RECENT) known.clear();
+    known.set(form, (found = Object.freeze(lexicon.analyses(form).filter(usable)) as Analysis[]));
+  }
+  return found;
 }
