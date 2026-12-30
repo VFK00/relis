@@ -65,7 +65,7 @@ const MODAL_ETRE = new Set(['pouvoir', 'devoir', 'sembler', 'paraître', 'aller'
 /** « elles sont fait pour », « ci-joint », « y compris » : invariables ou trop ambigus. */
 const NEVER_ATTRIBUTE = new Set(['autres', 'chic', 'littoral', 'fait', 'dit', 'tel', 'tout', 'tous', 'toute', 'toutes', 'fort', 'haut', 'court', 'bas', 'juste', 'plein', 'seul', 'même', 'compris', 'vu', 'excepté', 'passé', 'soi-disant', 'ok', 'super', 'standard', 'demi', 'certain', 'autre', 'sensé', 'censé', 'quelque', 'tant', 'gratis', 'net', 'droit', 'sympa', 'clair', 'nul', 'or', 'bel', 'neuf', 'parlant']);
 const COLOURS = new Set(['bleu', 'rouge', 'vert', 'jaune', 'noir', 'blanc', 'gris', 'brun', 'rose', 'violet', 'beige', 'mauve', 'marron', 'orange', 'roux', 'blond', 'châtain', 'pourpre', 'vermillon', 'turquoise', 'kaki', 'crème', 'ivoire', 'doré', 'argenté']);
-const INVARIABLE_USE = new Set(['haut', 'bas', 'court', 'fort', 'grand', 'ferme', 'net', 'droit', 'cher', 'dur', 'clair', 'bon', 'moyen', 'plein', 'mi', 'demi', 'semi', 'fin', 'premier', 'second', 'dernier', 'petit', 'gros', 'long', 'seul', 'tel', 'tout', 'même', 'sauf', 'maximum', 'minimum', 'standard', 'express', 'nature', 'compris', 'passé', 'excepté', 'vu', 'inclus', 'joint', 'public', 'type', 'clé', 'record', 'pilote', 'phare', 'maison', 'surprise', 'littoral', 'chic', 'mode', 'pop', 'rock', 'snob', 'antichoc', 'limite', 'cible', 'libre', 'double', 'simple', 'multiple', 'unique', 'grandeur', 'sud', 'nord', 'est', 'ouest', 'mort']);
+const INVARIABLE_USE = new Set(['lavallière', 'haut', 'bas', 'court', 'fort', 'grand', 'ferme', 'net', 'droit', 'cher', 'dur', 'clair', 'bon', 'moyen', 'plein', 'mi', 'demi', 'semi', 'fin', 'premier', 'second', 'dernier', 'petit', 'gros', 'long', 'seul', 'tel', 'tout', 'même', 'sauf', 'maximum', 'minimum', 'standard', 'express', 'nature', 'compris', 'passé', 'excepté', 'vu', 'inclus', 'joint', 'public', 'type', 'clé', 'record', 'pilote', 'phare', 'maison', 'surprise', 'littoral', 'chic', 'mode', 'pop', 'rock', 'snob', 'antichoc', 'limite', 'cible', 'libre', 'double', 'simple', 'multiple', 'unique', 'grandeur', 'sud', 'nord', 'est', 'ouest', 'mort']);
 const COUNTERS = new Set(['centaine', 'dizaine', 'douzaine', 'quinzaine', 'vingtaine', 'trentaine', 'quarantaine', 'cinquantaine', 'soixantaine', 'millier', 'milliers', 'centaines', 'dizaines', 'douzaines', 'million', 'millions', 'milliard', 'milliards', 'multitude']);
 const MONTHS = new Set(['vendémiaire', 'brumaire', 'frimaire', 'nivôse', 'pluviôse', 'ventôse', 'germinal', 'floréal', 'prairial', 'messidor', 'thermidor', 'fructidor', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']);
 const NUMERALS = new Set(['deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'cent', 'cents', 'mille']);
@@ -448,6 +448,15 @@ export function groupAgreementHits(ctx: RuleContext, lexicon: Lexicon): RuleHit[
       if (head.some(adjectival) && an.some((a) => a.pos === 'noun') && !an.some(pastParticiple)) return;
       if (det.number === 's' && wrongNumber) for (let q = i - 1; q >= Math.max(v.sentence(i)[0], i - 9); q--) if (['et', 'ou', 'ni', 'comme'].includes(v.low(q))) return;
       if (earlierHead(i, adjectives)) return;
+      const joined = ['et', 'ou', 'ni'].includes(v.low(i - 1));
+      // « du dioxyde d'azote et des particules générés » : le masculin l'emporte.
+      if (wrongGender && joined && (adjectives.every((a) => a.gender === 'm') || adjectives.some(pastParticiple))) return;
+      // « à une destination, à une pensée artistiques »
+      if (det.number === 's' && wrongNumber && COMPLEMENT_HEADS.has(v.low(i - 1)) && tokens[i - 2]?.text === ',') return;
+      // « je revenais vers la pelouse, persuadé qu'elle… », « voguer sur les flots, accompagné de… » : c'est le sujet.
+      if (/^(?:accompagné|persuadé|convaincu|certain|sûr|assuré|étonné|ravi|surpris)e?s?$/u.test(word) && (word.startsWith('accompagné') || ['que', "qu'"].includes(v.low(k + 1)))) return;
+      // « il avait avec quelques amis désigné… » : participe d'« avoir ».
+      if (adjectives.some(pastParticiple)) for (let q = i - 1; q >= i - 4; q--) if (AVOIR[v.low(q)] && v.of(q + 1).some((a) => a.pos === 'preposition')) return;
       // « la langue et la culture françaises », « le père ou la mère désignés »
       if (det.number === 's' && wrongNumber && (['et', 'ou', 'ni', 'comme'].includes(v.low(i - 1)) || tokens[i - 1]?.text === ',')) return;
       const target = g ?? (adjectives[0]!.gender === 'f' ? 'f' : 'm');
@@ -478,7 +487,7 @@ export function groupAgreementHits(ctx: RuleContext, lexicon: Lexicon): RuleHit[
     for (let k = i - 1; k >= Math.max(from, i - 14); k--) {
       const w = v.word(k);
       if (!w) {
-        if (tokens[k]!.kind === 'number' || /^[«»"“”]$/u.test(tokens[k]!.text) || (tokens[k]!.text === ',' && k === i - 1)) continue;
+        if (tokens[k]!.kind === 'number' || /^[«»"“”]$/u.test(tokens[k]!.text) || (tokens[k]!.text === ',' && (k === i - 1 || ['des', 'du', 'de', "d'", 'aux', 'au'].includes(v.low(k + 1))))) continue;
         return false;
       }
       const l = v.low(k);
@@ -491,6 +500,18 @@ export function groupAgreementHits(ctx: RuleContext, lexicon: Lexicon): RuleHit[
       if (!an.some((a) => a.pos === 'noun' || adjectival(a) || a.pos === 'adverb')) return false;
     }
     return false;
+  }
+
+  /** « la peau fine, la construction hardie, l'architecture apparaissaient » : plusieurs sujets à la file. */
+  function enumerated(i: number): boolean {
+    const [from] = v.sentence(i);
+    let comma = -1;
+    for (let q = i - 1; q >= Math.max(from, i - 4) && comma < 0; q--) if (tokens[q]!.text === ',') comma = q;
+    if (comma < 0) return false;
+    let q = comma - 1;
+    while (q > from && tokens[q]!.text !== ',') q--;
+    const first = tokens[q]!.text === ',' ? q + 1 : q;
+    return tokens[q]!.text === ',' || Boolean(DETERMINERS[v.low(first)]) || v.low(first) === v.low(comma + 1);
   }
 
   function subject(i: number, d: string): void {
@@ -533,7 +554,7 @@ export function groupAgreementHits(ctx: RuleContext, lexicon: Lexicon): RuleHit[
     // « une grâce et un abandon qui rappellent », « la forme et la couleur qui changent » : sujets réunis.
     if (relative) for (let q = i - 1; q >= Math.max(v.sentence(i)[0], i - 10); q--) if (number === 's' ? ['et', 'ou', 'ni', 'comme', ','].includes(v.word(q) ? v.low(q) : tokens[q]!.text) : v.low(q) === 'que') return;
     // « La formation à six membres qui a… », « le fonds de 150 000 euros qui a… » : l'antécédent est avant.
-    const inner = relative && number === 'p' && v.of(i - 1).some((a) => a.pos === 'preposition') && !v.opens(i - 1);
+    const inner = relative && number === 'p' && !v.opens(i - 1) && (v.of(i - 1).some((a) => a.pos === 'preposition') || (['et', 'ou', 'puis'].includes(v.low(i - 1)) && NUMERALS.has(v.low(i - 2))));
     if (inner) for (let q = i - 2; q >= Math.max(v.sentence(i)[0], i - 8); q--) if (v.of(q).some((a) => a.pos === 'noun' && hasNumber(a, 's'))) return;
     // « Trois hommes et un couffin est un film » : un titre compte pour un singulier.
     if (!relative && !pronoun && number === 'p' && v.opens(i) && determinerAt(v, i) && !DETERMINERS[d] && ['est', 'était', 'fut', 'sera'].includes(v.low(at)) && v.of(at + 1).some((a) => a.pos === 'determiner')) return;
@@ -559,6 +580,7 @@ export function groupAgreementHits(ctx: RuleContext, lexicon: Lexicon): RuleHit[
       return;
     }
     if (pronoun) return;
+    if (number === 's' && enumerated(i)) return;
     if (relative && guard([{ ...(v.of(at)[0] ?? {}), pos: 'adjective', gender: 'e', number: number === 'p' ? 's' : 'p' } as Analysis])) return;
     verb(at, number, label, relative);
   }

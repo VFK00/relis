@@ -38,6 +38,10 @@ describe('groupe nominal', () => {
     'Il a compté vingt et un complices.',
     'Il est tout d’un coup inquiet.',
     'Les lignes grande vitesse sont chères.',
+    'Le gaz contient du soufre et des particules très fines produits par le four.',
+    'Il rentrait vers la maison persuadé qu’elle dormait.',
+    'Il avait avec quelques voisins préparé la fête.',
+    'Il obéit à une règle, à une pensée anciennes.',
   ]);
 });
 
@@ -61,6 +65,8 @@ describe('sujet, verbe et attribut', () => {
     'Elles se sont parlé longtemps.',
     'Elles se sont succédé à la barre.',
     'À quelle époque la guerre a-t-elle eu lieu ?',
+    'La façade claire, la porte haute, la tour ronde apparaissaient.',
+    'Il écoute la formation à huit puis sept membres qui lui a succédé.',
   ]);
 });
 
@@ -147,6 +153,7 @@ describe('confusions courantes', () => {
     'Il la fait rire.',
     'Si on la lui avait décrite, il aurait compris.',
     'On n’a rien mangé.',
+    'On n’aurait pu mieux dire.',
     'C’est lui qui vous avait prévenu.',
     'Il nous somme de partir.',
     'L’un d’entre vous qui a raison parlera.',

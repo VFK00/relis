@@ -112,7 +112,8 @@ function homophones(v: View, i: number, l: string, push: Push): void {
   // « il a était malade »
   if (['était', 'étais', 'étaient'].includes(l) && [1, 2].some((n) => AVOIR.has(v.low(i - n)) && v.low(i - n) !== 'eu' && (n === 1 || v.adverb(i - 1)))) push(i, i, ['été'], 'ETAIT_ETE', 'Après « avoir », le participe : « {r} ».');
   // « on n'a mangé »
-  if (l === "n'" && v.low(i - 1) === 'on' && AVOIR.has(at(1))) {
+  // « on n'aurait pu dire » : négation littéraire sans « pas ».
+  if (l === "n'" && v.low(i - 1) === 'on' && AVOIR.has(at(1)) && !['pu', 'su', 'osé', 'cessé'].includes(at(2))) {
     const [from, to] = v.sentence(i);
     let negated = false;
     for (let q = from; q < to; q++) if (NEGATIONS.has(v.low(q))) negated = true;

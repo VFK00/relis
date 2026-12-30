@@ -237,7 +237,8 @@ export function formHits(ctx: RuleContext, v: View, push: Push): void {
     const at = (k: number): string => v.low(i + k);
     const say = (k: number, fix: string, why: string): void => {
       const token = tokens[i + k]!;
-      push(token, [preserveCase(token.text, fix)], 'LOCUTION', why, true);
+      // « Moyen Age » : un accent sur une capitale se corrige au clic, jamais d'office.
+      push(token, [preserveCase(token.text, fix)], 'LOCUTION', why, !/^A/u.test(token.text));
     };
     if (l === 'à' && at(1) === 'tord') say(1, 'tort', 'On écrit « {r} » (« à tort ou à raison »).');
     else if (l === 'de' && at(1) === 'part' && ['son', 'sa', 'ses', 'leur', 'leurs'].includes(at(2))) say(1, 'par', '« De par » signifie « en raison de » : « {r} ».');
