@@ -43,7 +43,7 @@ Fonctionne **sans serveur et hors ligne** : l'éditeur et l'extension embarquent
 
 **Correction**
 - Orthographe (dictionnaires Hunspell compilés, suggestions classées : « chevals » → « chevaux », « erreure » → « erreur »).
-- Grammaire : participe passé après auxiliaire, subjonctif après « il faut que », « a » / « à », « si j'aurais », « plus meilleur », accords simples, confusions courantes (sa/ça, on/ont, ou/où…).
+- Grammaire : participe passé après auxiliaire, subjonctif après « il faut que », « a » / « à », « si j'aurais », « plus meilleur », accords du groupe nominal, du verbe et de l'attribut avec le sujet, confusions courantes (sa/ça, on/ont, ou/où, tout/tous, leur/leurs, tache/tâche…).
 - Typographie et ponctuation : espaces avant `; : ! ?`, espaces en trop, élision, majuscules. Le **mode exigeant** ajoute apostrophe ’, guillemets « », tirets, espaces insécables.
 - Style : pléonasmes, répétitions (« c'est c'est »), tournures familières (« malgré que », « au niveau de »).
 - Langues : **français**, **anglais** (US, GB…), **espagnol**, **allemand** (DE, AT, CH), détection automatique.
