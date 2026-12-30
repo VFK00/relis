@@ -307,6 +307,29 @@ export const homophoneRule: Rule = {
       const pronounSubject = ['il', 'elle', 'ils', 'elles', "l'on", 'nous', 'vous'].includes(n);
       const pureNoun = commonNoun && !of(prev).some((a) => isVerb(a) || a.pos === 'adjective');
       if ((properNoun || pureNoun) && pronounSubject && finiteWithin(i + 2, 3) && !['ne', "n'"].includes(lower(word(i + 2)))) return 'maybe';
+      // « là ou la terre est riche », « n'importe ou, n'importe quand »
+      if (p === 'là' && !['là', 'ici', 'ailleurs', 'là-bas', 'pas', 'non'].includes(n) && (subjectStart || ['se', "s'"].includes(n))) return 'maybe';
+      // « à Lyon, ou il enseigne », « en Égypte, ou des officiers se mutinent » : lieu, virgule, proposition.
+      const comma = tokens[i - 1]?.text === ',' ? word(i - 2) : undefined;
+      const place = comma ?? prev;
+      const placeIsProper = Boolean(place && capitalized(place) && !initial.has(place) && !of(place).some((a) => isVerb(a)));
+      const locative = placeIsProper && ['à', 'au', 'aux', 'en', 'dans', 'de', 'du', "d'", 'des', 'vers', 'pour', 'chez'].some((w) => [lower(word(i - (comma ? 3 : 2))), lower(word(i - (comma ? 4 : 3)))].includes(w));
+      if (comma && locative && pronounSubject && finiteWithin(i + 2, 3)) return 'maybe';
+      // « … sur plusieurs étages ou se trouvent… » : verbe réfléchi sans sujet.
+      if (['se', "s'"].includes(n) && (pureNoun || placeIsProper) && !comma && of(word(i + 2)).some((a) => isVerb(a) && FINITE.has(a.mood ?? '')) && !tokens.slice(Math.max(0, i - 12), i).some((x) => ['se', "s'"].includes(lower(x)))) return 'maybe';
+      // « une course ou chaque équipe court » : après un verbe déjà conjugué, un groupe sujet suivi de son verbe.
+      if ((pureNoun || locative) && NOUN_MARKERS.has(n) && !['des', 'du', 'au', 'aux'].includes(n)) {
+        let k = i + 2;
+        while (k < i + 5 && word(k) && !of(word(k)).some((a) => a.pos === 'noun')) k++;
+        const verb = word(k + 1);
+        const analyses = of(verb);
+        const before = tokens.slice(Math.max(0, i - 25), i);
+        const cut = before.map((x) => x.kind === 'punct' && /[.;:!?]/u.test(x.text)).lastIndexOf(true);
+        const clause = before.slice(cut + 1);
+        const surelyVerb = (list: typeof analyses): boolean => list.length > 0 && list.every((a) => isVerb(a) && FINITE.has(a.mood ?? ''));
+        const certain = surelyVerb(analyses) || ['est', 'était', 'a', 'avait', 'sont', 'étaient', 'ont', 'avaient', 'fut', 'peut', 'doit'].includes(lower(verb));
+        if (certain && clause.some((x) => x.kind === 'word' && (surelyVerb(of(x)) || ['est', 'a'].includes(lower(x)))) && !clause.some((x) => ['si', "s'", 'soit', 'que', "qu'", 'qui', 'quel', 'quelle', 'quels', 'quelles'].includes(lower(x)))) return 'maybe';
+      }
       return undefined;
     };
     const found: Found[] = [];

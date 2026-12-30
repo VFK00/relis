@@ -9,6 +9,7 @@
  */
 import type { Analysis, Lexicon } from '../lexicon/lexicon.ts';
 import type { Token } from '../text/tokenize.ts';
+import { groupAgreementHits } from './fr-accord.ts';
 import { genderAgreementHits } from './fr-gender.ts';
 import { analysesOf } from './morpho.ts';
 import { lower, preserveCase, t, type Rule, type RuleContext, type RuleHit } from './types.ts';
@@ -218,7 +219,7 @@ export const lexicalAgreementRule: Rule = {
       const participle = `${target.text.slice(0, -2)}é`;
       if (!analysesOf(lexicon, participle).some(pastParticiple)) continue;
       // « il a été chercher le pain » (= il est allé chercher) : tournure familière correcte.
-      if (DETERMINERS.has(lower(word(j + 1))) || ['me', 'te', 'se', 'nous', 'vous', 'lui'].includes(lower(word(i + 1)))) continue;
+      if (DETERMINERS.has(lower(word(j + 1))) || of(word(j + 1)).some((a) => a.pos === 'determiner') || ['me', 'te', 'se', 'nous', 'vous', 'lui'].includes(lower(word(i + 1)))) continue;
       const stem = target.text.slice(0, -2);
       push(target, participle, 'ETE_PARTICIPE', { fr: `Après « été », le participe passé : « ${participle} ».`, en: `Use the past participle “${participle}”.` }, { fr: 'Participe passé', en: 'Past participle' });
       hits[hits.length - 1]!.replacements.push(`${stem}ée`, `${stem}és`, `${stem}ées`);
@@ -280,6 +281,8 @@ export const lexicalAgreementRule: Rule = {
         if (!agreeing.length || !agreeing.every((a) => (a.pos === 'adjective' || pastParticiple(a)) && a.number === 's' && a.gender !== 'f')) continue;
         // « ce sont », « se l'étaient disputé » (accord avec le complément placé avant).
         if (['ce', "c'", "l'", 'le', 'la', 'les', 'en'].includes(lower(word(i - 1)))) continue;
+        // « elles se sont parlé », « ils se sont succédé » : complément indirect, participe invariable.
+        if (['se', "s'"].includes(lower(word(i - 1))) && /^(?:parlé|succédé|téléphoné|menti|souri|ri|nui|plu|déplu|suffi|survécu|ressemblé|permis|promis|rendu|dit|écrit|demandé|donné|fait)$/u.test(next.text)) continue;
         const plural = [`${next.text}s`, next.text.replace(/al$/u, 'aux'), next.text.replace(/eau$/u, 'eaux')].find((c) => c !== next.text && analysesOf(lexicon, c).some((a) => (a.pos === 'adjective' || pastParticiple(a)) && a.number === 'p'));
         if (!plural) continue;
         push(next, plural, 'ATTRIBUT_PLURIEL', { fr: `Le sujet est au pluriel : « ${plural} ».`, en: `Use the plural “${plural}”.` }, { fr: 'Accord en nombre', en: 'Number agreement' });
@@ -366,6 +369,8 @@ export const lexicalAgreementRule: Rule = {
       if (own < 0 || own > 4) continue;
       // Mot refusé par le dictionnaire (« travails ») : l'orthographe s'en charge.
       if (ctx.speller && !ctx.speller.isCorrect(target.text)) continue;
+      // « a été actée » : un participe rare, à sa place derrière l'auxiliaire.
+      if (/^(?:été|est|sont|être|a|ont|avait|avaient|ayant|avoir|était|étaient)$/u.test(lower(word(i - 1))) && analysesOf(lexicon, target.text).some((a) => a.mood === 'participle')) continue;
       // Passage étranger ou nom propre voisin : on ne juge pas.
       if ([word(i - 1), word(i + 1)].some((n) => n && /^\p{Lu}/u.test(n.text) && i > 0 && n === word(i + 1))) continue;
       let best = -1;
@@ -382,6 +387,10 @@ export const lexicalAgreementRule: Rule = {
       }
       const strong = (own <= 3 && best >= 7) || (own <= 4 && best >= 8);
       if (!strong || second > best - 1) continue;
+      // La faute de frappe donne un mot de la même place : même catégorie, même nombre, et pas une forme de la même famille.
+      const written = analysesOf(lexicon, target.text);
+      const fits = analysesOf(lexicon, bestWord).some((b) => written.some((a) => a.pos === b.pos && (a.number === b.number || a.number === 'i' || b.number === 'i') && a.mood === b.mood));
+      if (!fits || target.text.startsWith(bestWord.slice(0, Math.max(5, bestWord.length - 1)))) continue;
       push(target, bestWord, 'FRAPPE_RARE', { fr: `« ${target.text} » est rare ici : vouliez-vous écrire « ${bestWord} » ?`, en: `Did you mean “${bestWord}”?` }, { fr: 'Faute de frappe ?', en: 'Typo?' });
       hits[hits.length - 1]!.confident = false;
     }
@@ -395,6 +404,11 @@ export const lexicalAgreementRule: Rule = {
       push(tok, `${m[1]}-là`, 'TIRET_LA', { fr: `On écrit « ${m[1]}-là », avec un accent.`, en: `Write “${m[1]}-là”.` }, { fr: 'Accent', en: 'Accent' });
     }
     hits.push(...genderAgreementHits(ctx, lexicon));
-    return hits;
+    // Le groupe nominal et le sujet, quand ils sont reconnus, tranchent mieux que les mots voisins.
+    const group = groupAgreementHits(ctx, lexicon);
+    const fix = new Map(group.map((h) => [h.offset, h.replacements[0]]));
+    const kept = hits.filter((h) => !fix.has(h.offset) || fix.get(h.offset) === h.replacements[0]);
+    const same = new Set(kept.map((h) => h.offset));
+    return [...kept, ...group.filter((h) => !same.has(h.offset))];
   },
 };

@@ -70,7 +70,11 @@ export function t(messages: Partial<Record<BaseLanguage, string>> & { en: string
 }
 
 export const isWord = (token: Token | undefined): token is Token => token?.kind === 'word';
-export const lower = (token: Token | undefined): string => (token ? token.text.toLowerCase().replace(/’/g, "'") : '');
+export const lower = (token: Token | undefined): string => {
+  if (!token) return '';
+  const text = token.text.toLowerCase();
+  return text.includes('’') ? text.replaceAll('’', "'") : text;
+};
 
 /** Index (dans `significant`) des tokens appartenant à la phrase. */
 export function sentenceTokens(ctx: RuleContext, sentence: Sentence): Token[] {
