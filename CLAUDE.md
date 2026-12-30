@@ -9,8 +9,9 @@ Installation, commandes, API : [`README.md`](README.md). Mesure de la qualité :
 
 1. Suivre « Contribuer : ajouter une règle » du `README.md` : cas positif **et** cas sans fausse alerte, puis
    `RULES_VERSION` incrémenté.
-2. `safe: true` seulement si la correction est vraie à coup sûr : **« Tout corriger » n'applique que le sûr**. Dans le
-   doute, la correction demande un clic.
+2. `safe: true` seulement si la correction est vraie à coup sûr. **« Tout corriger » applique toute alerte
+   `confident`** : une suggestion unique l'est d'office, sauf style, redondance et orthographe. Dans le doute, poser
+   `confident: false` : la correction demande alors un clic. Omettre `safe` ne suffit pas.
 3. `npm run bench:quality`, et commiter `quality.ts`. Ce fichier est généré : jamais modifié à la main.
 4. `npm run verify`, puis `npm run test:firefox` si l'extension est touchée.
 

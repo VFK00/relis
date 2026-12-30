@@ -518,8 +518,8 @@ class FieldController {
   }
 
   /**
-   * « Tout corriger » : première suggestion de chaque alerte, de la fin vers le début (les offsets
-   * des alertes précédentes restent valables). Chaque remplacement passe par execCommand, donc
+   * « Tout corriger » : première suggestion de chaque alerte `confident`, de la fin vers le début (les
+   * offsets des alertes précédentes restent valables). Chaque remplacement passe par execCommand, donc
    * Ctrl+Z fonctionne aussi ; le bouton « Annuler » restaure tout d'un coup.
    */
   private applyAll(): void {

@@ -65,7 +65,7 @@ Fonctionne **sans serveur et hors ligne** : l'éditeur et l'extension embarquent
 
 ## 2. Démarrage rapide
 
-Prérequis : **Node.js ≥ 20** (testé avec 24) et npm ≥ 10. Docker est facultatif.
+Prérequis : **Node.js ≥ 20** (la vérification GitHub utilise Node 22) et npm ≥ 10. Docker est facultatif.
 
 > Toutes les commandes se lancent **dans ce dossier** (celui qui contient ce `README.md` et `package.json`). Depuis un autre dossier, npm répond `Could not read package.json`.
 
@@ -95,12 +95,13 @@ curl -s -X POST http://localhost:8010/v2/check \
 ## 3. Organisation du dépôt
 
 ```
-app/
+relis/
 ├── packages/engine/          Moteur partagé (TypeScript) : règles, orthographe, détection de langue, cache
-│   ├── src/rules/            Règles par langue : fr.ts, fr-grammar.ts, en.ts, es-de.ts, generic.ts
+│   ├── src/rules/            Règles par langue : fr.ts et fr-*.ts, en.ts, es-de.ts, generic.ts
 │   ├── src/spell/            Correcteur orthographique (liste compacte + distance d'édition pondérée)
 │   ├── src/client/           Fonctions pour les interfaces (appliquer des corrections, catégories…)
-│   ├── scripts/              Compilation des dictionnaires Hunspell (npm run dicts)
+│   ├── scripts/              Compilation des dictionnaires (npm run dicts) et du lexique français
+│   ├── lexicon/              Lexique morphologique français (versionné)
 │   ├── dictionaries/         Dictionnaires compilés (générés, non versionnés) et leurs licences
 │   └── test/                 Tests unitaires du moteur
 ├── services/api/             API HTTP (Fastify) : /v2/check, /v2/languages, /v2/rules, /v2/words
@@ -150,7 +151,7 @@ app/
 
 ## 5. Le moteur (`packages/engine`)
 
-**Règles par langue** (règles communes comprises) : français 29, anglais 19, espagnol 16, allemand 15. Liste complète : `GET /v2/rules?language=fr-FR`.
+**Règles par langue** (règles communes comprises) : français 40, anglais 19, espagnol 16, allemand 15. Liste complète : `GET /v2/rules?language=fr-FR`.
 
 **Confiance des suggestions.** Chaque alerte peut porter deux drapeaux, extensions ignorées par les clients LanguageTool :
 
@@ -295,7 +296,7 @@ npm run build:extension          # produit apps/firefox-extension/dist/
 3. Si la popup affiche « Relis n'a pas encore accès aux pages web », cliquer **Autoriser l'accès**.
 4. Recharger les onglets ouverts, puis écrire « Je suis aller a l'ecole » dans un champ.
 
-L'extension temporaire disparaît à la fermeture de Firefox. Pour publier une nouvelle version, l'archive à envoyer à Mozilla se construit avec `npm run package -w @relis/firefox-extension` (nécessite `zip`).
+L'extension temporaire disparaît à la fermeture de Firefox. Pour publier une nouvelle version, l'archive à envoyer à Mozilla se construit avec `npm run dicts` puis `npm run package -w @relis/firefox-extension` (nécessite `zip`).
 
 Détails techniques (divergences Gecko, positionnement, latence) et checklist de test manuel : [`apps/firefox-extension/FIREFOX.md`](apps/firefox-extension/FIREFOX.md).
 
@@ -322,10 +323,10 @@ Détails techniques (divergences Gecko, positionnement, latence) et checklist de
 ## 11. Tests et qualité
 
 - **`npm test`** : tests unitaires (Vitest) sur le moteur (règles, offsets UTF-16, suggestions, détection de langue, régressions du stress test), l'API (formats, erreurs, CORS, limites, confidentialité des journaux, pool de threads, cloisonnement par clé, persistance) et la reformulation (analyse des réponses, différences mot à mot, erreurs).
-- **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre, clique dans les champs de la page de test et affiche ✅ ou ❌ pour chaque contrôle : soulignements, correction vue par l'application, cadres qui défilent, `transform`, zoom CSS, densité de pixels 1,5, iframes, champs ajoutés après chargement, champs exclus, éditeur embarqué, reformulation avec Ollama depuis l'extension (avec un faux Ollama qui applique la même règle d'origine que le vrai), Tout corriger puis Annuler. `--show` affiche la fenêtre, `--screens <dossier>` enregistre une capture par champ.
+- **`npm run test:firefox`** : installe l'extension dans Firefox sans fenêtre et vérifie ses contrôles sur la page de test ; liste et options dans [`FIREFOX.md`](apps/firefox-extension/FIREFOX.md).
 - **Banc de fiabilité** ([`bench/README.md`](bench/README.md)) : mesure, règle par règle, les fausses alertes sur du texte publié et relu, et les fautes bien corrigées. Après avoir modifié une règle, lancer `npm run bench:quality`, sinon la vérification GitHub échoue.
 - **Vérification GitHub** (`.github/workflows/ci.yml`) : lance `npm run verify` et `npm run bench:check` à chaque envoi sur `main` et à chaque pull request (ou à la main : onglet *Actions* → *CI* → *Run workflow*).
-- **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements venant du code interne de React).
+- **Lint du paquet** : `npx web-ext lint -s apps/firefox-extension/dist` (0 erreur ; 2 avertissements `UNSAFE_VAR_ASSIGNMENT` venant du code interne de React : Relis n'utilise pas `dangerouslySetInnerHTML`).
 
 ### Stress test
 
@@ -358,19 +359,20 @@ Pensez à ajouter l'adresse publique de l'éditeur à `CORS_ORIGINS` et, pour un
 ## 13. Contribuer : ajouter une règle
 
 1. Créer un objet `Rule` (`packages/engine/src/rules/types.ts`). Les assistants `wordPatternRule` (suite de mots) et `regexRule` (expressions régulières) couvrent la plupart des besoins.
-2. L'ajouter à la liste de sa langue : `fr.ts` ou `fr-grammar.ts`, `en.ts`, `es-de.ts`, ou `generic.ts` pour toutes les langues.
+2. L'ajouter à la liste de sa langue : `fr.ts` ou l'un des `fr-*.ts`, `en.ts`, `es-de.ts`, ou `generic.ts` pour toutes les langues.
 3. Si la correction est sans ambiguïté, renvoyer `safe: true` ; si la première suggestion est fiable, `confident: true`.
 4. Incrémenter `RULES_VERSION` dans `packages/engine/src/rules/index.ts` (invalide les caches).
 5. Ajouter un cas positif **et** un cas sans fausse alerte dans `packages/engine/test/rules.test.ts`, puis `npm test`.
+6. Lancer `npm run bench:quality` et commiter `packages/engine/src/rules/quality.ts` (généré, jamais modifié à la main).
 
 Avant de proposer une modification : `npm test`, `npm run typecheck` et, si l'extension est touchée, `npm run test:firefox`.
 
 ## 14. Limites connues
 
-- **Couverture grammaticale** : une soixantaine de règles ciblées. Sans analyse morphosyntaxique complète, beaucoup d'accords (sujet et verbe, genre, participe avec avoir comme « je les ai vu ») ne sont pas détectés. C'est très en deçà d'un moteur de plusieurs milliers de règles.
+- **Couverture grammaticale** : une cinquantaine de règles ciblées. Sans analyse morphosyntaxique complète, beaucoup d'accords (sujet et verbe, genre, participe avec avoir comme « je les ai vu ») ne sont pas détectés. C'est très en deçà d'un moteur de plusieurs milliers de règles.
 - **Allemand** : le dictionnaire ne contient pas les mots composés ; une heuristique les accepte (« Fußball », « Hausgarten »), donc des fautes dans des composés peuvent passer. Espagnol et allemand n'ont que quelques règles spécifiques.
 - **Langues** : français, anglais, espagnol, allemand et leurs variantes. Une autre langue demandée explicitement est refusée (400).
-- **Extension** : Google Docs (dessiné dans un canvas), les iframes d'autres origines et les éditeurs de code (CodeMirror, Monaco) ne sont pas pris en charge. Le texte des éditeurs riches est reconstruit à partir des nœuds (sauts de ligne virtuels entre blocs). `data_collection_permissions` est déclaré `none` : si l'extension est pointée vers un serveur distant, les textes y sont envoyés, ce qu'il faudra déclarer avant une publication sur addons.mozilla.org.
+- **Extension** : Google Docs (dessiné dans un canvas), les iframes d'autres origines et les éditeurs de code (CodeMirror, Monaco) ne sont pas pris en charge. Le texte des éditeurs riches est reconstruit à partir des nœuds (sauts de ligne virtuels entre blocs). `data_collection_permissions` est déclaré `none` : si l'extension est pointée vers un serveur distant, les textes y sont envoyés, ce qu'il faudrait alors déclarer pour la version publiée sur addons.mozilla.org.
 - **Moteur local du navigateur** : environ 1,9 Mo à télécharger pour le français (330 Ko compressé) au premier usage, environ 15 Mo de mémoire.
 - **Reformulation** : la qualité dépend du modèle. Un petit modèle local peut s'écarter du sens ; relisez toujours la proposition avant de remplacer.
 

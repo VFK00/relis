@@ -34,12 +34,6 @@ export const IconCopy = (p: IconProps) => (
     <path d="M5 15V6a2 2 0 0 1 2-2h9" />
   </svg>
 );
-export const IconWand = (p: IconProps) => (
-  <svg {...base(p)}>
-    <path d="M15 4V2M15 10V8M11 6h2M17 6h2M4 20l10.5-10.5" />
-    <path d="M18.5 13.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke="none" />
-  </svg>
-);
 export const IconX = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M6 6l12 12M18 6L6 18" />
@@ -75,21 +69,6 @@ export const IconChip = (p: IconProps) => (
     <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
   </svg>
 );
-export const IconTrash = (p: IconProps) => (
-  <svg {...base(p)}>
-    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-  </svg>
-);
-export const IconSparkle = (p: IconProps) => (
-  <svg {...base(p)}>
-    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
-  </svg>
-);
-export const IconArrowRight = (p: IconProps) => (
-  <svg {...base(p)}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
 export const IconRefresh = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" />
@@ -100,18 +79,6 @@ export const IconUndo = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M9 14L4 9l5-5" />
     <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-  </svg>
-);
-export const IconClock = (p: IconProps) => (
-  <svg {...base(p)}>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M12 7.5V12l3 2" />
-  </svg>
-);
-export const IconMic = (p: IconProps) => (
-  <svg {...base(p)}>
-    <rect x="9" y="3" width="6" height="11" rx="3" />
-    <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
   </svg>
 );
 export const IconMoon = (p: IconProps) => (
